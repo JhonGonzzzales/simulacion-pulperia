@@ -35,3 +35,13 @@ export const VELOCIDAD_CAMINATA = 1.0;
 // producto, tomarlo y volver al pasillo. NO incluye el tiempo de pago.
 // SUPUESTO: 12 segundos por categoria. Debe verificarse con cronometro.
 export const TIEMPO_FIJO_POR_CATEGORIA = 12;
+
+// Repeticiones del experimento (etapa 4). Cada replica es un "dia" de compras:
+// se toman al azar tantas canastas como ventas haya en el archivo, con una
+// semilla distinta. Asi se ve cuanto varia el promedio de un dia a otro.
+// SUPUESTO: 30 replicas alcanzan para estabilizar el promedio.
+export const NUM_REPLICAS = 30;
+
+// Semilla de la primera replica. Las siguientes usan semillaBase + 1, + 2, ...
+// Con esto, cualquiera que corra el programa obtiene los mismos resultados.
+export const SEMILLA_BASE = 1;

@@ -5,17 +5,32 @@ recorrido de compra de los clientes de una pulpería para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: Etapas 1, 2 y 3 completadas
+## Estado actual: Etapas 1, 2, 3 y 4 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local (piso de 8 × 6 m con
   cuadrícula de 1 m, entrada y caja).
 - **Etapa 2:** las 8 zonas de categorías se leen desde `data/layout_asis.json` y
   se dibujan como cajas de color con su etiqueta flotante.
 - **Etapa 3:** lógica de simulación en `src/sim` (distancia, recorrido de una
-  canasta, generador con semilla, lectura de canastas) con 12 tests en Node.
+  canasta, generador con semilla, lectura de canastas) con tests en Node.
+- **Etapa 4:** réplicas y métricas desde la terminal: 30 réplicas, promedio,
+  desviación estándar y visitas por zona.
 
-Todavía **no hay** réplicas, métricas agregadas ni animación: eso corresponde a
-las etapas 4 y 5.
+Todavía **no hay** animación ni comparación entre escenarios: eso corresponde a
+las etapas 5 a 7.
+
+## Resultados actuales (con datos de prueba)
+
+```
+npm run replicas
+
+Distancia promedio por compra: 19.27 m  (desv. est. entre replicas: 0.49 m)
+Tiempo promedio por compra:    47.72 s  (desv. est. entre replicas: 1.72 s)
+Zona mas visitada: Bebidas (48.5% de las compras)
+```
+
+Estos números son del modelo funcionando con **datos de prueba y supuestos**;
+no son todavía los resultados del local real.
 
 ## Cómo ejecutarlo
 
@@ -41,6 +56,14 @@ Para ver el recorrido de una canasta de ejemplo en la terminal:
 ```bash
 node scripts/recorrido_ejemplo.js
 ```
+
+Para correr las 30 réplicas y ver la tabla de resultados:
+
+```bash
+npm run replicas
+```
+
+Esto también guarda `docs/resultados_asis.csv`.
 
 Para comprobar que compila para producción (opcional):
 
@@ -74,6 +97,8 @@ index.html    página que carga el programa
 | `src/sim/recorrido.js` | Recorrido de una canasta: entrada, categorías por cercanía, caja y salida. Devuelve orden, puntos, distancia y tiempo. |
 | `src/sim/rng.js` | Generador de números aleatorios con semilla (mulberry32). |
 | `src/sim/canastas.js` | Convierte el texto de `canastas.csv` en una lista de canastas. |
+| `src/sim/replicas.js` | Corre N réplicas; cada una es un "día" de compras con semilla propia. |
+| `src/sim/metricas.js` | Promedio, desviación estándar y visitas por zona. |
 | `data/layout_asis.json` | Las 8 zonas de la distribución actual: nombre, color, `centro` del estante, tamaño y `parada`. |
 | `data/canastas.csv` | Ventas de ejemplo (**DATOS DE PRUEBA**): una fila por categoría de cada venta. |
 | `src/view/escena.js` | Escena, cámara, luces, renderer y bucle de dibujo. |
@@ -82,7 +107,9 @@ index.html    página que carga el programa
 | `src/main.js` | Une las piezas y arranca el dibujo. |
 | `tests/distancia.test.js` | Pruebas de distancia con casos calculados a mano. |
 | `tests/recorrido.test.js` | Pruebas de recorrido con un layout pequeño y números redondos. |
+| `tests/metricas.test.js` | Pruebas de promedio, desviación estándar y repetibilidad con la misma semilla. |
 | `scripts/recorrido_ejemplo.js` | Muestra por terminal una canasta, su ruta, distancia y tiempo. |
+| `scripts/replicas.js` | Corre las réplicas, imprime la tabla y guarda `docs/resultados_asis.csv`. |
 
 ## Cómo cambiar la distribución
 
@@ -154,6 +181,5 @@ la del plano, y la entrada queda al fondo de la imagen.
 
 ## Qué sigue
 
-**Etapa 4:** réplicas y métricas desde la terminal (sin 3D): promediar N corridas
-con semillas distintas y reportar distancia promedio, tiempo promedio, desviación
-estándar y visitas por zona.
+**Etapa 5:** animar un cliente en 3D siguiendo el recorrido calculado por
+`src/sim`.

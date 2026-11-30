@@ -24,12 +24,23 @@ es un recordatorio de lo que falta medir o confirmar.
 
 | Sección | Por qué falta |
 |---|---|
-| 3.1 Recolección de datos | Necesita la tabla real de datos recolectados |
-| 3.2 Herramienta elegida | **Hay que reescribirla**: el borrador del Word dice SimPy/Python y el proyecto real es JavaScript + Three.js |
-| 3.3 Construcción y parametrización | Se escribe cuando esté cerrada la etapa 4 (réplicas y métricas) |
 | 3.4 Verificación y validación | Se escribe con los resultados de las pruebas y de la validación en campo |
 | 4. Resultados y propuesta | Solo con resultados reales del simulador (etapas 6 y 7) |
 | 5. Conclusiones y recomendaciones | Al final, con base en la sección 4 |
+
+## Secciones ya escritas
+
+| Sección | Archivo | Observación |
+|---|---|---|
+| 1.1 | `1_1_problema.md` | |
+| 1.2 | `1_2_objetivos.md` | |
+| 1.3 | `1_3_alcance.md` | |
+| 2.1 | `2_1_contexto.md` | |
+| 2.2 | `2_2_proceso.md` | El diagrama de flujo es un esquema de texto |
+| 2.3 | `2_3_problemas.md` | |
+| 3.1 | `3_1_datos.md` | Datos reales pendientes |
+| 3.2 | `3_2_herramientas.md` | **Reemplaza la versión SimPy del Word** |
+| 3.3 | `3_3_modelo.md` | |
 
 ## Regla que se está siguiendo
 

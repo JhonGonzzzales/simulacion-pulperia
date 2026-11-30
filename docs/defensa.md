@@ -93,3 +93,36 @@ Qué decir de cada archivo, en lenguaje simple. Se completa una sección por eta
 > "Porque da resultados distintos en cada corrida y no se podría defender una
 > tabla. Con semilla, cualquiera repite los mismos números."
 
+---
+
+## Etapa 4 — Réplicas y métricas
+
+| Archivo | Qué decir |
+|---|---|
+| `src/sim/replicas.js` | "Repite el experimento 30 veces. Cada réplica es un día de compras: elige canastas al azar del archivo, con una semilla distinta, y calcula el recorrido de cada una." |
+| `src/sim/metricas.js` | "Calcula promedio y desviación estándar, y cuenta cuántas veces se visita cada zona." |
+| `scripts/replicas.js` | "Corre todo desde la terminal, imprime la tabla por réplica, el resumen y las visitas por zona, y guarda el CSV en docs/." |
+
+**Preguntas probables:**
+
+*¿Qué es una réplica y para qué sirven 30?*
+> "Una réplica es un día de compras simulado. Como las canastas se eligen al
+> azar, un día puede salir con más compras largas que otro. Con 30 réplicas veo
+> cuánto varía el promedio y puedo dar un valor con su desviación, no un número
+> suelto."
+
+*¿Por qué la desviación estándar de la distancia es chica (0.49 m) y la del tiempo es mayor (1.72 s)?*
+> "Porque el tiempo suma 12 segundos por cada categoría, y la cantidad de
+> categorías cambia de una compra a otra. La distancia varía menos que ese
+> componente fijo."
+
+*¿Estos números ya son los resultados del proyecto?*
+> "No. Son resultados del modelo funcionando con datos de prueba. Sirven para
+> verificar que el programa calcula bien; los resultados del local salen cuando
+> se reemplacen las medidas, las categorías y las ventas reales."
+
+*¿Cómo se que el promedio no es casualidad?*
+> "Porque la misma semilla da siempre la misma tabla, y porque la desviación
+> entre réplicas es pequeña comparada con el promedio."
+
+

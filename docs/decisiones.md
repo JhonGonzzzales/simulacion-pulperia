@@ -81,3 +81,19 @@ Se agrega una entrada por etapa, con fecha.
 calculados a mano (por ejemplo: entrada (0,0) → zona a (0,5) → zona b (10,0) →
 caja (5,0) → salida (0,0) = 30 m y 54 s).
 
+## Etapa 4 — Réplicas y métricas
+
+| Decisión | Por qué |
+|---|---|
+| Una **réplica = un "día" de compras** | Se muestrean al azar tantas canastas como ventas tenga el archivo (con reposición). Así cada réplica representa un día distinto con la misma información de ventas. |
+| **30 réplicas** con semillas 1 a 30 | Suficiente para que el promedio se estabilice, y se puede repetir exactamente. |
+| Se reporta el promedio **por réplica** y luego el promedio de esos promedios | Es la forma correcta de resumir réplicas: primero se resume cada día, después se comparan los días. |
+| **Desviación estándar muestral** (divide entre n-1) | Es la que corresponde cuando las réplicas son una muestra de todos los días posibles. |
+| Visitas por zona en **% de compras** | "El 48.5% de las compras pasan por bebidas" se entiende mejor que un total suelto. |
+| Se guarda `docs/resultados_asis.csv` | Evidencia para el informe: una fila por réplica, para poder graficar después. |
+
+**Resultado actual (con datos de prueba):** distancia promedio 19.27 m y tiempo
+promedio 47.72 s por compra; la zona más visitada es bebidas (48.5% de las
+compras). Son valores del concepto, **no** del local real.
+
+

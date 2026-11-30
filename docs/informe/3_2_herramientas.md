@@ -1,0 +1,55 @@
+# 3.2. Herramienta de simulación elegida y justificación
+
+## Herramienta elegida
+
+El modelo se construyó con **JavaScript** y la librería **Three.js** para la
+visualización 3D, con **Vite** como servidor de desarrollo. Todo se ejecuta en
+el navegador, sin servidor ni base de datos.
+
+## Por qué se eligió
+
+1. **El objetivo incluye ver el recorrido.** El proyecto no solo necesita
+   números: necesita mostrar el local y el camino del cliente para que la
+   propuesta se entienda. Con Three.js la simulación y el dibujo usan los mismos
+   datos, sin pasos intermedios.
+2. **Es gratuito y no requiere instalación para el docente.** Basta con abrir
+   una dirección en el navegador; no hay licencias ni instaladores.
+3. **Es reproducible.** Las dependencias se instalan con un comando
+   (`npm install`) y la simulación usa un generador con semilla, así que
+   cualquiera obtiene los mismos resultados.
+4. **Permite comparar escenarios sin cambiar el código.** Las distribuciones se
+   guardan en archivos JSON; cambiar de escenario es cambiar el archivo de
+   entrada.
+
+## Comparación con otras opciones
+
+| Opción | Ventaja | Limitación para este proyecto |
+|---|---|---|
+| ProModel | Herramienta de simulación reconocida en la asignatura | Es de licencia comercial y su visualización no muestra el local en 3D desde el navegador |
+| SimPy (Python) | Muy bueno para colas y eventos discretos | El problema no es una cola: es un recorrido. Además obliga a un visor aparte para mostrar el 3D |
+| JavaScript + Three.js | Simulación y 3D en el mismo programa, gratis, corre en el navegador | Hay que programar la lógica de simulación, porque no es una librería de simulación |
+
+La consigna de la asignatura permite usar cualquier software de simulación
+siempre que se justifique la elección. En este caso se eligió la opción que
+permite mostrar el modelo funcionando y comparar distribuciones con los mismos
+datos.
+
+## Separación entre lógica y visualización
+
+El programa está dividido en dos carpetas:
+
+- `src/sim/`: la lógica de simulación. No importa Three.js ni toca el navegador,
+  por lo que se puede ejecutar con Node desde la terminal y probar con tests.
+- `src/view/`: todo lo visual (escena, cámara, estantes, colores).
+
+Esta separación permite dos cosas: verificar los cálculos sin abrir el navegador
+y cambiar el dibujo sin alterar los resultados.
+
+## Uso de asistencia con inteligencia artificial
+
+Para escribir y depurar el código se usó un agente de código como apoyo. El
+autor revisó y comprendió cada bloque, y la validación del modelo se hace contra
+datos del local, no contra la herramienta.
+
+[PENDIENTE: confirmar cómo debe declararse el uso de asistencia con IA según la
+norma de la carrera.]
