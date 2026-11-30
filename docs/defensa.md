@@ -55,3 +55,41 @@ Qué decir de cada archivo, en lenguaje simple. Se completa una sección por eta
 > "Es una limitación declarada del modelo: no hay pathfinding. Con pasillos
 > anchos y solo 8 zonas, el orden de visita pesa mucho más que esquivar un
 > estante, y la comparación entre layouts sigue siendo válida."
+
+---
+
+## Etapa 3 — Lógica de simulación y tests
+
+| Archivo | Qué decir |
+|---|---|
+| `src/sim/config.js` | "Agregué los dos parámetros del tiempo: velocidad de caminata (1 m/s) y tiempo fijo por categoría (12 s). Los dos son SUPUESTOS hasta medirlos con cronómetro." |
+| `src/sim/distancia.js` | "Dos funciones: distancia Manhattan entre dos puntos y la suma de los tramos de un recorrido." |
+| `src/sim/rng.js` | "Generador con semilla (mulberry32). Con la misma semilla da los mismos números, así los resultados se pueden repetir." |
+| `src/sim/recorrido.js` | "Calcula el recorrido de una canasta: desde la entrada elige siempre la categoría pendiente más cercana, y al final va a la caja y a la salida. Devuelve el orden, los puntos, la distancia y el tiempo." |
+| `src/sim/canastas.js` | "Lee el CSV de ventas y lo convierte en una lista de canastas, agrupando por venta_id. Ignora las líneas que empiezan con #." |
+| `data/canastas.csv` | "Datos DE PRUEBA. Tiene una fila por categoría de cada venta, que es como se exporta el detalle de ventas." |
+| `tests/*.test.js` | "Pruebas automáticas con casos calculados a mano. Se ejecutan con `npm test` y no necesitan ninguna librería." |
+| `scripts/recorrido_ejemplo.js` | "Corre una canasta real del CSV contra el layout y muestra la ruta, la distancia y el tiempo en la terminal." |
+
+**Preguntas probables:**
+
+*¿Cómo sabes que el cálculo está bien?*
+> "Porque las pruebas usan casos que puedo calcular a mano. Por ejemplo, una
+> canasta con las zonas a (0,5) y b (10,0), caja en (5,0) y salida en (0,0) da
+> 30 metros: 5 + 15 + 5 + 5. El programa devuelve exactamente 30, y con 1 m/s y
+> 12 s por categoría, 54 segundos."
+
+*¿Por qué el tiempo no incluye la espera en la caja?*
+> "Porque el problema identificado no es la espera: casi no hay filas. Lo que se
+> mide es el recorrido. Si se incluyera el pago, sería el mismo tiempo en todos
+> los escenarios y no ayudaría a comparar."
+
+*¿Por qué el cliente va a la más cercana y no a la más lejana primero?*
+> "Porque representa el comportamiento real: uno va tomando lo que le queda más
+> a mano. Además es una regla simple y reproducible. La ruta óptima sería el
+> mínimo teórico, no lo que hace una persona."
+
+*¿Por qué no usaste Math.random()?*
+> "Porque da resultados distintos en cada corrida y no se podría defender una
+> tabla. Con semilla, cualquiera repite los mismos números."
+

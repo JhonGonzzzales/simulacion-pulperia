@@ -5,14 +5,17 @@ recorrido de compra de los clientes de una pulpería para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: Etapas 1 y 2 completadas
+## Estado actual: Etapas 1, 2 y 3 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local (piso de 8 × 6 m con
   cuadrícula de 1 m, entrada y caja).
 - **Etapa 2:** las 8 zonas de categorías se leen desde `data/layout_asis.json` y
   se dibujan como cajas de color con su etiqueta flotante.
+- **Etapa 3:** lógica de simulación en `src/sim` (distancia, recorrido de una
+  canasta, generador con semilla, lectura de canastas) con 12 tests en Node.
 
-Todavía **no hay** lógica de simulación: eso corresponde a la etapa 3.
+Todavía **no hay** réplicas, métricas agregadas ni animación: eso corresponde a
+las etapas 4 y 5.
 
 ## Cómo ejecutarlo
 
@@ -27,6 +30,18 @@ Abrir en el navegador la dirección que muestra la terminal
 (normalmente http://localhost:5173). Con el mouse se puede girar la vista y
 acercar con la rueda.
 
+Para ejecutar las pruebas de la lógica (no necesitan navegador):
+
+```bash
+npm test
+```
+
+Para ver el recorrido de una canasta de ejemplo en la terminal:
+
+```bash
+node scripts/recorrido_ejemplo.js
+```
+
 Para comprobar que compila para producción (opcional):
 
 ```bash
@@ -36,13 +51,16 @@ npm run build
 ## Estructura de carpetas
 
 ```
-data/         datos de entrada: layout AS-IS (y luego TO-BE y canastas)
+data/         datos de entrada: layout AS-IS y canastas de compra
 docs/         notas, evidencias y resultados para el informe
   decisiones.md   por qué se tomó cada decisión y qué es supuesto
   defensa.md      qué decir de cada archivo en la defensa
   evidencias/     capturas de pantalla por etapa
+  informe/        secciones del informe en Markdown, listas para pasar a Word
+scripts/      programas que se ejecutan desde la terminal
 src/sim/      lógica pura de simulación (sin Three.js, sin navegador)
 src/view/     todo lo visual de Three.js
+tests/        pruebas automáticas de la lógica (node --test)
 src/main.js   punto de entrada: lee el layout, arma la escena y dibuja
 index.html    página que carga el programa
 ```
@@ -51,12 +69,20 @@ index.html    página que carga el programa
 
 | Archivo | Qué hace |
 |---|---|
-| `src/sim/config.js` | Medidas del local, alto de estante y puntos fijos (entrada, caja, salida) en metros. |
+| `src/sim/config.js` | Medidas del local, alto de estante, puntos fijos y parámetros de tiempo (velocidad y tiempo por categoría). |
+| `src/sim/distancia.js` | Distancia Manhattan entre dos puntos y suma de los tramos de un recorrido. |
+| `src/sim/recorrido.js` | Recorrido de una canasta: entrada, categorías por cercanía, caja y salida. Devuelve orden, puntos, distancia y tiempo. |
+| `src/sim/rng.js` | Generador de números aleatorios con semilla (mulberry32). |
+| `src/sim/canastas.js` | Convierte el texto de `canastas.csv` en una lista de canastas. |
 | `data/layout_asis.json` | Las 8 zonas de la distribución actual: nombre, color, `centro` del estante, tamaño y `parada`. |
+| `data/canastas.csv` | Ventas de ejemplo (**DATOS DE PRUEBA**): una fila por categoría de cada venta. |
 | `src/view/escena.js` | Escena, cámara, luces, renderer y bucle de dibujo. |
 | `src/view/local.js` | Dibuja piso, cuadrícula, entrada y caja. |
 | `src/view/zonas.js` | Dibuja las zonas del layout como cajas con etiqueta. |
 | `src/main.js` | Une las piezas y arranca el dibujo. |
+| `tests/distancia.test.js` | Pruebas de distancia con casos calculados a mano. |
+| `tests/recorrido.test.js` | Pruebas de recorrido con un layout pequeño y números redondos. |
+| `scripts/recorrido_ejemplo.js` | Muestra por terminal una canasta, su ruta, distancia y tiempo. |
 
 ## Cómo cambiar la distribución
 
@@ -88,6 +114,33 @@ Están marcados con la palabra `SUPUESTO` en `src/sim/config.js` y en
 - Ubicación de la entrada y de la caja.
 - Ubicación de las 8 zonas: es una distribución típica, **no** la levantada en
   el local.
+- Velocidad de caminata: 1.0 m/s.
+- Tiempo fijo por categoría: 12 s.
+
+`data/canastas.csv` está marcado como **DATOS DE PRUEBA** y debe reemplazarse
+por las ventas reales.
+
+## Cómo se calcula el recorrido y el tiempo
+
+1. El cliente parte de la entrada.
+2. Mientras queden categorías en su canasta, va a la **más cercana** (distancia
+   Manhattan) y se detiene en su `parada`.
+3. Al terminar, va a la caja y luego a la salida.
+
+```
+distancia = suma de los tramos recorridos (metros)
+tiempo    = distancia / velocidad + (n° de categorías × tiempo por categoría)
+```
+
+Ejemplo real del proyecto (con los datos de prueba):
+
+```bash
+node scripts/recorrido_ejemplo.js
+# Canasta: Bebidas, Snacks
+# Ruta: Entrada -> Snacks -> Bebidas -> Caja -> Salida
+# Distancia: 23.60 m
+# Tiempo: 47.60 s
+```
 
 ## Convención de coordenadas
 
@@ -101,5 +154,6 @@ la del plano, y la entrada queda al fondo de la imagen.
 
 ## Qué sigue
 
-**Etapa 3:** lógica en `src/sim` (distancia, recorrido de una canasta) con tests
-en Node, y `data/canastas.csv` marcado como DATOS DE PRUEBA.
+**Etapa 4:** réplicas y métricas desde la terminal (sin 3D): promediar N corridas
+con semillas distintas y reportar distancia promedio, tiempo promedio, desviación
+estándar y visitas por zona.

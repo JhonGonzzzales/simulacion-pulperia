@@ -25,3 +25,13 @@ export const PUNTOS_FIJOS = {
   caja: { x: 6.3, y: 1.2 },
   salida: { x: 4, y: 0 },
 };
+
+// Velocidad de caminata del cliente dentro del local, en metros por segundo.
+// SUPUESTO: 1.0 m/s, una persona caminando sin apuro en un local pequeno.
+// Debe verificarse midiendo un recorrido conocido con cronometro.
+export const VELOCIDAD_CAMINATA = 1.0;
+
+// Tiempo fijo que se suma por cada categoria de la canasta: buscar el
+// producto, tomarlo y volver al pasillo. NO incluye el tiempo de pago.
+// SUPUESTO: 12 segundos por categoria. Debe verificarse con cronometro.
+export const TIEMPO_FIJO_POR_CATEGORIA = 12;

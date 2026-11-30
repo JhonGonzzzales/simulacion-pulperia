@@ -63,3 +63,21 @@ Se agrega una entrada por etapa, con fecha.
 - El dibujo de zonas vive en `src/view/zonas.js`, separado de `local.js`
   (piso, entrada y caja), para que en la etapa 6 se pueda cambiar de layout sin
   tocar el local.
+
+## Etapa 3 — Lógica de simulación y tests
+
+| Decisión | Por qué |
+|---|---|
+| Velocidad de caminata = **1.0 m/s** | Valor de una persona caminando sin apuro en un local chico. Es **SUPUESTO**, se verifica con cronómetro. |
+| Tiempo por categoría = **12 s** | Cubre buscar, tomar el producto y volver al pasillo. Es **SUPUESTO**, se verifica con cronómetro. |
+| El tiempo **no** incluye el pago | El problema es el recorrido, no la caja (casi no hay filas). |
+| Tests con `node --test` | Viene incluido en Node: no se agrega ninguna librería de testing. |
+| `rng.js` con algoritmo mulberry32 | Es corto, no tiene dependencias y con la misma semilla repite la secuencia. |
+| `canastas.csv` con una fila por categoría | Es el formato que suele exportar un sistema de ventas (detalle de venta) y se agrupa fácil por `venta_id`. |
+| Las líneas con `#` se ignoran | Permite marcar el archivo como DATOS DE PRUEBA sin romper la lectura. |
+| `src/sim/canastas.js` | El parseo del CSV es lógica pura; se separa de la lectura del archivo para poder probarlo sin Node ni navegador. |
+
+**Verificación de esta etapa:** `npm test` ejecuta 12 pruebas con resultados
+calculados a mano (por ejemplo: entrada (0,0) → zona a (0,5) → zona b (10,0) →
+caja (5,0) → salida (0,0) = 30 m y 54 s).
+
