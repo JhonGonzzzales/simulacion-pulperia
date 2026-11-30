@@ -5,7 +5,7 @@ recorrido de compra de los clientes de una pulpería para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: Etapas 1, 2, 3 y 4 completadas
+## Estado actual: Etapas 1 a 5 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local (piso de 8 × 6 m con
   cuadrícula de 1 m, entrada y caja).
@@ -15,9 +15,11 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   canasta, generador con semilla, lectura de canastas) con tests en Node.
 - **Etapa 4:** réplicas y métricas desde la terminal: 30 réplicas, promedio,
   desviación estándar y visitas por zona.
+- **Etapa 5:** un cliente animado recorre en 3D la ruta calculada por la
+  simulación, con la ruta dibujada en el piso.
 
-Todavía **no hay** animación ni comparación entre escenarios: eso corresponde a
-las etapas 5 a 7.
+Todavía **no hay** varios clientes, panel de métricas ni comparación entre
+escenarios: eso corresponde a las etapas 6 y 7.
 
 ## Resultados actuales (con datos de prueba)
 
@@ -104,6 +106,7 @@ index.html    página que carga el programa
 | `src/view/escena.js` | Escena, cámara, luces, renderer y bucle de dibujo. |
 | `src/view/local.js` | Dibuja piso, cuadrícula, entrada y caja. |
 | `src/view/zonas.js` | Dibuja las zonas del layout como cajas con etiqueta. |
+| `src/view/clientes.js` | Cliente 3D, camino en L, ruta dibujada y animación. |
 | `src/main.js` | Une las piezas y arranca el dibujo. |
 | `tests/distancia.test.js` | Pruebas de distancia con casos calculados a mano. |
 | `tests/recorrido.test.js` | Pruebas de recorrido con un layout pequeño y números redondos. |
@@ -169,6 +172,22 @@ node scripts/recorrido_ejemplo.js
 # Tiempo: 47.60 s
 ```
 
+## La animación 3D
+
+Al abrir la página se anima **una compra**: la primera venta del archivo de
+canastas. El cliente recorre la ruta que calculó `src/sim`, dibujada como línea
+amarilla sobre el piso, y al terminar vuelve a empezar.
+
+- Camina a la velocidad del modelo (1 m/s), en tramos en L (primero x, después
+  y), igual que la distancia Manhattan.
+- Hace una pausa corta en cada parada. Esa pausa es solo visual: el tiempo que
+  se reporta lo calcula la simulación, que además suma 12 s por categoría.
+- La ruta puede cruzar un estante: el modelo no usa pathfinding (limitación
+  declarada en `docs/informe/1_3_alcance.md`).
+
+En la consola del navegador (F12) se imprime la canasta, la ruta, la distancia y
+el tiempo de esa compra.
+
 ## Convención de coordenadas
 
 - `x` = ancho del local (0 a 8).
@@ -181,5 +200,5 @@ la del plano, y la entrada queda al fondo de la imagen.
 
 ## Qué sigue
 
-**Etapa 5:** animar un cliente en 3D siguiendo el recorrido calculado por
-`src/sim`.
+**Etapa 6:** varios clientes animados a la vez, panel con métricas en pantalla y
+cambio entre AS-IS y TO-BE.

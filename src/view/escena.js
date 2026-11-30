@@ -48,8 +48,14 @@ export function crearEscena(contenedor) {
   });
 
   // Bucle de dibujo: se repite en cada cuadro del navegador.
-  function iniciar() {
+  // alActualizar (opcional) recibe el tiempo transcurrido desde el cuadro
+  // anterior, en segundos, y sirve para animar objetos.
+  function iniciar(alActualizar = () => {}) {
+    const reloj = new THREE.Clock();
+
     renderer.setAnimationLoop(() => {
+      const delta = reloj.getDelta();
+      alActualizar(delta);
       controles.update();
       renderer.render(escena, camara);
     });

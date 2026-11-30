@@ -125,4 +125,33 @@ Qué decir de cada archivo, en lenguaje simple. Se completa una sección por eta
 > "Porque la misma semilla da siempre la misma tabla, y porque la desviación
 > entre réplicas es pequeña comparada con el promedio."
 
+---
+
+## Etapa 5 — Cliente animado
+
+| Archivo | Qué decir |
+|---|---|
+| `src/view/clientes.js` | "Dibuja el cliente (cuerpo y cabeza), construye el camino en L, dibuja la ruta como línea amarilla y anima al cliente con el tiempo de cada cuadro." |
+| `src/view/escena.js` | "Ahora el bucle de dibujo recibe una función que se ejecuta en cada cuadro con el tiempo transcurrido. Ahí se mueve el cliente." |
+| `src/main.js` | "Lee el layout y las canastas, calcula el recorrido de la primera venta con `src/sim`, dibuja la ruta y anima al cliente." |
+
+**Preguntas probables:**
+
+*¿Por qué el cliente no camina en diagonal si el camino más corto es la diagonal?*
+> "Porque en el local se camina por pasillos en ángulo recto. El modelo usa
+> distancia Manhattan y la animación hace lo mismo: primero avanza en x y
+> después en y. Así el dibujo no contradice el cálculo."
+
+*¿El tiempo de la animación es el tiempo del modelo?*
+> "El movimiento sí: avanza a 1 m/s, la velocidad del modelo. Pero el modelo
+> suma 12 segundos por categoría para buscar el producto, y eso no se anima:
+> solo se hace una pausa corta para marcar la parada. El tiempo que va al
+> informe lo calcula la simulación, no el reloj de la animación."
+
+*¿Por qué la línea cruza un estante?*
+> "Es la limitación declarada: el modelo no tiene pathfinding. El cliente se
+> mueve entre puntos de parada en línea recta por pasillo. Con pasillos anchos y
+> pocas zonas, el orden de visita pesa mucho más que esquivar un mueble."
+
+
 

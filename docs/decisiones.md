@@ -96,4 +96,16 @@ caja (5,0) → salida (0,0) = 30 m y 54 s).
 promedio 47.72 s por compra; la zona más visitada es bebidas (48.5% de las
 compras). Son valores del concepto, **no** del local real.
 
+## Etapa 5 — Cliente animado
+
+| Decisión | Por qué |
+|---|---|
+| El cliente camina en **L** (primero x, después y) | Es la misma regla que la distancia Manhattan. Si se animara en línea recta, el dibujo contradiría al modelo. |
+| Se anima a la **velocidad real** (1 m/s) | Lo que se ve coincide con lo que se mide. |
+| Pausa de **0.4 s** en cada parada | Es solo visual, para que se note dónde se detiene el cliente. El tiempo del informe lo calcula la simulación (incluye los 12 s por categoría). |
+| La animación **se repite** | Para poder mostrarla varias veces en la defensa sin recargar la página. |
+| La ruta se dibuja como una línea amarilla | Hace visible el recorrido calculado, que es el objeto de estudio. |
+| El animador vive en `src/view/clientes.js` | Es dibujo, no simulación: `src/sim` sigue sin saber que existe Three.js. |
+
+
 
