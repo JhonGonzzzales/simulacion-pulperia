@@ -1,0 +1,23 @@
+// Parametros del modelo.
+//
+// SUPUESTO: las medidas del local NO han sido tomadas con cinta metrica
+// todavia. Se usan valores plausibles para poder avanzar y se deben
+// verificar en el local. Al medir, solo se cambian los numeros de aqui.
+
+// El local se representa como una cuadricula en metros.
+// X = ancho del local (de pared a pared).
+// Y = profundidad del local (desde la entrada hacia el fondo).
+export const MEDIDAS_LOCAL = {
+  ancho: 8, // SUPUESTO: 8 metros
+  profundidad: 6, // SUPUESTO: 6 metros
+};
+
+// Puntos fijos del recorrido de compra, en metros.
+// La entrada y la salida son el mismo punto porque el cliente entra y sale
+// por la misma puerta.
+// La caja se ubica a un costado de la puerta, para no bloquear el paso.
+export const PUNTOS_FIJOS = {
+  entrada: { x: 4, y: 0 },
+  caja: { x: 6.3, y: 1.2 },
+  salida: { x: 4, y: 0 },
+};

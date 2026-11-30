@@ -1,0 +1,12 @@
+# Dependencias instaladas por npm (se regeneran con "npm install")
+node_modules/
+
+# Carpeta de salida de la compilacion de Vite
+dist/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Documentos de trabajo que no forman parte del codigo
+Proyecto_Final_Borrador.docx

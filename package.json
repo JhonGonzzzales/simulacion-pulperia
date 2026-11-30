@@ -1,0 +1,18 @@
+{
+  "name": "proyecto-pulperia",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Modelo de simulacion 3D en Three.js para optimizar la ubicacion de productos en una pulperia",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}
