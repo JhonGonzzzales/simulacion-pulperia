@@ -1,0 +1,65 @@
+# Decisiones y supuestos del proyecto
+
+Registro corto de **por qué** se hizo cada cosa. Sirve para la defensa: si el
+docente pregunta "¿por qué así?", la respuesta está aquí.
+
+Se agrega una entrada por etapa, con fecha.
+
+---
+
+## Decisiones generales
+
+| # | Decisión | Por qué | Alternativa descartada |
+|---|---|---|---|
+| 1 | Simular en **JavaScript + Three.js**, no en Python/SimPy | El objetivo del proyecto es *ver* el recorrido en 3D y comparar layouts; con Three.js la simulación y el dibujo comparten los mismos datos. Además todo corre en el navegador, sin instalar nada. | SimPy + visor aparte (lo que decía el borrador del informe): obliga a dos programas y a pasar resultados de uno a otro. **La sección 3.2 del informe debe reescribirse.** |
+| 2 | **Vite** como servidor de desarrollo | Recarga automática al guardar y arma el proyecto para publicarlo con un comando. | Abrir el HTML con doble clic: los `import` de módulos fallan por seguridad del navegador. |
+| 3 | Proyecto armado **a mano**, sin plantilla | Solo existen los archivos que usamos; cada uno se puede explicar. | `npm create vite`: trae archivos de ejemplo que hay que borrar. |
+| 4 | Distancia **Manhattan** (|dx| + |dy|) | El cliente camina por pasillos en ángulo recto, no en diagonal. Es la forma más simple y defendible. | Distancia euclidiana: subestima el recorrido real. |
+| 5 | **Sin pathfinding** | Con 6–10 zonas y pasillos anchos, el orden de visita pesa más que esquivar estantes. Se declara como limitación. | Algoritmo A*: agrega complejidad que no cambia la comparación entre layouts. |
+| 6 | Recorrido por **vecino más cercano** | El cliente real va a lo que le queda más cerca; es una regla simple y reproducible. | Ruta óptima (fuerza bruta): no representa a una persona, solo daría el mínimo teórico. |
+| 7 | Cada zona tiene **centro** y **parada** | `centro` es dónde se dibuja el estante; `parada` es dónde se para el cliente (frente al estante). Separarlos evita que el cliente "entre" al estante. | Calcular la parada sola: requiere saber de qué lado está el pasillo. |
+| 8 | Los escenarios se definen **solo cambiando el JSON** de layout | El código de simulación no cambia entre AS-IS y TO-BE; así la comparación es justa. | Duplicar código por escenario: imposible de comparar. |
+| 9 | Semilla en el generador aleatorio (`rng.js`) | Los resultados se pueden repetir y defender; cualquiera obtiene la misma tabla. | `Math.random()`: cada corrida da otro número. |
+
+## Convención de coordenadas
+
+- `x` = ancho del local, de 0 a 8 m.
+- `y` = profundidad, de 0 (pared de la entrada) a 6 m (fondo).
+- En Three.js la altura es el eje Y, así que la profundidad del modelo se dibuja
+  sobre el eje **Z**. La conversión está en `src/view/local.js` (`aPosicion3D`).
+- La cámara mira el local desde el fondo hacia la entrada: el eje X del 3D
+  coincide con la izquierda/derecha del plano, y la entrada queda al fondo de la
+  imagen. Con el mouse se puede girar la vista.
+
+## Supuestos (hay que verificarlos en el local)
+
+| Dato | Valor usado | Dónde se cambia | Estado |
+|---|---|---|---|
+| Ancho del local | 8 m | `src/sim/config.js` | SUPUESTO |
+| Profundidad del local | 6 m | `src/sim/config.js` | SUPUESTO |
+| Alto de estantería | 1.5 m | `src/sim/config.js` | SUPUESTO (solo visual) |
+| Posición de entrada y caja | ver `config.js` | `src/sim/config.js` | SUPUESTO |
+| Ubicación de las 8 zonas | ver JSON | `data/layout_asis.json` | SUPUESTO: distribución típica, no levantada |
+| Velocidad de caminata | (etapa 3) | `src/sim/config.js` | SUPUESTO |
+| Tiempo fijo por categoría | (etapa 3) | `src/sim/config.js` | SUPUESTO |
+| Canastas de compra | (etapa 3) | `data/canastas.csv` | DATOS DE PRUEBA |
+
+---
+
+## Etapa 1 — Proyecto base y escena vacía
+
+- Se creó la escena con piso de 8 × 6 m, cuadrícula de 1 m, entrada (verde) y
+  caja (mostrador marrón).
+- La caja se ubica a un costado de la puerta para no bloquear el paso.
+- Se agregó `OrbitControls` (viene dentro de Three.js) para poder girar y
+  acercar la vista: sin eso es difícil revisar el modelo en la defensa.
+
+## Etapa 2 — Layout AS-IS desde JSON
+
+- `data/layout_asis.json` contiene 8 zonas: panadería, lácteos, limpieza,
+  bebidas, conservas, snacks, higiene personal y abarrotes.
+- Las etiquetas se dibujan con un canvas 2D usado como textura (sprite), sin
+  librerías extra.
+- El dibujo de zonas vive en `src/view/zonas.js`, separado de `local.js`
+  (piso, entrada y caja), para que en la etapa 6 se pueda cambiar de layout sin
+  tocar el local.

@@ -15,10 +15,10 @@ export function crearEscena(contenedor) {
     0.1,
     100
   );
-  // Vista en perspectiva mirando el local desde arriba y desde el fondo,
-  // de modo que la entrada quede al frente del local y el eje X coincida
-  // con la izquierda/derecha del plano (asi el 3D no sale espejado).
-  camara.position.set(MEDIDAS_LOCAL.ancho / 2, 7.5, MEDIDAS_LOCAL.profundidad + 5);
+  // Vista aerea en perspectiva: mira el local desde arriba y desde el fondo.
+  // Asi el eje X del dibujo coincide con la izquierda/derecha del plano y los
+  // estantes del fondo no tapan las zonas de adelante.
+  camara.position.set(MEDIDAS_LOCAL.ancho / 2, 10, MEDIDAS_LOCAL.profundidad + 4);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(window.devicePixelRatio);

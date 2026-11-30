@@ -12,6 +12,10 @@ export const MEDIDAS_LOCAL = {
   profundidad: 6, // SUPUESTO: 6 metros
 };
 
+// Altura con la que se dibujan los estantes de las zonas.
+// SUPUESTO: estanteria de 1.5 metros de alto.
+export const ALTO_ESTANTE = 1.5;
+
 // Puntos fijos del recorrido de compra, en metros.
 // La entrada y la salida son el mismo punto porque el cliente entra y sale
 // por la misma puerta.
