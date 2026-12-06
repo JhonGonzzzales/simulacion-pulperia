@@ -1,0 +1,60 @@
+// Panel de informacion en pantalla (HTML encima del dibujo 3D).
+// Muestra los botones de escenario, las metricas de las replicas y la compra
+// que se esta animando en ese momento.
+
+export function crearPanel(escenarios, alElegirEscenario) {
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  panel.innerHTML = `
+    <h1>Simulación de recorridos</h1>
+    <div class="botones"></div>
+    <div class="metricas"></div>
+    <div class="compra"></div>
+  `;
+
+  const contenedorBotones = panel.querySelector('.botones');
+  const cajaMetricas = panel.querySelector('.metricas');
+  const cajaCompra = panel.querySelector('.compra');
+
+  // Un boton por escenario.
+  const botones = new Map();
+  for (const escenario of escenarios) {
+    const boton = document.createElement('button');
+    boton.textContent = escenario.nombre;
+    boton.addEventListener('click', () => alElegirEscenario(escenario.id));
+    contenedorBotones.appendChild(boton);
+    botones.set(escenario.id, boton);
+  }
+
+  document.body.appendChild(panel);
+
+  return {
+    marcarActivo(id) {
+      for (const [clave, boton] of botones) {
+        boton.classList.toggle('activo', clave === id);
+      }
+    },
+
+    // Metricas del escenario: promedios de las replicas.
+    mostrarMetricas(resumen, nombreEscenario) {
+      cajaMetricas.innerHTML = `
+        <div class="fila"><span>Escenario</span><span class="valor">${nombreEscenario}</span></div>
+        <div class="fila"><span>Distancia promedio</span><span class="valor">${resumen.distanciaPromedio.toFixed(2)} m</span></div>
+        <div class="fila"><span>Desv. estándar</span><span class="valor">${resumen.distanciaDesviacion.toFixed(2)} m</span></div>
+        <div class="fila"><span>Tiempo promedio</span><span class="valor">${resumen.tiempoPromedio.toFixed(2)} s</span></div>
+        <div class="fila"><span>Desv. estándar</span><span class="valor">${resumen.tiempoDesviacion.toFixed(2)} s</span></div>
+        <div class="nota">${resumen.totalCompras} compras simuladas</div>
+      `;
+    },
+
+    // Datos de la compra que se esta animando.
+    mostrarCompra({ numero, total, nombres, distancia, tiempo }) {
+      cajaCompra.innerHTML = `
+        <div class="titulo-compra">Compra ${numero} de ${total}</div>
+        <div class="canasta">${nombres.join(', ')}</div>
+        <div class="fila"><span>Distancia</span><span class="valor">${distancia.toFixed(2)} m</span></div>
+        <div class="fila"><span>Tiempo</span><span class="valor">${tiempo.toFixed(2)} s</span></div>
+      `;
+    },
+  };
+}

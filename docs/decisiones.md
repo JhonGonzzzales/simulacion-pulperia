@@ -107,5 +107,22 @@ compras). Son valores del concepto, **no** del local real.
 | La ruta se dibuja como una línea amarilla | Hace visible el recorrido calculado, que es el objeto de estudio. |
 | El animador vive en `src/view/clientes.js` | Es dibujo, no simulación: `src/sim` sigue sin saber que existe Three.js. |
 
+## Etapa 6 — Panel, cambio de escenario y compras en secuencia
+
+| Decisión | Por qué |
+|---|---|
+| Las compras se animan **una por vez, en secuencia** (no varios clientes a la vez) | El modelo simula **compras independientes**: no hay congestión ni interacción entre clientes. Mostrar 5 personas caminando juntas sugeriría un modelo de flujo que no existe, y el docente podría preguntar por una interacción que no se simuló. En secuencia se ve la variedad de canastas sin insinuar eso. |
+| Cada compra usa una canasta distinta del CSV | Muestra que el resultado depende de lo que lleva cada cliente, no de una sola canasta elegida a mano. |
+| **Botones en pantalla** para AS-IS / TO-BE | Es lo más claro en la defensa: se cambia de escenario en un clic, sin escribir direcciones. |
+| Las métricas se recalculan **en el navegador** al cambiar de escenario | Se usa la misma función (`correrReplicas` + `resumirReplicas`) que en la terminal, así los números coinciden. |
+| `crearZonas` devuelve un **grupo** | Permite borrar todas las zonas de un escenario anterior con una sola instrucción. |
+| El animador avisa cuando termina (`alTerminar`) | Permite encadenar la siguiente compra sin duplicar la lógica de tiempo. |
+| TO-BE 1 acerca **bebidas y snacks** a la entrada | Son las categorías que aparecen en más compras (48.5% y 27.2% con los datos de prueba). La alternativa se apoya en la frecuencia de compra. |
+
+**Resultado del cambio de escenario (datos de prueba):** AS-IS 19.27 m / 47.72 s;
+TO-BE 1 18.76 m / 47.21 s. La mejora es chica, y es un resultado válido: la
+alternativa todavía no está optimizada (etapa 7).
+
+
 
 

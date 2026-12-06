@@ -5,7 +5,7 @@ recorrido de compra de los clientes de una pulpería para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: Etapas 1 a 5 completadas
+## Estado actual: Etapas 1 a 6 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local (piso de 8 × 6 m con
   cuadrícula de 1 m, entrada y caja).
@@ -17,9 +17,11 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   desviación estándar y visitas por zona.
 - **Etapa 5:** un cliente animado recorre en 3D la ruta calculada por la
   simulación, con la ruta dibujada en el piso.
+- **Etapa 6:** panel con métricas y botones AS-IS / TO-BE 1; las compras se
+  animan una por vez, cada una con su canasta.
 
-Todavía **no hay** varios clientes, panel de métricas ni comparación entre
-escenarios: eso corresponde a las etapas 6 y 7.
+Falta la etapa 7: más alternativas TO-BE, comparación final y exportación de
+resultados.
 
 ## Resultados actuales (con datos de prueba)
 
@@ -102,11 +104,13 @@ index.html    página que carga el programa
 | `src/sim/replicas.js` | Corre N réplicas; cada una es un "día" de compras con semilla propia. |
 | `src/sim/metricas.js` | Promedio, desviación estándar y visitas por zona. |
 | `data/layout_asis.json` | Las 8 zonas de la distribución actual: nombre, color, `centro` del estante, tamaño y `parada`. |
+| `data/layout_toba.json` | Alternativa TO-BE 1: bebidas y snacks cerca de la entrada. |
 | `data/canastas.csv` | Ventas de ejemplo (**DATOS DE PRUEBA**): una fila por categoría de cada venta. |
 | `src/view/escena.js` | Escena, cámara, luces, renderer y bucle de dibujo. |
 | `src/view/local.js` | Dibuja piso, cuadrícula, entrada y caja. |
 | `src/view/zonas.js` | Dibuja las zonas del layout como cajas con etiqueta. |
 | `src/view/clientes.js` | Cliente 3D, camino en L, ruta dibujada y animación. |
+| `src/view/panel.js` | Panel HTML con botones de escenario, métricas y compra en curso. |
 | `src/main.js` | Une las piezas y arranca el dibujo. |
 | `tests/distancia.test.js` | Pruebas de distancia con casos calculados a mano. |
 | `tests/recorrido.test.js` | Pruebas de recorrido con un layout pequeño y números redondos. |
@@ -174,9 +178,10 @@ node scripts/recorrido_ejemplo.js
 
 ## La animación 3D
 
-Al abrir la página se anima **una compra**: la primera venta del archivo de
-canastas. El cliente recorre la ruta que calculó `src/sim`, dibujada como línea
-amarilla sobre el piso, y al terminar vuelve a empezar.
+Al abrir la página se animan **las compras una por vez**: cada una usa una
+canasta distinta del archivo, y al terminar entra la siguiente. El cliente
+recorre la ruta que calculó `src/sim`, dibujada como línea amarilla sobre el
+piso.
 
 - Camina a la velocidad del modelo (1 m/s), en tramos en L (primero x, después
   y), igual que la distancia Manhattan.
@@ -185,8 +190,23 @@ amarilla sobre el piso, y al terminar vuelve a empezar.
 - La ruta puede cruzar un estante: el modelo no usa pathfinding (limitación
   declarada en `docs/informe/1_3_alcance.md`).
 
-En la consola del navegador (F12) se imprime la canasta, la ruta, la distancia y
-el tiempo de esa compra.
+### Panel de información
+
+Arriba a la izquierda:
+
+- **Botones AS-IS / TO-BE 1:** cambian el escenario. Solo cambia el archivo de
+  layout; la lógica de simulación es la misma.
+- **Métricas del escenario:** distancia y tiempo promedio por compra con su
+  desviación estándar, calculadas con 30 réplicas (las mismas funciones que usa
+  `npm run replicas`).
+- **Compra en curso:** número, canasta, distancia y tiempo de esa compra.
+
+### Por qué no se muestran varios clientes a la vez
+
+El modelo simula **compras independientes**: no modela la interacción entre
+clientes ni la congestión dentro del local. Mostrar varias personas caminando
+juntas daría a entender un modelo de flujo que no existe. Por eso las compras se
+animan en secuencia.
 
 ## Convención de coordenadas
 
@@ -200,5 +220,5 @@ la del plano, y la entrada queda al fondo de la imagen.
 
 ## Qué sigue
 
-**Etapa 6:** varios clientes animados a la vez, panel con métricas en pantalla y
-cambio entre AS-IS y TO-BE.
+**Etapa 7:** segunda alternativa TO-BE, comparación de los tres escenarios y
+exportación de `docs/resultados.csv` con una fila por réplica y escenario.

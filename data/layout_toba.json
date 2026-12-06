@@ -1,0 +1,78 @@
+{
+  "nombre": "TO-BE 1 (productos mas vendidos cerca de la entrada)",
+  "descripcion": "Alternativa que acerca las categorias de mayor rotacion (bebidas y snacks) a la entrada y a la caja, y deja al fondo las de menor rotacion (limpieza, higiene, conservas). SUPUESTO: la rotacion no esta medida todavia; se basa en las canastas de prueba.",
+  "zonas": [
+    {
+      "id": "bebidas",
+      "nombre": "Bebidas",
+      "color": "#3d7bd9",
+      "centro": { "x": 0.4, "y": 1.2 },
+      "ancho": 0.8,
+      "profundidad": 1.2,
+      "parada": { "x": 1.2, "y": 1.2 }
+    },
+    {
+      "id": "snacks",
+      "nombre": "Snacks",
+      "color": "#d97b3d",
+      "centro": { "x": 7.6, "y": 1.2 },
+      "ancho": 0.8,
+      "profundidad": 1.2,
+      "parada": { "x": 6.8, "y": 1.2 }
+    },
+    {
+      "id": "panaderia",
+      "nombre": "Panaderia",
+      "color": "#d9a441",
+      "centro": { "x": 0.4, "y": 2.8 },
+      "ancho": 0.8,
+      "profundidad": 1.2,
+      "parada": { "x": 1.2, "y": 2.8 }
+    },
+    {
+      "id": "lacteos",
+      "nombre": "Lacteos",
+      "color": "#e8e4d9",
+      "centro": { "x": 0.4, "y": 4.4 },
+      "ancho": 0.8,
+      "profundidad": 1.2,
+      "parada": { "x": 1.2, "y": 4.4 }
+    },
+    {
+      "id": "abarrotes",
+      "nombre": "Abarrotes",
+      "color": "#7a8b3d",
+      "centro": { "x": 4.0, "y": 3.2 },
+      "ancho": 1.2,
+      "profundidad": 2.0,
+      "parada": { "x": 3.0, "y": 3.2 }
+    },
+    {
+      "id": "higiene",
+      "nombre": "Higiene personal",
+      "color": "#8a6fbf",
+      "centro": { "x": 1.6, "y": 5.6 },
+      "ancho": 1.6,
+      "profundidad": 0.8,
+      "parada": { "x": 1.6, "y": 4.9 }
+    },
+    {
+      "id": "limpieza",
+      "nombre": "Limpieza",
+      "color": "#4aa3a3",
+      "centro": { "x": 3.8, "y": 5.6 },
+      "ancho": 1.6,
+      "profundidad": 0.8,
+      "parada": { "x": 3.8, "y": 4.9 }
+    },
+    {
+      "id": "conservas",
+      "nombre": "Conservas",
+      "color": "#b5563f",
+      "centro": { "x": 6.2, "y": 5.6 },
+      "ancho": 2.0,
+      "profundidad": 0.8,
+      "parada": { "x": 6.2, "y": 4.9 }
+    }
+  ]
+}

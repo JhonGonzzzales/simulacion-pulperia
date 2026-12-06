@@ -17,8 +17,9 @@ export function crearEscena(contenedor) {
   );
   // Vista aerea en perspectiva: mira el local desde arriba y desde el fondo.
   // Asi el eje X del dibujo coincide con la izquierda/derecha del plano y los
-  // estantes del fondo no tapan las zonas de adelante.
-  camara.position.set(MEDIDAS_LOCAL.ancho / 2, 10, MEDIDAS_LOCAL.profundidad + 4);
+  // estantes del fondo no tapan las zonas de adelante. Se desplaza un poco a la
+  // izquierda para que el panel de informacion no tape las zonas de ese lado.
+  camara.position.set(MEDIDAS_LOCAL.ancho / 2 - 1.5, 10, MEDIDAS_LOCAL.profundidad + 4);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(window.devicePixelRatio);
@@ -28,7 +29,11 @@ export function crearEscena(contenedor) {
   // Permite girar y acercar la camara con el mouse (util para revisar el
   // modelo durante la defensa). Viene incluido en Three.js.
   const controles = new OrbitControls(camara, renderer.domElement);
-  controles.target.set(MEDIDAS_LOCAL.ancho / 2, 0, MEDIDAS_LOCAL.profundidad / 2 - 0.5);
+  controles.target.set(
+    MEDIDAS_LOCAL.ancho / 2 - 1.5,
+    0,
+    MEDIDAS_LOCAL.profundidad / 2 - 0.5
+  );
   controles.update();
 
   // Luz general (para que nada quede completamente negro) y una luz

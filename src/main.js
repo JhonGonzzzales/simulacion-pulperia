@@ -1,42 +1,108 @@
 import { crearEscena } from './view/escena.js';
 import { crearLocal } from './view/local.js';
 import { crearZonas } from './view/zonas.js';
-import { crearCliente, dibujarRuta, crearAnimador } from './view/clientes.js';
+import {
+  crearCliente,
+  construirCamino,
+  dibujarRuta,
+  crearAnimador,
+} from './view/clientes.js';
+import { crearPanel } from './view/panel.js';
 import { calcularRecorrido } from './sim/recorrido.js';
 import { parsearCanastas } from './sim/canastas.js';
+import { correrReplicas } from './sim/replicas.js';
+import { resumirReplicas } from './sim/metricas.js';
 
-// Punto de entrada del programa: arma la escena, dibuja el local y las zonas,
-// y anima un cliente que recorre una canasta.
+// Escenarios disponibles. Solo cambia el archivo de layout: el codigo de
+// simulacion y de dibujo es el mismo para todos.
+const ESCENARIOS = [
+  { id: 'asis', nombre: 'AS-IS', archivo: '/data/layout_asis.json' },
+  { id: 'toba', nombre: 'TO-BE 1', archivo: '/data/layout_toba.json' },
+];
 
-// El layout se lee de un archivo JSON. En la etapa 6 se podra cambiar por
-// otro archivo (TO-BE) sin tocar el codigo de dibujo.
-const layout = await (await fetch('/data/layout_asis.json')).json();
-
-// Las canastas salen del archivo de ventas (por ahora, datos de prueba).
+// Datos de entrada: las canastas de compra.
 const textoCanastas = await (await fetch('/data/canastas.csv')).text();
 const canastas = parsearCanastas(textoCanastas);
 
-// Se anima una compra: la primera venta del archivo.
-const canasta = canastas[0];
-const recorrido = calcularRecorrido(canasta, layout.zonas);
-
-console.log('Canasta:', canasta.join(', '));
-console.log('Ruta:', recorrido.orden.join(' -> '));
-console.log('Distancia:', recorrido.distancia.toFixed(2), 'm');
-console.log('Tiempo:', recorrido.tiempo.toFixed(2), 's');
-
+// Escena 3D: local y cliente (el cliente se reutiliza en todas las compras).
 const contenedor = document.querySelector('#app');
 const { escena, iniciar } = crearEscena(contenedor);
-
 crearLocal(escena);
-crearZonas(escena, layout);
-
-// Ruta calculada por la simulacion y cliente que la recorre.
-dibujarRuta(escena, recorrido.puntos);
 
 const cliente = crearCliente();
 escena.add(cliente);
-const animarCliente = crearAnimador(cliente, recorrido.puntos);
 
-// La escena llama al animador en cada cuadro.
-iniciar(animarCliente);
+// Estado del escenario que se esta mostrando.
+const estado = {
+  layout: null,
+  grupoZonas: null,
+  lineaRuta: null,
+  animar: () => {},
+  indiceCompra: 0,
+  generacion: 0, // cambia al cambiar de escenario, para cortar animaciones viejas
+};
+
+const panel = crearPanel(ESCENARIOS, (id) => cambiarEscenario(id));
+
+// Carga un escenario: redibuja las zonas, recalcula las metricas y empieza a
+// animar las compras una por una.
+async function cambiarEscenario(id) {
+  const escenario = ESCENARIOS.find((e) => e.id === id);
+  const layout = await (await fetch(escenario.archivo)).json();
+
+  estado.generacion += 1;
+  const generacion = estado.generacion;
+
+  if (estado.grupoZonas) escena.remove(estado.grupoZonas);
+  if (estado.lineaRuta) escena.remove(estado.lineaRuta);
+
+  estado.layout = layout;
+  estado.grupoZonas = crearZonas(escena, layout);
+  estado.lineaRuta = null;
+  estado.indiceCompra = 0;
+
+  panel.marcarActivo(id);
+
+  // Metricas del escenario con el mismo metodo que en la terminal.
+  const replicas = correrReplicas(canastas, layout.zonas);
+  panel.mostrarMetricas(resumirReplicas(replicas, layout.zonas), escenario.nombre);
+
+  iniciarCompra(generacion);
+}
+
+// Anima UNA compra. Cuando termina, empieza la siguiente (no se muestran
+// varios clientes a la vez: el modelo simula compras independientes).
+function iniciarCompra(generacion) {
+  if (generacion !== estado.generacion) return;
+
+  const canasta = canastas[estado.indiceCompra % canastas.length];
+  const recorrido = calcularRecorrido(canasta, estado.layout.zonas);
+
+  if (estado.lineaRuta) escena.remove(estado.lineaRuta);
+  estado.lineaRuta = dibujarRuta(escena, construirCamino(recorrido.puntos));
+
+  panel.mostrarCompra({
+    numero: (estado.indiceCompra % canastas.length) + 1,
+    total: canastas.length,
+    nombres: canasta.map(nombreDeCategoria),
+    distancia: recorrido.distancia,
+    tiempo: recorrido.tiempo,
+  });
+
+  estado.animar = crearAnimador(cliente, recorrido.puntos, {
+    alTerminar: () => {
+      estado.indiceCompra += 1;
+      setTimeout(() => iniciarCompra(generacion), 700);
+    },
+  });
+}
+
+function nombreDeCategoria(id) {
+  const zona = estado.layout.zonas.find((z) => z.id === id);
+  return zona ? zona.nombre : id;
+}
+
+// El bucle de dibujo llama a la animacion de la compra en curso.
+iniciar((delta) => estado.animar(delta));
+
+await cambiarEscenario('asis');

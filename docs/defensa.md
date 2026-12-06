@@ -153,5 +153,40 @@ Qué decir de cada archivo, en lenguaje simple. Se completa una sección por eta
 > mueve entre puntos de parada en línea recta por pasillo. Con pasillos anchos y
 > pocas zonas, el orden de visita pesa mucho más que esquivar un mueble."
 
+---
+
+## Etapa 6 — Panel, escenarios y compras en secuencia
+
+| Archivo | Qué decir |
+|---|---|
+| `src/view/panel.js` | "Dibuja el panel HTML encima del 3D: botones de escenario, métricas de las réplicas y los datos de la compra que se está animando." |
+| `src/main.js` | "Es el director de orquesta: carga el layout elegido, redibuja las zonas, recalcula las métricas con las mismas funciones de la terminal y encadena las compras." |
+| `data/layout_toba.json` | "La alternativa TO-BE 1: bebidas y snacks cerca de la entrada, y las categorías de menor rotación al fondo." |
+| `src/view/zonas.js` | "Ahora devuelve un grupo con todas las zonas, para poder borrarlas de una vez al cambiar de escenario." |
+| `src/view/clientes.js` | "El animador avisa cuando termina la compra, y así empieza la siguiente." |
+
+**Preguntas probables:**
+
+*¿Por qué no hay varios clientes caminando al mismo tiempo?*
+> "Porque el modelo simula compras independientes: no modela la interacción
+> entre clientes ni la congestión. Si mostrara cinco personas a la vez, daría a
+> entender que sí lo hace. En secuencia se ve la variedad de canastas sin
+> prometer algo que el modelo no calcula."
+
+*¿Las métricas del panel son las mismas que las de la terminal?*
+> "Sí, porque el panel llama a las mismas funciones (`correrReplicas` y
+> `resumirReplicas`). No hay dos cálculos distintos que puedan discrepar."
+
+*¿Cómo se que el TO-BE es mejor?*
+> "Porque se corre el mismo modelo con las mismas canastas y solo cambia el
+> archivo de layout. La diferencia que aparece es efecto de la distribución,
+> no de los datos."
+
+*¿Por qué la mejora es tan chica?*
+> "Porque esa alternativa todavía no está optimizada: solo acerca dos
+> categorías. En la etapa 7 se prueban otras distribuciones y se elige la
+> mejor."
+
+
 
 

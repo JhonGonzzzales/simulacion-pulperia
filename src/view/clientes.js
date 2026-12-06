@@ -43,6 +43,7 @@ export function construirCamino(puntos) {
 }
 
 // Dibuja la ruta como una linea sobre el piso.
+// Devuelve la linea para poder borrarla cuando se cambia de compra.
 export function dibujarRuta(escena, camino) {
   const puntos3D = camino.map((p) => aPosicion3D(p, 0.03));
   const geometria = new THREE.BufferGeometry().setFromPoints(puntos3D);
@@ -52,6 +53,7 @@ export function dibujarRuta(escena, camino) {
     new THREE.LineBasicMaterial({ color: 0xffc107 })
   );
   escena.add(linea);
+  return linea;
 }
 
 // Crea el animador del cliente. Devuelve una funcion que hay que llamar en
@@ -60,10 +62,13 @@ export function dibujarRuta(escena, camino) {
 // El cliente avanza a la velocidad de caminata del modelo y hace una pausa
 // corta en cada parada. La pausa es solo visual: el tiempo que se informa en
 // las metricas lo calcula la simulacion, no la animacion.
+//
+// Al llegar a la salida llama a opciones.alTerminar() una sola vez, para que
+// el programa pueda empezar la siguiente compra.
 export function crearAnimador(cliente, puntos, opciones = {}) {
   const velocidad = opciones.velocidad ?? VELOCIDAD_CAMINATA;
   const pausa = opciones.pausa ?? 0.4;
-  const esperaFinal = opciones.esperaFinal ?? 2;
+  const alTerminar = opciones.alTerminar ?? (() => {});
 
   const camino = construirCamino(puntos);
   const tramos = [];
@@ -82,15 +87,22 @@ export function crearAnimador(cliente, puntos, opciones = {}) {
 
   const duracionTotal = tiempo;
   let transcurrido = 0;
+  let terminado = false;
 
   // Posicion inicial: la entrada.
   cliente.position.copy(aPosicion3D(puntos[0], 0));
 
   return function actualizar(delta) {
+    if (terminado) return;
+
     transcurrido += delta;
 
-    // Al terminar, espera un momento y vuelve a empezar (util en la defensa).
-    if (transcurrido > duracionTotal + esperaFinal) transcurrido = 0;
+    if (transcurrido >= duracionTotal) {
+      terminado = true;
+      cliente.position.copy(aPosicion3D(puntos[puntos.length - 1], 0));
+      alTerminar();
+      return;
+    }
 
     const tramo = tramos.find(
       (t) => transcurrido >= t.inicio && transcurrido <= t.fin

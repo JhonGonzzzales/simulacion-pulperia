@@ -6,14 +6,19 @@ import { aPosicion3D } from './local.js';
 // Para cada zona usa dos datos distintos:
 //   centro -> donde se dibuja el estante
 //   parada -> el punto donde el cliente se detiene (lo usara la simulacion)
+//
+// Devuelve un grupo con todo lo dibujado, para poder borrarlo de una vez
+// cuando se cambia de escenario.
 export function crearZonas(escena, layout) {
+  const grupo = new THREE.Group();
+
   for (const zona of layout.zonas) {
     const estante = new THREE.Mesh(
       new THREE.BoxGeometry(zona.ancho, ALTO_ESTANTE, zona.profundidad),
       new THREE.MeshStandardMaterial({ color: zona.color })
     );
     estante.position.copy(aPosicion3D(zona.centro, ALTO_ESTANTE / 2));
-    escena.add(estante);
+    grupo.add(estante);
 
     // Contorno oscuro para que el estante se distinga del piso.
     const contorno = new THREE.LineSegments(
@@ -21,15 +26,16 @@ export function crearZonas(escena, layout) {
       new THREE.LineBasicMaterial({ color: 0x333333 })
     );
     contorno.position.copy(estante.position);
-    escena.add(contorno);
+    grupo.add(contorno);
 
     // Etiqueta flotante con el nombre de la categoria.
     const etiqueta = crearEtiqueta(zona.nombre);
-    etiqueta.position.copy(
-      aPosicion3D(zona.centro, ALTO_ESTANTE + 0.45)
-    );
-    escena.add(etiqueta);
+    etiqueta.position.copy(aPosicion3D(zona.centro, ALTO_ESTANTE + 0.45));
+    grupo.add(etiqueta);
   }
+
+  escena.add(grupo);
+  return grupo;
 }
 
 // Crea un cartel con texto usando un canvas 2D como textura.
