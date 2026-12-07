@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
-    "replicas": "node scripts/replicas.js"
+    "replicas": "node scripts/replicas.js",
+    "comparar": "node scripts/comparar.js"
   },
   "dependencies": {
     "three": "^0.187.0"

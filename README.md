@@ -5,36 +5,38 @@ recorrido de compra de los clientes de una pulpería para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: Etapas 1 a 6 completadas
+## Estado actual: Etapas 1 a 7 completadas (proyecto base terminado)
 
-- **Etapa 1:** proyecto base con Vite y escena 3D del local (piso de 8 × 6 m con
-  cuadrícula de 1 m, entrada y caja).
-- **Etapa 2:** las 8 zonas de categorías se leen desde `data/layout_asis.json` y
-  se dibujan como cajas de color con su etiqueta flotante.
-- **Etapa 3:** lógica de simulación en `src/sim` (distancia, recorrido de una
-  canasta, generador con semilla, lectura de canastas) con tests en Node.
-- **Etapa 4:** réplicas y métricas desde la terminal: 30 réplicas, promedio,
-  desviación estándar y visitas por zona.
-- **Etapa 5:** un cliente animado recorre en 3D la ruta calculada por la
-  simulación, con la ruta dibujada en el piso.
-- **Etapa 6:** panel con métricas y botones AS-IS / TO-BE 1; las compras se
-  animan una por vez, cada una con su canasta.
+- **Etapa 1:** proyecto base con Vite y escena 3D del local.
+- **Etapa 2:** las 8 zonas se leen desde `data/layout_asis.json` y se dibujan con
+  etiqueta.
+- **Etapa 3:** lógica de simulación en `src/sim` con tests en Node.
+- **Etapa 4:** réplicas y métricas desde la terminal.
+- **Etapa 5:** cliente animado en 3D siguiendo la ruta calculada.
+- **Etapa 6:** panel con métricas y botones AS-IS / TO-BE 1.
+- **Etapa 7:** TO-BE 2, comparación de los tres escenarios y exportación de
+  `docs/resultados.csv`.
 
-Falta la etapa 7: más alternativas TO-BE, comparación final y exportación de
-resultados.
+Los resultados siguen siendo **con datos de prueba y supuestos**. Al medir el
+local y cargar las ventas reales, los números cambian; el código no.
 
 ## Resultados actuales (con datos de prueba)
 
 ```
-npm run replicas
+npm run comparar
 
-Distancia promedio por compra: 19.27 m  (desv. est. entre replicas: 0.49 m)
-Tiempo promedio por compra:    47.72 s  (desv. est. entre replicas: 1.72 s)
-Zona mas visitada: Bebidas (48.5% de las compras)
+Escenario | Dist. prom (m) | Desv. est. | Tiempo prom (s) | Mejora dist.
+AS-IS     |         19.27 |      0.49 |          47.72 |       0.0%
+TO-BE 1   |         18.76 |      0.55 |          47.21 |       2.6%
+TO-BE 2   |         17.53 |      0.54 |          45.99 |       9.0%
 ```
 
 Estos números son del modelo funcionando con **datos de prueba y supuestos**;
 no son todavía los resultados del local real.
+
+**Hallazgo:** caminar ocupa unos 19 s de los 47.7 s de una compra promedio. El
+resto son los 12 s fijos por categoría. Por eso la mejora en tiempo (3.6%) es
+menor que la mejora en distancia (9.0%).
 
 ## Cómo ejecutarlo
 
@@ -68,6 +70,12 @@ npm run replicas
 ```
 
 Esto también guarda `docs/resultados_asis.csv`.
+
+Para comparar los tres escenarios y generar `docs/resultados.csv`:
+
+```bash
+npm run comparar
+```
 
 Para comprobar que compila para producción (opcional):
 
@@ -105,6 +113,7 @@ index.html    página que carga el programa
 | `src/sim/metricas.js` | Promedio, desviación estándar y visitas por zona. |
 | `data/layout_asis.json` | Las 8 zonas de la distribución actual: nombre, color, `centro` del estante, tamaño y `parada`. |
 | `data/layout_toba.json` | Alternativa TO-BE 1: bebidas y snacks cerca de la entrada. |
+| `data/layout_tob2.json` | Alternativa TO-BE 2: categorías que se compran juntas, próximas. |
 | `data/canastas.csv` | Ventas de ejemplo (**DATOS DE PRUEBA**): una fila por categoría de cada venta. |
 | `src/view/escena.js` | Escena, cámara, luces, renderer y bucle de dibujo. |
 | `src/view/local.js` | Dibuja piso, cuadrícula, entrada y caja. |
@@ -117,6 +126,7 @@ index.html    página que carga el programa
 | `tests/metricas.test.js` | Pruebas de promedio, desviación estándar y repetibilidad con la misma semilla. |
 | `scripts/recorrido_ejemplo.js` | Muestra por terminal una canasta, su ruta, distancia y tiempo. |
 | `scripts/replicas.js` | Corre las réplicas, imprime la tabla y guarda `docs/resultados_asis.csv`. |
+| `scripts/comparar.js` | Compara los tres escenarios y guarda `docs/resultados.csv`. |
 
 ## Cómo cambiar la distribución
 
@@ -220,5 +230,10 @@ la del plano, y la entrada queda al fondo de la imagen.
 
 ## Qué sigue
 
-**Etapa 7:** segunda alternativa TO-BE, comparación de los tres escenarios y
-exportación de `docs/resultados.csv` con una fila por réplica y escenario.
+1. **Datos reales:** medir el local, levantar la ubicación de las categorías y
+   cargar las ventas reales (ver `docs/informe/_pendientes.md`).
+2. **Validación:** medir 10 a 15 recorridos reales y comparar contra el simulador
+   (sección 3.4 del informe).
+3. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
+   tabla comparativa, boxplots e intervalos de confianza desde
+   `docs/resultados.csv`.

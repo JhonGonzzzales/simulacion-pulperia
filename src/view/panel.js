@@ -36,13 +36,18 @@ export function crearPanel(escenarios, alElegirEscenario) {
     },
 
     // Metricas del escenario: promedios de las replicas.
-    mostrarMetricas(resumen, nombreEscenario) {
+    // mejoraPorcentaje es null para el AS-IS (es la base de comparacion).
+    mostrarMetricas(resumen, nombreEscenario, mejoraPorcentaje) {
+      const mejora =
+        mejoraPorcentaje === null ? '—' : `${mejoraPorcentaje.toFixed(1)}%`;
+
       cajaMetricas.innerHTML = `
         <div class="fila"><span>Escenario</span><span class="valor">${nombreEscenario}</span></div>
         <div class="fila"><span>Distancia promedio</span><span class="valor">${resumen.distanciaPromedio.toFixed(2)} m</span></div>
         <div class="fila"><span>Desv. estándar</span><span class="valor">${resumen.distanciaDesviacion.toFixed(2)} m</span></div>
         <div class="fila"><span>Tiempo promedio</span><span class="valor">${resumen.tiempoPromedio.toFixed(2)} s</span></div>
         <div class="fila"><span>Desv. estándar</span><span class="valor">${resumen.tiempoDesviacion.toFixed(2)} s</span></div>
+        <div class="fila"><span>Mejora vs AS-IS</span><span class="valor">${mejora}</span></div>
         <div class="nota">${resumen.totalCompras} compras simuladas</div>
       `;
     },

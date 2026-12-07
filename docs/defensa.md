@@ -187,6 +187,45 @@ Qué decir de cada archivo, en lenguaje simple. Se completa una sección por eta
 > categorías. En la etapa 7 se prueban otras distribuciones y se elige la
 > mejor."
 
+---
+
+## Etapa 7 — TO-BE 2 y comparación
+
+| Archivo | Qué decir |
+|---|---|
+| `data/layout_tob2.json` | "Alternativa por afinidad: junta las categorías que aparecen en las mismas compras (panadería con lácteos, bebidas con snacks, limpieza con higiene)." |
+| `scripts/comparar.js` | "Corre los tres escenarios con las mismas canastas y semillas, imprime la tabla comparativa y guarda `docs/resultados.csv`." |
+| `docs/resultados.csv` | "Una fila por réplica y escenario. Sirve para el informe y para el análisis estadístico." |
+| `src/view/panel.js` | "Ahora muestra también el porcentaje de mejora contra el AS-IS." |
+
+**Resultado:**
+
+| Escenario | Distancia | Tiempo | Mejora |
+|---|---|---|---|
+| AS-IS | 19.27 m | 47.72 s | — |
+| TO-BE 1 | 18.76 m | 47.21 s | 2.6% |
+| TO-BE 2 | 17.53 m | 45.99 s | 9.0% |
+
+**Preguntas probables:**
+
+*¿Por qué la mejora en tiempo (3.6%) es mucho menor que la mejora en distancia (9.0%)?*
+> "Porque el tiempo no es solo caminar. De los 47.72 s de una compra promedio,
+> 19.27 s son recorrido y el resto son los 12 s fijos por categoría. Si bajo la
+> distancia un 9%, bajo 1.7 segundos de caminata, que es apenas el 3.6% del
+> total. Para bajar el tiempo de verdad hay que reducir también el tiempo de
+> búsqueda del producto."
+
+*¿Cómo sabes que la mejora es por la distribución y no por el azar?*
+> "Porque los tres escenarios usan las mismas canastas y las mismas semillas: la
+> única variable que cambia es el archivo de layout. Además, la diferencia
+> (1.74 m) es más de tres veces la desviación estándar entre réplicas (0.54 m)."
+
+*¿Cuál es la mejor alternativa y por qué?*
+> "TO-BE 2, con 17.53 m. Porque agrupa las categorías que se compran juntas: el
+> cliente que lleva bebidas y snacks recorre 14.80 m en lugar de 23.60 m, sin
+> caminar de un extremo al otro del local."
+
+
 
 
 

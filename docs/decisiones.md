@@ -123,6 +123,35 @@ compras). Son valores del concepto, **no** del local real.
 TO-BE 1 18.76 m / 47.21 s. La mejora es chica, y es un resultado válido: la
 alternativa todavía no está optimizada (etapa 7).
 
+## Etapa 7 — TO-BE 2, comparación y exportación
+
+| Decisión | Por qué |
+|---|---|
+| TO-BE 2 agrupa por **afinidad** (panadería con lácteos, bebidas con snacks, limpieza con higiene) | Si dos categorías aparecen casi siempre en la misma compra, tenerlas juntas elimina un cruce del local por venta. |
+| Se comparan los tres escenarios con **las mismas canastas y las mismas semillas** | La única diferencia entre resultados es la distribución. Si cambiaran las canastas o las semillas, la comparación no sería válida. |
+| `docs/resultados.csv` guarda **una fila por réplica y escenario** | Es el formato que permite calcular promedios, desviaciones, boxplots e intervalos de confianza después. |
+| El panel muestra el **% de mejora** contra el AS-IS | Es la forma más directa de responder "¿cuánto mejora?". |
+
+**Resultado (datos de prueba):**
+
+| Escenario | Distancia | Tiempo | Mejora distancia |
+|---|---|---|---|
+| AS-IS | 19.27 m | 47.72 s | — |
+| TO-BE 1 | 18.76 m | 47.21 s | 2.6% |
+| TO-BE 2 | 17.53 m | 45.99 s | **9.0%** |
+
+## Hallazgo importante: el tiempo no depende solo del recorrido
+
+En el AS-IS, caminar ocupa **19.27 s de los 47.72 s** de una compra promedio
+(≈40%). El resto son los 12 s fijos por categoría (2.37 categorías en promedio).
+
+Consecuencia para el informe: una mejora del 9% en distancia se convierte en
+solo 3.6% de mejora en tiempo. **Si se quiere reducir el tiempo total, hay que
+atacar también el tiempo de búsqueda del producto** (señalización, orden dentro
+del estante), no solo la ubicación de las categorías. Es una conclusión honesta
+y defendible.
+
+
 
 
 

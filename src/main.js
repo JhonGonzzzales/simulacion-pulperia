@@ -18,6 +18,7 @@ import { resumirReplicas } from './sim/metricas.js';
 const ESCENARIOS = [
   { id: 'asis', nombre: 'AS-IS', archivo: '/data/layout_asis.json' },
   { id: 'toba', nombre: 'TO-BE 1', archivo: '/data/layout_toba.json' },
+  { id: 'tob2', nombre: 'TO-BE 2', archivo: '/data/layout_tob2.json' },
 ];
 
 // Datos de entrada: las canastas de compra.
@@ -40,6 +41,7 @@ const estado = {
   animar: () => {},
   indiceCompra: 0,
   generacion: 0, // cambia al cambiar de escenario, para cortar animaciones viejas
+  baseAsis: null, // metricas del AS-IS, para calcular el % de mejora
 };
 
 const panel = crearPanel(ESCENARIOS, (id) => cambiarEscenario(id));
@@ -65,7 +67,19 @@ async function cambiarEscenario(id) {
 
   // Metricas del escenario con el mismo metodo que en la terminal.
   const replicas = correrReplicas(canastas, layout.zonas);
-  panel.mostrarMetricas(resumirReplicas(replicas, layout.zonas), escenario.nombre);
+  const resumen = resumirReplicas(replicas, layout.zonas);
+
+  // El AS-IS es la base contra la que se mide la mejora.
+  if (id === 'asis') estado.baseAsis = resumen;
+
+  const mejora =
+    estado.baseAsis && id !== 'asis'
+      ? ((estado.baseAsis.distanciaPromedio - resumen.distanciaPromedio) /
+          estado.baseAsis.distanciaPromedio) *
+        100
+      : null;
+
+  panel.mostrarMetricas(resumen, escenario.nombre, mejora);
 
   iniciarCompra(generacion);
 }
