@@ -1,6 +1,6 @@
 import { crearEscena } from './view/escena.js';
 import { crearLocal } from './view/local.js';
-import { crearZonas } from './view/zonas.js';
+import { crearPlano3D } from './view/plano3d.js';
 import {
   crearCliente,
   construirCamino,
@@ -8,35 +8,39 @@ import {
   crearAnimador,
 } from './view/clientes.js';
 import { crearPanel } from './view/panel.js';
-import { calcularRecorrido } from './sim/recorrido.js';
+import { nombreCategoria } from './view/nombres.js';
 import { parsearCanastas } from './sim/canastas.js';
-import { correrReplicas } from './sim/replicas.js';
-import { resumirReplicas } from './sim/metricas.js';
+import { crearGrafo } from './sim/grafo.js';
+import { crearEscenario } from './sim/escenario.js';
+import { calcularRuta } from './sim/ruta.js';
+import { correrReplicas, resumirReplicas } from './sim/simulacion.js';
 
-// Escenarios disponibles. Solo cambia el archivo de layout: el codigo de
-// simulacion y de dibujo es el mismo para todos.
+// Escenarios disponibles. Solo cambia el archivo de asignacion: el plano, el
+// codigo de simulacion y el de dibujo son los mismos para todos.
 const ESCENARIOS = [
-  { id: 'asis', nombre: 'AS-IS', archivo: '/data/layout_asis.json' },
-  { id: 'toba', nombre: 'TO-BE 1', archivo: '/data/layout_toba.json' },
-  { id: 'tob2', nombre: 'TO-BE 2', archivo: '/data/layout_tob2.json' },
+  { id: 'asis', nombre: 'AS-IS', archivo: '/data/asignacion_asis.json' },
+  { id: 'toba', nombre: 'TO-BE A', archivo: '/data/asignacion_tobe_a.json' },
+  { id: 'tobb', nombre: 'TO-BE B', archivo: '/data/asignacion_tobe_b.json' },
 ];
 
-// Datos de entrada: las canastas de compra.
+// Datos de entrada: el plano (nodos, estantes, cajas) y las canastas.
+const plano = await (await fetch('/data/plano_asis.json')).json();
 const textoCanastas = await (await fetch('/data/canastas.csv')).text();
 const canastas = parsearCanastas(textoCanastas);
+const grafo = crearGrafo(plano);
 
 // Escena 3D: local y cliente (el cliente se reutiliza en todas las compras).
 const contenedor = document.querySelector('#app');
-const { escena, iniciar } = crearEscena(contenedor);
-crearLocal(escena);
+const { escena, iniciar } = crearEscena(contenedor, plano);
+crearLocal(escena, plano);
 
 const cliente = crearCliente();
 escena.add(cliente);
 
 // Estado del escenario que se esta mostrando.
 const estado = {
-  layout: null,
-  grupoZonas: null,
+  escenario: null,
+  grupoPlano: null,
   lineaRuta: null,
   animar: () => {},
   indiceCompra: 0,
@@ -46,28 +50,31 @@ const estado = {
 
 const panel = crearPanel(ESCENARIOS, (id) => cambiarEscenario(id));
 
-// Carga un escenario: redibuja las zonas, recalcula las metricas y empieza a
-// animar las compras una por una.
+// Carga un escenario: dibuja el plano con las categorias asignadas, calcula
+// las metricas y empieza a animar las compras una por una.
 async function cambiarEscenario(id) {
-  const escenario = ESCENARIOS.find((e) => e.id === id);
-  const layout = await (await fetch(escenario.archivo)).json();
-
   estado.generacion += 1;
   const generacion = estado.generacion;
 
-  if (estado.grupoZonas) escena.remove(estado.grupoZonas);
+  const elegido = ESCENARIOS.find((e) => e.id === id);
+  const asignacion = await (await fetch(elegido.archivo)).json();
+  if (generacion !== estado.generacion) return; // se eligio otro mientras cargaba
+
+  const escenario = crearEscenario(plano, asignacion);
+
+  if (estado.grupoPlano) escena.remove(estado.grupoPlano);
   if (estado.lineaRuta) escena.remove(estado.lineaRuta);
 
-  estado.layout = layout;
-  estado.grupoZonas = crearZonas(escena, layout);
+  estado.escenario = escenario;
+  estado.grupoPlano = crearPlano3D(escena, plano, escenario);
   estado.lineaRuta = null;
   estado.indiceCompra = 0;
 
   panel.marcarActivo(id);
 
   // Metricas del escenario con el mismo metodo que en la terminal.
-  const replicas = correrReplicas(canastas, layout.zonas);
-  const resumen = resumirReplicas(replicas, layout.zonas);
+  const replicas = correrReplicas(canastas, escenario, grafo);
+  const resumen = resumirReplicas(replicas, escenario);
 
   // El AS-IS es la base contra la que se mide la mejora.
   if (id === 'asis') estado.baseAsis = resumen;
@@ -79,7 +86,7 @@ async function cambiarEscenario(id) {
         100
       : null;
 
-  panel.mostrarMetricas(resumen, escenario.nombre, mejora);
+  panel.mostrarMetricas(resumen, elegido.nombre, mejora);
 
   iniciarCompra(generacion);
 }
@@ -90,30 +97,30 @@ function iniciarCompra(generacion) {
   if (generacion !== estado.generacion) return;
 
   const canasta = canastas[estado.indiceCompra % canastas.length];
-  const recorrido = calcularRecorrido(canasta, estado.layout.zonas);
+  const ruta = calcularRuta(canasta, estado.escenario, grafo);
+  const puntos = construirCamino(ruta.camino, plano);
 
   if (estado.lineaRuta) escena.remove(estado.lineaRuta);
-  estado.lineaRuta = dibujarRuta(escena, construirCamino(recorrido.puntos));
+  estado.lineaRuta = dibujarRuta(escena, puntos);
 
   panel.mostrarCompra({
     numero: (estado.indiceCompra % canastas.length) + 1,
     total: canastas.length,
-    nombres: canasta.map(nombreDeCategoria),
-    distancia: recorrido.distancia,
-    tiempo: recorrido.tiempo,
+    nombres: canasta.map(nombreCategoria),
+    distancia: ruta.distanciaTotal,
+    compra: ruta.distanciaCompra,
+    salida: ruta.distanciaSalida,
+    pago: ruta.nodoPago,
+    tiempo: ruta.tiempo,
   });
 
-  estado.animar = crearAnimador(cliente, recorrido.puntos, {
+  estado.animar = crearAnimador(cliente, puntos, {
+    pausas: ruta.indicesParadas,
     alTerminar: () => {
       estado.indiceCompra += 1;
       setTimeout(() => iniciarCompra(generacion), 700);
     },
   });
-}
-
-function nombreDeCategoria(id) {
-  const zona = estado.layout.zonas.find((z) => z.id === id);
-  return zona ? zona.nombre : id;
 }
 
 // El bucle de dibujo llama a la animacion de la compra en curso.

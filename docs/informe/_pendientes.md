@@ -46,3 +46,17 @@ es un recordatorio de lo que falta medir o confirmar.
 
 No se escribe ninguna sección con datos inventados. Donde falta un dato queda un
 marcador `[PENDIENTE: ...]` y se anota en esta tabla.
+
+## Actualización al modelo de grafo (pendiente, etapa 11)
+
+El modelo cambió en las etapas 8 a 10: ya no usa 8 zonas ni distancia Manhattan.
+Antes de entregar hay que reescribir estas partes, que hoy describen el modelo
+viejo:
+
+| Archivo | Qué corregir |
+|---|---|
+| `1_3_alcance.md` | Zonas → estantes del plano 6 × 12; Manhattan/sin pathfinding → grafo y Dijkstra; límites nuevos (cajas sin filas, geometría de croquis). |
+| `3_1_datos.md` | Fuente de la geometría (croquis `plano_asis.png`) y de las asignaciones (propuestas de prueba). |
+| `3_3_modelo.md` | Reescribir con nodos, caminos, Dijkstra, asignación y las tres distancias; actualizar variables y archivos. |
+| `2_2_proceso.md` | Revisar el diagrama: "recorrer zonas" → "recorrer paradas del grafo". |
+| `docs/defensa.md` | Reemplazar las respuestas sobre Manhattan, zonas y falta de pathfinding por el grafo y Dijkstra. |

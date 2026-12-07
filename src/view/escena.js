@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { MEDIDAS_LOCAL } from '../sim/config.js';
 
 // Crea lo minimo para poder dibujar: escena, camara, luces y renderer.
-// Devuelve las piezas por separado para que otras partes del programa
-// puedan agregar objetos a la escena.
-export function crearEscena(contenedor) {
+// Las medidas salen del plano, para que la camara se ajuste sola si el local
+// cambia de tamano.
+export function crearEscena(contenedor, plano) {
+  const { ancho, largo } = plano.dimensiones_m;
+
   const escena = new THREE.Scene();
   escena.background = new THREE.Color(0x1b1f24);
 
@@ -17,9 +18,9 @@ export function crearEscena(contenedor) {
   );
   // Vista aerea en perspectiva: mira el local desde arriba y desde el fondo.
   // Asi el eje X del dibujo coincide con la izquierda/derecha del plano y los
-  // estantes del fondo no tapan las zonas de adelante. Se desplaza un poco a la
-  // izquierda para que el panel de informacion no tape las zonas de ese lado.
-  camara.position.set(MEDIDAS_LOCAL.ancho / 2 - 1.5, 10, MEDIDAS_LOCAL.profundidad + 4);
+  // estantes del fondo no tapan los de adelante. Se desplaza un poco a la
+  // izquierda para que el panel de informacion no tape ese lado.
+  camara.position.set(ancho / 2 - 1.5, 11, largo + 6);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(window.devicePixelRatio);
@@ -29,11 +30,7 @@ export function crearEscena(contenedor) {
   // Permite girar y acercar la camara con el mouse (util para revisar el
   // modelo durante la defensa). Viene incluido en Three.js.
   const controles = new OrbitControls(camara, renderer.domElement);
-  controles.target.set(
-    MEDIDAS_LOCAL.ancho / 2 - 1.5,
-    0,
-    MEDIDAS_LOCAL.profundidad / 2 - 0.5
-  );
+  controles.target.set(ancho / 2 - 1.5, 0, largo / 2 - 0.5);
   controles.update();
 
   // Luz general (para que nada quede completamente negro) y una luz
@@ -45,11 +42,11 @@ export function crearEscena(contenedor) {
 
   // Si cambia el tamaño de la ventana, se ajusta la camara y el lienzo.
   window.addEventListener('resize', () => {
-    const ancho = contenedor.clientWidth;
-    const alto = contenedor.clientHeight;
-    camara.aspect = ancho / alto;
+    const anchoVentana = contenedor.clientWidth;
+    const altoVentana = contenedor.clientHeight;
+    camara.aspect = anchoVentana / altoVentana;
     camara.updateProjectionMatrix();
-    renderer.setSize(ancho, alto);
+    renderer.setSize(anchoVentana, altoVentana);
   });
 
   // Bucle de dibujo: se repite en cada cuadro del navegador.

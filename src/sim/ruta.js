@@ -23,6 +23,7 @@ import { VELOCIDAD_CAMINATA, TIEMPO_FIJO_POR_CATEGORIA } from './config.js';
 // Devuelve:
 //   orden          -> categorias en el orden en que se visitaron
 //   paradas        -> [{ categoria, estante, nodo }] en ese orden
+//   indicesParadas -> posicion de cada parada dentro de `camino` (para las pausas)
 //   nodoPago       -> nodo de pago elegido (P1, P1W o P2)
 //   camino         -> ids de nodo, de la entrada a la salida (sin repetir uniones)
 //   caminoCompra   -> igual, pero cortado en el nodo de pago
@@ -47,6 +48,7 @@ export function calcularRuta(canasta, escenario, grafo, opciones = {}) {
   const camino = [nodoActual];
   const orden = [];
   const paradas = [];
+  const indicesParadas = [];
   let distanciaCompra = 0;
 
   // Compras: siempre a la parada pendiente mas cercana.
@@ -72,6 +74,7 @@ export function calcularRuta(canasta, escenario, grafo, opciones = {}) {
     agregarTramo(camino, elegida.ruta.camino);
     orden.push(elegida.categoria);
     paradas.push(elegida.parada);
+    indicesParadas.push(camino.length - 1);
     distanciaCompra += elegida.ruta.distancia;
     nodoActual = elegida.parada.nodo;
     pendientes.splice(pendientes.indexOf(elegida.categoria), 1);
@@ -109,6 +112,7 @@ export function calcularRuta(canasta, escenario, grafo, opciones = {}) {
   return {
     orden,
     paradas,
+    indicesParadas,
     nodoPago: pago.nodo,
     camino,
     caminoCompra,

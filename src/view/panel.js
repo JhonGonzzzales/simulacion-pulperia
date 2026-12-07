@@ -45,6 +45,7 @@ export function crearPanel(escenarios, alElegirEscenario) {
         <div class="fila"><span>Escenario</span><span class="valor">${nombreEscenario}</span></div>
         <div class="fila"><span>Distancia promedio</span><span class="valor">${resumen.distanciaPromedio.toFixed(2)} m</span></div>
         <div class="fila"><span>Desv. estándar</span><span class="valor">${resumen.distanciaDesviacion.toFixed(2)} m</span></div>
+        <div class="fila"><span>Compra / salida</span><span class="valor">${resumen.compraPromedio.toFixed(2)} / ${resumen.salidaPromedio.toFixed(2)} m</span></div>
         <div class="fila"><span>Tiempo promedio</span><span class="valor">${resumen.tiempoPromedio.toFixed(2)} s</span></div>
         <div class="fila"><span>Desv. estándar</span><span class="valor">${resumen.tiempoDesviacion.toFixed(2)} s</span></div>
         <div class="fila"><span>Mejora vs AS-IS</span><span class="valor">${mejora}</span></div>
@@ -53,12 +54,15 @@ export function crearPanel(escenarios, alElegirEscenario) {
     },
 
     // Datos de la compra que se esta animando.
-    mostrarCompra({ numero, total, nombres, distancia, tiempo }) {
+    mostrarCompra({ numero, total, nombres, distancia, compra, salida, pago, tiempo }) {
       cajaCompra.innerHTML = `
         <div class="titulo-compra">Compra ${numero} de ${total}</div>
         <div class="canasta">${nombres.join(', ')}</div>
-        <div class="fila"><span>Distancia</span><span class="valor">${distancia.toFixed(2)} m</span></div>
+        <div class="fila"><span>Compra</span><span class="valor">${compra.toFixed(2)} m</span></div>
+        <div class="fila"><span>Salida</span><span class="valor">${salida.toFixed(2)} m</span></div>
+        <div class="fila"><span>Total</span><span class="valor">${distancia.toFixed(2)} m</span></div>
         <div class="fila"><span>Tiempo</span><span class="valor">${tiempo.toFixed(2)} s</span></div>
+        <div class="fila"><span>Paga en</span><span class="valor">${pago}</span></div>
       `;
     },
   };

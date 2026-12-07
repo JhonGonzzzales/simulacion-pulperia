@@ -183,6 +183,34 @@ Son números de verificación, no el resultado oficial: faltan las réplicas y l
 vista nueva. La mejora de la salida es casi nula (3.43 → 3.37 m) porque todas
 las cajas están cerca de la puerta; la diferencia está en el recorrido de compra.
 
+## Etapa 10 — vista 3D del plano y panel
+
+| Decisión | Por qué |
+|---|---|
+| Se dibuja el plano completo (pasillos, muro, islas, cajas) | Es el croquis real; permite ver por qué el cliente no puede cruzar el muro central y ubicar las paradas de los tests. |
+| La etiqueta de cada estante muestra `id · categoría` (o `id (libre)`) | En la defensa hay que nombrar los estantes (L3, B1…) y ver de un vistazo qué quedó sin asignar. |
+| Las etiquetas alternan altura | I1A/I1B e I4/I5 están muy juntos; sin alternar, los carteles se tapaban. |
+| La animación sigue el camino del grafo (`ruta.camino`) | El dibujo tiene que mostrar exactamente lo que midió la simulación; se eliminaron los tramos en L. |
+| Las pausas usan `ruta.indicesParadas` | Un estante se puede cruzar de paso por un pasillo; pausar por posición podía detener al cliente en un nodo que no era su parada. |
+| El panel calcula las métricas con las 30 réplicas del modelo nuevo | Mismos seeds y mismas canastas para los tres escenarios; el % de mejora se mide sobre la distancia total. |
+| Los scripts de terminal siguen en el modelo viejo hasta la etapa 11 | Cambiarlos junto con la vista hubiera hecho un commit demasiado grande; la app ya no los usa. |
+
+**Resultado del panel (datos de prueba, 30 réplicas):**
+
+| Escenario | Distancia | Tiempo | Mejora |
+|---|---|---|---|
+| AS-IS | 23.01 m | 51.46 s | — |
+| TO-BE A | 19.02 m | 47.48 s | 17.3% |
+| TO-BE B | 20.99 m | 49.44 s | 8.8% |
+
+Evidencia: `docs/evidencias/etapa10_plano_grafo.png`.
+
+El AS-IS tiene 1.350 compras (30 × 45) y las visitas por estante son B1 655,
+R2 531, L2 378, L3 367, L1 326, R1 321, T2 314 y R4 309. Los pagos se reparten
+P1W 643 y P2 707; **P1 nunca se elige** porque P1W y P2 quedan más cerca de las
+últimas paradas. Es un dato para revisar si el modelo de pago debe fijar una
+caja en vez de elegir la más cercana.
+
 
 
 

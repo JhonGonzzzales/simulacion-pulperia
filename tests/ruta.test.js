@@ -69,6 +69,12 @@ test('camino completo y camino de compra siguen el grafo', () => {
 
   assert.deepEqual(r.caminoCompra, ['ENT', 'N1', 'N2', 'P1']);
   assert.deepEqual(r.camino, ['ENT', 'N1', 'N2', 'P1', 'N2', 'N1', 'ENT']);
+  // Las pausas caen en la parada de cada estante, no en el pago ni en la salida.
+  assert.deepEqual(r.indicesParadas, [1, 2]);
+  assert.deepEqual(
+    r.indicesParadas.map((i) => r.camino[i]),
+    ['N1', 'N2']
+  );
 });
 
 test('el pago elegido es el nodo mas cercano a la ultima compra', () => {

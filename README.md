@@ -5,58 +5,58 @@ recorrido de compra de los clientes de una pulpería para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: Etapas 1 a 7 completadas (proyecto base terminado)
+## Estado actual: etapas 1 a 10 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local.
-- **Etapa 2:** las 8 zonas se leen desde `data/layout_asis.json` y se dibujan con
-  etiqueta.
+- **Etapa 2:** las zonas se leen de un JSON y se dibujan con etiqueta.
 - **Etapa 3:** lógica de simulación en `src/sim` con tests en Node.
 - **Etapa 4:** réplicas y métricas desde la terminal.
 - **Etapa 5:** cliente animado en 3D siguiendo la ruta calculada.
-- **Etapa 6:** panel con métricas y botones AS-IS / TO-BE 1.
-- **Etapa 7:** TO-BE 2, comparación de los tres escenarios y exportación de
-  `docs/resultados.csv`.
+- **Etapa 6:** panel con métricas y botones de escenario.
+- **Etapa 7:** comparación de escenarios y exportación de `docs/resultados.csv`.
+- **Etapa 8:** plano real 6 × 12 m con grafo de pasillos y Dijkstra.
+- **Etapa 9:** asignación categoría → estante y ruta con distancias de compra,
+  salida y total.
+- **Etapa 10:** vista 3D del plano nuevo, animación por nodos y panel con
+  AS-IS / TO-BE A / TO-BE B.
 
 Los resultados siguen siendo **con datos de prueba y supuestos**. Al medir el
 local y cargar las ventas reales, los números cambian; el código no.
 
-## Etapa 8: migración al plano real (en curso)
+## Etapas 8 a 10: modelo sobre el plano real
 
-El proyecto pasa de un layout de 8 zonas dibujado a mano a un **plano 6 × 12 m**
-con pasillos y un grafo de nodos (`data/plano_asis.json`). Ya no se camina en
-diagonal ni en línea recta: el cliente se mueve por los nodos y la distancia es
-el **camino más corto (Dijkstra)** sobre los pasillos del plano.
+El plano vive en `data/plano_asis.json` y trae el local de **6 × 12 m** con sus
+pasillos, estantes, muro central y dos cajas. El escenario ya no cambia el
+plano: cambia solo la **asignación** categoría → estante
+(`data/asignacion_*.json`).
 
-- **Hecho:** grafo y Dijkstra en `src/sim/grafo.js`, con los dos casos
-  obligatorios del plano en `tests/grafo.test.js`: ENT→L3 = **3.50 m** y
-  ENT→B1 = **4.50 m**, más simetría ida/vuelta y alcance de todas las paradas.
-- **Hecho:** asignación categoría → estante en `data/asignacion_*.json` y ruta
-  sobre el grafo en `src/sim/escenario.js` + `src/sim/ruta.js`. La ruta se
-  parte en **compra** (entrada → nodo de pago), **salida** (pago → entrada) y
-  **total**; el cliente paga en el nodo de pago más cercano de cualquier caja.
-- **Pendiente:** dibujar el plano nuevo en 3D, migrar el panel, las réplicas y
-  la comparación.
-
-La app y los resultados de abajo siguen siendo los del modelo anterior hasta
-terminar la migración. El layout viejo queda en `data/layout_asis.json`.
+- Grafo y camino más corto en `src/sim/grafo.js`, con los dos casos obligatorios
+  como tests: ENT→L3 = **3.50 m** y ENT→B1 = **4.50 m**.
+- Ruta en `src/sim/ruta.js`: parada más cercana, pago en el nodo más cercano y
+  tres distancias (compra, salida, total).
+- Vista en `src/view/plano3d.js`, animación por nodos en
+  `src/view/clientes.js` y panel con los tres escenarios.
+- **Pendiente (etapa 11):** pasar las réplicas, la comparación y el CSV al
+  modelo nuevo, y retirar los archivos del modelo anterior. Mientras tanto,
+  `npm run replicas` y `npm run comparar` todavía usan el modelo viejo.
 
 ## Resultados actuales (con datos de prueba)
 
-```
-npm run comparar
+Con las 30 réplicas del panel (semillas 1 a 30, 45 compras por réplica):
 
-Escenario | Dist. prom (m) | Desv. est. | Tiempo prom (s) | Mejora dist.
-AS-IS     |         19.27 |      0.49 |          47.72 |       0.0%
-TO-BE 1   |         18.76 |      0.55 |          47.21 |       2.6%
-TO-BE 2   |         17.53 |      0.54 |          45.99 |       9.0%
-```
+| Escenario | Distancia | Desv. est. | Tiempo | Mejora dist. |
+|---|---|---|---|---|
+| AS-IS | 23.01 m | 1.19 m | 51.46 s | — |
+| TO-BE A (rotación) | 19.02 m | 1.43 m | 47.48 s | **17.3%** |
+| TO-BE B (afinidad) | 20.99 m | 0.99 m | 49.44 s | **8.8%** |
 
-Estos números son del modelo funcionando con **datos de prueba y supuestos**;
-no son todavía los resultados del local real.
+Son números del modelo con **datos de prueba y supuestos**; no son todavía los
+resultados del local real.
 
-**Hallazgo:** caminar ocupa unos 19 s de los 47.7 s de una compra promedio. El
-resto son los 12 s fijos por categoría. Por eso la mejora en tiempo (3.6%) es
-menor que la mejora en distancia (9.0%).
+**Hallazgo:** en el AS-IS, caminar ocupa 23.01 s de los 51.46 s de una compra
+promedio (≈45%). El resto son los 12 s fijos por categoría. Por eso la mejora en
+tiempo (7.7%) es menor que la mejora en distancia (17.3%): reubicar categorías
+no reduce el tiempo de búsqueda del producto.
 
 ## Cómo ejecutarlo
 
@@ -103,6 +103,9 @@ Para comprobar que compila para producción (opcional):
 npm run build
 ```
 
+> Los scripts de terminal (`recorrido_ejemplo.js`, `replicas.js`,
+> `comparar.js`) todavía usan el modelo anterior. Se migran en la etapa 11.
+
 ## Estructura de carpetas
 
 ```
@@ -116,7 +119,7 @@ scripts/      programas que se ejecutan desde la terminal
 src/sim/      lógica pura de simulación (sin Three.js, sin navegador)
 src/view/     todo lo visual de Three.js
 tests/        pruebas automáticas de la lógica (node --test)
-src/main.js   punto de entrada: lee el layout, arma la escena y dibuja
+src/main.js   punto de entrada: lee el plano, arma la escena y dibuja
 index.html    página que carga el programa
 ```
 
@@ -124,96 +127,95 @@ index.html    página que carga el programa
 
 | Archivo | Qué hace |
 |---|---|
-| `src/sim/config.js` | Medidas del local, alto de estante, puntos fijos y parámetros de tiempo (velocidad y tiempo por categoría). |
+| `src/sim/config.js` | Alto de estante, velocidad de caminata, tiempo por categoría y constantes de las réplicas. |
 | `src/sim/grafo.js` | Grafo de pasillos del plano y camino más corto (Dijkstra). |
 | `src/sim/escenario.js` | Cruza el plano con la asignación: qué estante y qué parada usa cada categoría. |
 | `src/sim/ruta.js` | Ruta sobre el grafo: parada más cercana, pago más cercano y distancias de compra, salida y total. |
-| `src/sim/distancia.js` | Distancia Manhattan entre dos puntos y suma de los tramos de un recorrido. |
+| `src/sim/simulacion.js` | Réplicas y resumen del modelo del grafo: promedios, visitas por estante y por nodo de pago. |
+| `src/sim/rng.js` | Generador de números aleatorios con semilla (mulberry32). |
+| `src/sim/canastas.js` | Convierte el texto de `canastas.csv` en una lista de canastas. |
+| `src/sim/metricas.js` | Promedio y desviación estándar muestral. |
+| `src/sim/distancia.js` | **Modelo anterior (etapa 11):** distancia Manhattan. |
+| `src/sim/recorrido.js` | **Modelo anterior (etapa 11):** recorrido con zonas y caja fija. |
+| `src/sim/replicas.js` | **Modelo anterior (etapa 11):** réplicas sobre el recorrido viejo. |
 | `data/plano_asis.json` | Plano 6 × 12 m: nodos, pasillos, estantes con su `nodo_parada` y cajas con sus nodos de pago. |
 | `data/asignacion_asis.json` | **DATOS DE PRUEBA**: categoría → estante de la distribución actual propuesta. |
 | `data/asignacion_tobe_a.json` | **DATOS DE PRUEBA**: TO-BE A, categorías más frecuentes cerca de la entrada. |
 | `data/asignacion_tobe_b.json` | **DATOS DE PRUEBA**: TO-BE B, categorías que se compran juntas, próximas. |
-| `src/sim/recorrido.js` | Recorrido de una canasta: entrada, categorías por cercanía, caja y salida. Devuelve orden, puntos, distancia y tiempo. |
-| `src/sim/rng.js` | Generador de números aleatorios con semilla (mulberry32). |
-| `src/sim/canastas.js` | Convierte el texto de `canastas.csv` en una lista de canastas. |
-| `src/sim/replicas.js` | Corre N réplicas; cada una es un "día" de compras con semilla propia. |
-| `src/sim/metricas.js` | Promedio, desviación estándar y visitas por zona. |
-| `data/layout_asis.json` | Las 8 zonas de la distribución actual: nombre, color, `centro` del estante, tamaño y `parada`. |
-| `data/layout_toba.json` | Alternativa TO-BE 1: bebidas y snacks cerca de la entrada. |
-| `data/layout_tob2.json` | Alternativa TO-BE 2: categorías que se compran juntas, próximas. |
+| `data/layout_asis.json` | **Modelo anterior (etapa 11):** 8 zonas de la distribución actual. |
+| `data/layout_toba.json` | **Modelo anterior (etapa 11):** TO-BE 1. |
+| `data/layout_tob2.json` | **Modelo anterior (etapa 11):** TO-BE 2. |
 | `data/canastas.csv` | Ventas de ejemplo (**DATOS DE PRUEBA**): una fila por categoría de cada venta. |
 | `src/view/escena.js` | Escena, cámara, luces, renderer y bucle de dibujo. |
-| `src/view/local.js` | Dibuja piso, cuadrícula, entrada y caja. |
-| `src/view/zonas.js` | Dibuja las zonas del layout como cajas con etiqueta. |
-| `src/view/clientes.js` | Cliente 3D, camino en L, ruta dibujada y animación. |
+| `src/view/local.js` | Dibuja el piso y la cuadrícula de 1 m del plano. |
+| `src/view/plano3d.js` | Dibuja pasillos, muro, estantes, cajas, nodos de pago y entrada. |
+| `src/view/clientes.js` | Cliente 3D, camino por nodos, ruta dibujada y animación. |
+| `src/view/nombres.js` | Nombres con acentos para mostrar las categorías. |
 | `src/view/panel.js` | Panel HTML con botones de escenario, métricas y compra en curso. |
 | `src/main.js` | Une las piezas y arranca el dibujo. |
 | `tests/grafo.test.js` | Pruebas del grafo y Dijkstra, incluidos los 3.50 m y 4.50 m calculados a mano. |
 | `tests/ruta.test.js` | Pruebas de la ruta sobre el grafo con un plano chico y números redondos, y con el plano real. |
-| `tests/distancia.test.js` | Pruebas de distancia con casos calculados a mano. |
-| `tests/recorrido.test.js` | Pruebas de recorrido con un layout pequeño y números redondos. |
+| `tests/simulacion.test.js` | Pruebas de réplicas y resumen: repetibilidad, pagos y visitas por estante. |
+| `tests/distancia.test.js` | **Modelo anterior (etapa 11):** pruebas de distancia Manhattan. |
+| `tests/recorrido.test.js` | **Modelo anterior (etapa 11):** pruebas del recorrido viejo. |
 | `tests/metricas.test.js` | Pruebas de promedio, desviación estándar y repetibilidad con la misma semilla. |
-| `scripts/recorrido_ejemplo.js` | Muestra por terminal una canasta, su ruta, distancia y tiempo. |
-| `scripts/replicas.js` | Corre las réplicas, imprime la tabla y guarda `docs/resultados_asis.csv`. |
-| `scripts/comparar.js` | Compara los tres escenarios y guarda `docs/resultados.csv`. |
+| `scripts/recorrido_ejemplo.js` | **Modelo anterior (etapa 11):** recorrido de ejemplo por terminal. |
+| `scripts/replicas.js` | **Modelo anterior (etapa 11):** réplicas y `docs/resultados_asis.csv`. |
+| `scripts/comparar.js` | **Modelo anterior (etapa 11):** comparación y `docs/resultados.csv`. |
 
 ## Cómo cambiar la distribución
 
-Todo el layout está en `data/layout_asis.json`. Cada zona tiene:
+La geometría está en `data/plano_asis.json` y no cambia entre escenarios. Lo que
+cambia es la asignación de categorías, en `data/asignacion_*.json`:
 
 ```json
 {
-  "id": "bebidas",
-  "nombre": "Bebidas",
-  "color": "#3d7bd9",
-  "centro": { "x": 2.2, "y": 5.6 },
-  "ancho": 2.4,
-  "profundidad": 0.8,
-  "parada": { "x": 2.2, "y": 4.9 }
+  "escenario": "TO-BE A: rotación (frecuentes cerca)",
+  "asignacion": { "bebidas": "L3", "abarrotes": "B1" }
 }
 ```
 
-- `centro`: dónde se dibuja el estante (esquina de la caja).
-- `ancho` y `profundidad`: tamaño del estante en metros (x y z).
-- `parada`: punto del pasillo donde se detiene el cliente. **La simulación usa
-  este punto**, no el centro.
+- Cada clave es una categoría del CSV y cada valor es el `id` de un estante del
+  plano (`L1`…`T3`, `I1A`…`B1`).
+- Un estante no puede tener dos categorías; la app lo rechaza al cargar.
+- Los estantes sin categoría se dibujan grises y con la etiqueta `(libre)`.
+- Para agregar un escenario, crear otro archivo con la misma estructura y
+  sumarlo a `ESCENARIOS` en `src/main.js`.
 
 ## Supuestos (deben verificarse en el local)
 
-Están marcados con la palabra `SUPUESTO` en `src/sim/config.js` y en
-`data/layout_asis.json`, y listados en `docs/decisiones.md`:
+Están listados en `docs/decisiones.md`:
 
-- Ancho del local: 8 m; profundidad: 6 m.
-- Ubicación de la entrada y de la caja.
-- Ubicación de las 8 zonas: es una distribución típica, **no** la levantada en
-  el local.
+- Medidas y ubicación de estantes, islas y cajas: salen de un croquis a mano
+  (**no a escala**), no de una medición con cinta.
+- Qué categoría hay en cada estante: las tres asignaciones son **DATOS DE
+  PRUEBA**; hay que levantar la distribución real.
 - Velocidad de caminata: 1.0 m/s.
 - Tiempo fijo por categoría: 12 s.
+- El cliente paga en el nodo de pago más cercano y no se modelan filas ni cajas
+  cerradas.
 
 `data/canastas.csv` está marcado como **DATOS DE PRUEBA** y debe reemplazarse
 por las ventas reales.
 
 ## Cómo se calcula el recorrido y el tiempo
 
-1. El cliente parte de la entrada.
-2. Mientras queden categorías en su canasta, va a la **más cercana** (distancia
-   Manhattan) y se detiene en su `parada`.
-3. Al terminar, va a la caja y luego a la salida.
+1. El cliente entra por `ENT`.
+2. Mientras queden categorías, va a la parada **más cercana en el grafo**
+   (camino más corto por los pasillos) y se detiene ahí.
+3. Al terminar, paga en el nodo de pago más cercano (`P1`, `P1W` o `P2`) y
+   vuelve a la entrada.
 
 ```
-distancia = suma de los tramos recorridos (metros)
-tiempo    = distancia / velocidad + (n° de categorías × tiempo por categoría)
+distancia de compra = ENT → paradas → nodo de pago
+distancia de salida = nodo de pago → ENT
+distancia total     = compra + salida
+tiempo              = distancia total / velocidad + (n° categorías × 12 s)
 ```
 
-Ejemplo real del proyecto (con los datos de prueba):
-
-```bash
-node scripts/recorrido_ejemplo.js
-# Canasta: Bebidas, Snacks
-# Ruta: Entrada -> Snacks -> Bebidas -> Caja -> Salida
-# Distancia: 23.60 m
-# Tiempo: 47.60 s
-```
+Ejemplo con la asignación AS-IS y la canasta «Bebidas, Snacks»: el cliente va
+primero a Snacks (L3, 3.50 m), después a Bebidas (B1), paga en P2 y sale.
+Compra 8.90 m + salida 3.90 m = **12.80 m**, **36.80 s**.
 
 ## La animación 3D
 
@@ -222,23 +224,23 @@ canasta distinta del archivo, y al terminar entra la siguiente. El cliente
 recorre la ruta que calculó `src/sim`, dibujada como línea amarilla sobre el
 piso.
 
-- Camina a la velocidad del modelo (1 m/s), en tramos en L (primero x, después
-  y), igual que la distancia Manhattan.
+- Camina a la velocidad del modelo (1 m/s) **de nodo en nodo**, por los
+  pasillos del plano; ya no hay tramos en diagonal ni cruces de estantes.
 - Hace una pausa corta en cada parada. Esa pausa es solo visual: el tiempo que
   se reporta lo calcula la simulación, que además suma 12 s por categoría.
-- La ruta puede cruzar un estante: el modelo no usa pathfinding (limitación
-  declarada en `docs/informe/1_3_alcance.md`).
+- La línea amarilla es la ruta exacta del grafo (`ruta.camino`).
 
 ### Panel de información
 
 Arriba a la izquierda:
 
-- **Botones AS-IS / TO-BE 1:** cambian el escenario. Solo cambia el archivo de
-  layout; la lógica de simulación es la misma.
-- **Métricas del escenario:** distancia y tiempo promedio por compra con su
-  desviación estándar, calculadas con 30 réplicas (las mismas funciones que usa
-  `npm run replicas`).
-- **Compra en curso:** número, canasta, distancia y tiempo de esa compra.
+- **Botones AS-IS / TO-BE A / TO-BE B:** cambian la asignación; el plano y la
+  lógica son los mismos.
+- **Métricas del escenario:** distancia y tiempo promedio con su desviación
+  estándar, compra/salida promedio y % de mejora contra el AS-IS, calculadas
+  con 30 réplicas.
+- **Compra en curso:** número, canasta, compra, salida, total, tiempo y nodo de
+  pago.
 
 ### Por qué no se muestran varios clientes a la vez
 
@@ -249,8 +251,8 @@ animan en secuencia.
 
 ## Convención de coordenadas
 
-- `x` = ancho del local (0 a 8).
-- `y` = profundidad, desde la entrada hacia el fondo (0 a 6).
+- `x` = ancho del local (0 a 6).
+- `y` = profundidad, desde la entrada hacia el fondo (0 a 12).
 
 En Three.js la altura es el eje Y, así que la profundidad del modelo se dibuja
 sobre el eje Z (`src/view/local.js`, función `aPosicion3D`). La cámara mira el

@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { aPosicion3D } from './local.js';
 import { VELOCIDAD_CAMINATA } from '../sim/config.js';
-import { distanciaManhattan } from '../sim/distancia.js';
 
 // Cliente 3D simple: un cuerpo tipo capsula y una cabeza.
 // Se dibuja de pie sobre el piso (y = 0).
@@ -25,21 +24,14 @@ export function crearCliente(color = 0x2f6fb5) {
   return cliente;
 }
 
-// Convierte la lista de puntos de un recorrido en el camino que realmente se
-// camina: tramos en L (primero en x, despues en y), porque la distancia es
-// Manhattan y el cliente no cruza en diagonal.
-export function construirCamino(puntos) {
-  const camino = [puntos[0]];
-
-  for (let i = 1; i < puntos.length; i++) {
-    const desde = puntos[i - 1];
-    const hasta = puntos[i];
-
-    if (desde.x !== hasta.x) camino.push({ x: hasta.x, y: desde.y });
-    if (desde.y !== hasta.y) camino.push({ x: hasta.x, y: hasta.y });
-  }
-
-  return camino;
+// Convierte la ruta de la simulacion (ids de nodo) en puntos {x, y}.
+// El cliente camina de nodo en nodo, por los pasillos del plano.
+export function construirCamino(nodos, plano) {
+  return nodos.map((id) => {
+    const posicion = plano.nodos[id];
+    if (!posicion) throw new Error(`El plano no tiene el nodo "${id}"`);
+    return { x: posicion[0], y: posicion[1] };
+  });
 }
 
 // Dibuja la ruta como una linea sobre el piso.
@@ -60,29 +52,29 @@ export function dibujarRuta(escena, camino) {
 // cada cuadro con el tiempo transcurrido (en segundos).
 //
 // El cliente avanza a la velocidad de caminata del modelo y hace una pausa
-// corta en cada parada. La pausa es solo visual: el tiempo que se informa en
-// las metricas lo calcula la simulacion, no la animacion.
-//
-// Al llegar a la salida llama a opciones.alTerminar() una sola vez, para que
-// el programa pueda empezar la siguiente compra.
+// corta en cada parada de estante (opciones.pausas: posiciones dentro de
+// `puntos`). La pausa es solo visual: el tiempo que se informa en las metricas
+// lo calcula la simulacion, no la animacion.
 export function crearAnimador(cliente, puntos, opciones = {}) {
   const velocidad = opciones.velocidad ?? VELOCIDAD_CAMINATA;
   const pausa = opciones.pausa ?? 0.4;
+  const pausas = new Set(opciones.pausas ?? []);
   const alTerminar = opciones.alTerminar ?? (() => {});
 
-  const camino = construirCamino(puntos);
   const tramos = [];
   let tiempo = 0;
 
-  for (let i = 1; i < camino.length; i++) {
-    const desde = camino[i - 1];
-    const hasta = camino[i];
-    const duracion = distanciaManhattan(desde, hasta) / velocidad;
+  for (let i = 1; i < puntos.length; i++) {
+    const desde = puntos[i - 1];
+    const hasta = puntos[i];
+    const duracion =
+      Math.hypot(hasta.x - desde.x, hasta.y - desde.y) / velocidad;
+
     tramos.push({ desde, hasta, inicio: tiempo, fin: tiempo + duracion });
     tiempo += duracion;
 
-    // Pausa al llegar a una parada (no en las esquinas del camino).
-    if (esParada(puntos, hasta)) tiempo += pausa;
+    // Pausa al llegar a la parada de un estante.
+    if (pausas.has(i)) tiempo += pausa;
   }
 
   const duracionTotal = tiempo;
@@ -91,6 +83,12 @@ export function crearAnimador(cliente, puntos, opciones = {}) {
 
   // Posicion inicial: la entrada.
   cliente.position.copy(aPosicion3D(puntos[0], 0));
+
+  if (tramos.length === 0) {
+    terminado = true;
+    alTerminar();
+    return () => {};
+  }
 
   return function actualizar(delta) {
     if (terminado) return;
@@ -126,9 +124,4 @@ export function crearAnimador(cliente, puntos, opciones = {}) {
       tramo.hasta.y - tramo.desde.y
     );
   };
-}
-
-// Indica si un punto es una parada del recorrido (no una esquina del camino).
-function esParada(puntos, punto) {
-  return puntos.some((p) => p.x === punto.x && p.y === punto.y);
 }
