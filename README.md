@@ -5,7 +5,7 @@ recorrido de compra de los clientes de una pulpería para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: etapas 1 a 10 completadas
+## Estado actual: etapas 1 a 11 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local.
 - **Etapa 2:** las zonas se leen de un JSON y se dibujan con etiqueta.
@@ -19,11 +19,13 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   salida y total.
 - **Etapa 10:** vista 3D del plano nuevo, animación por nodos y panel con
   AS-IS / TO-BE A / TO-BE B.
+- **Etapa 11:** scripts de terminal migrados al grafo, CSV nuevos y retiro del
+  modelo anterior.
 
 Los resultados siguen siendo **con datos de prueba y supuestos**. Al medir el
 local y cargar las ventas reales, los números cambian; el código no.
 
-## Etapas 8 a 10: modelo sobre el plano real
+## Etapas 8 a 11: modelo sobre el plano real
 
 El plano vive en `data/plano_asis.json` y trae el local de **6 × 12 m** con sus
 pasillos, estantes, muro central y dos cajas. El escenario ya no cambia el
@@ -36,9 +38,9 @@ plano: cambia solo la **asignación** categoría → estante
   tres distancias (compra, salida, total).
 - Vista en `src/view/plano3d.js`, animación por nodos en
   `src/view/clientes.js` y panel con los tres escenarios.
-- **Pendiente (etapa 11):** pasar las réplicas, la comparación y el CSV al
-  modelo nuevo, y retirar los archivos del modelo anterior. Mientras tanto,
-  `npm run replicas` y `npm run comparar` todavía usan el modelo viejo.
+- Los scripts de terminal (`replicas.js`, `comparar.js`, `recorrido_ejemplo.js`)
+  usan el mismo modelo. La comparación guarda compra, salida, total, tiempo,
+  visitas por estante y pagos por nodo.
 
 ## Resultados actuales (con datos de prueba)
 
@@ -52,6 +54,14 @@ Con las 30 réplicas del panel (semillas 1 a 30, 45 compras por réplica):
 
 Son números del modelo con **datos de prueba y supuestos**; no son todavía los
 resultados del local real.
+
+Visitas por estante en el AS-IS (sobre 1350 compras): B1 655, R2 531, L2 378,
+L3 367, L1 326, R1 321, T2 314 y R4 309. Pagos: P1W 643 y P2 707; **P1 nunca se
+elige** porque siempre queda más lejos que los otros dos. Se deja como supuesto
+("paga en el nodo más cercano") y está anotado en `docs/decisiones.md`.
+
+Los CSV completos están en `docs/resultados.csv`, `docs/visitas.csv` y
+`docs/pagos.csv`.
 
 **Hallazgo:** en el AS-IS, caminar ocupa 23.01 s de los 51.46 s de una compra
 promedio (≈45%). El resto son los 12 s fijos por categoría. Por eso la mejora en
@@ -83,7 +93,7 @@ Para ver el recorrido de una canasta de ejemplo en la terminal:
 node scripts/recorrido_ejemplo.js
 ```
 
-Para correr las 30 réplicas y ver la tabla de resultados:
+Para correr las 30 réplicas del AS-IS y ver la tabla de resultados:
 
 ```bash
 npm run replicas
@@ -91,11 +101,15 @@ npm run replicas
 
 Esto también guarda `docs/resultados_asis.csv`.
 
-Para comparar los tres escenarios y generar `docs/resultados.csv`:
+Para comparar los tres escenarios:
 
 ```bash
 npm run comparar
 ```
+
+Esto guarda `docs/resultados.csv` (una fila por réplica y escenario),
+`docs/visitas.csv` (visitas por estante) y `docs/pagos.csv` (compras por nodo
+de pago).
 
 Para comprobar que compila para producción (opcional):
 
@@ -103,13 +117,10 @@ Para comprobar que compila para producción (opcional):
 npm run build
 ```
 
-> Los scripts de terminal (`recorrido_ejemplo.js`, `replicas.js`,
-> `comparar.js`) todavía usan el modelo anterior. Se migran en la etapa 11.
-
 ## Estructura de carpetas
 
 ```
-data/         datos de entrada: plano con nodos, canastas y layouts
+data/         datos de entrada: plano con nodos y canastas
 docs/         notas, evidencias y resultados para el informe
   decisiones.md   por qué se tomó cada decisión y qué es supuesto
   defensa.md      qué decir de cada archivo en la defensa
@@ -135,16 +146,10 @@ index.html    página que carga el programa
 | `src/sim/rng.js` | Generador de números aleatorios con semilla (mulberry32). |
 | `src/sim/canastas.js` | Convierte el texto de `canastas.csv` en una lista de canastas. |
 | `src/sim/metricas.js` | Promedio y desviación estándar muestral. |
-| `src/sim/distancia.js` | **Modelo anterior (etapa 11):** distancia Manhattan. |
-| `src/sim/recorrido.js` | **Modelo anterior (etapa 11):** recorrido con zonas y caja fija. |
-| `src/sim/replicas.js` | **Modelo anterior (etapa 11):** réplicas sobre el recorrido viejo. |
 | `data/plano_asis.json` | Plano 6 × 12 m: nodos, pasillos, estantes con su `nodo_parada` y cajas con sus nodos de pago. |
 | `data/asignacion_asis.json` | **DATOS DE PRUEBA**: categoría → estante de la distribución actual propuesta. |
 | `data/asignacion_tobe_a.json` | **DATOS DE PRUEBA**: TO-BE A, categorías más frecuentes cerca de la entrada. |
 | `data/asignacion_tobe_b.json` | **DATOS DE PRUEBA**: TO-BE B, categorías que se compran juntas, próximas. |
-| `data/layout_asis.json` | **Modelo anterior (etapa 11):** 8 zonas de la distribución actual. |
-| `data/layout_toba.json` | **Modelo anterior (etapa 11):** TO-BE 1. |
-| `data/layout_tob2.json` | **Modelo anterior (etapa 11):** TO-BE 2. |
 | `data/canastas.csv` | Ventas de ejemplo (**DATOS DE PRUEBA**): una fila por categoría de cada venta. |
 | `src/view/escena.js` | Escena, cámara, luces, renderer y bucle de dibujo. |
 | `src/view/local.js` | Dibuja el piso y la cuadrícula de 1 m del plano. |
@@ -156,12 +161,11 @@ index.html    página que carga el programa
 | `tests/grafo.test.js` | Pruebas del grafo y Dijkstra, incluidos los 3.50 m y 4.50 m calculados a mano. |
 | `tests/ruta.test.js` | Pruebas de la ruta sobre el grafo con un plano chico y números redondos, y con el plano real. |
 | `tests/simulacion.test.js` | Pruebas de réplicas y resumen: repetibilidad, pagos y visitas por estante. |
-| `tests/distancia.test.js` | **Modelo anterior (etapa 11):** pruebas de distancia Manhattan. |
-| `tests/recorrido.test.js` | **Modelo anterior (etapa 11):** pruebas del recorrido viejo. |
-| `tests/metricas.test.js` | Pruebas de promedio, desviación estándar y repetibilidad con la misma semilla. |
-| `scripts/recorrido_ejemplo.js` | **Modelo anterior (etapa 11):** recorrido de ejemplo por terminal. |
-| `scripts/replicas.js` | **Modelo anterior (etapa 11):** réplicas y `docs/resultados_asis.csv`. |
-| `scripts/comparar.js` | **Modelo anterior (etapa 11):** comparación y `docs/resultados.csv`. |
+| `tests/metricas.test.js` | Pruebas de promedio y desviación estándar. |
+| `scripts/recorrido_ejemplo.js` | Recorrido de una canasta por terminal, con nodos y distancias. |
+| `scripts/replicas.js` | Réplicas del AS-IS y `docs/resultados_asis.csv`. |
+| `scripts/comparar.js` | Comparación de los tres escenarios y CSV de resultados, visitas y pagos. |
+| `scripts/lib/escenarios.js` | Carga compartida: plano, canastas, grafo y asignaciones. |
 
 ## Cómo cambiar la distribución
 
@@ -265,6 +269,8 @@ la del plano, y la entrada queda al fondo de la imagen.
    cargar las ventas reales (ver `docs/informe/_pendientes.md`).
 2. **Validación:** medir 10 a 15 recorridos reales y comparar contra el simulador
    (sección 3.4 del informe).
-3. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
+3. **Informe y defensa:** actualizar las secciones 1.3, 2.2, 3.1 y 3.3 y
+   `docs/defensa.md` al modelo de grafo (etapa 12).
+4. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
    tabla comparativa, boxplots e intervalos de confianza desde
    `docs/resultados.csv`.

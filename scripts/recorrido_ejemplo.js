@@ -1,21 +1,31 @@
-// Muestra por terminal el recorrido de UNA canasta de ejemplo.
+// Muestra por terminal la ruta de UNA canasta de ejemplo (AS-IS).
 // Se ejecuta con:  node scripts/recorrido_ejemplo.js
 //
-// Lee el layout AS-IS y la primera canasta de data/canastas.csv.
+// Lee el plano, la asignacion AS-IS y la primera canasta de data/canastas.csv.
 
-import { readFileSync } from 'node:fs';
-import { calcularRecorrido } from '../src/sim/recorrido.js';
-import { parsearCanastas } from '../src/sim/canastas.js';
+import { calcularRuta } from '../src/sim/ruta.js';
+import { cargarBase, cargarEscenario } from './lib/escenarios.js';
 
-const layout = JSON.parse(readFileSync('data/layout_asis.json', 'utf8'));
-const canastas = parsearCanastas(readFileSync('data/canastas.csv', 'utf8'));
+const { plano, canastas, grafo } = cargarBase();
+const escenario = cargarEscenario(plano, 'data/asignacion_asis.json');
 
 const canasta = canastas[0];
-const r = calcularRecorrido(canasta, layout.zonas);
+const r = calcularRuta(canasta, escenario, grafo);
 
-const nombreDe = (id) => layout.zonas.find((z) => z.id === id).nombre;
+const paradas = r.paradas.map((p) => `${p.nodo} (${p.categoria})`);
 
-console.log('Canasta:', canasta.map(nombreDe).join(', '));
-console.log('Ruta:', ['Entrada', ...r.orden.map(nombreDe), 'Caja', 'Salida'].join(' -> '));
-console.log('Distancia:', r.distancia.toFixed(2), 'm');
+console.log('Canasta:', canasta.join(', '));
+console.log(
+  'Ruta:',
+  ['ENT', ...paradas, `${r.nodoPago} (pago)`, 'ENT'].join(' -> ')
+);
+console.log(
+  'Compra:',
+  r.distanciaCompra.toFixed(2),
+  'm | Salida:',
+  r.distanciaSalida.toFixed(2),
+  'm | Total:',
+  r.distanciaTotal.toFixed(2),
+  'm'
+);
 console.log('Tiempo:', r.tiempo.toFixed(2), 's');

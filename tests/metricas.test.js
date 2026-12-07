@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { promedio, desviacionEstandar } from '../src/sim/metricas.js';
-import { correrReplicas } from '../src/sim/replicas.js';
 
 function casiIgual(obtenido, esperado) {
   assert.ok(
@@ -33,40 +32,4 @@ test('si todos los valores son iguales, la desviacion es 0', () => {
 
 test('con un solo valor no se puede calcular desviacion: devuelve 0', () => {
   assert.equal(desviacionEstandar([7]), 0);
-});
-
-test('la misma semilla produce exactamente los mismos resultados', () => {
-  // Dos corridas con la misma semilla deben dar lo mismo; es lo que permite
-  // repetir la tabla del informe.
-  const canastas = [['a'], ['b'], ['a', 'b']];
-  const zonas = [
-    { id: 'a', parada: { x: 0, y: 3 } },
-    { id: 'b', parada: { x: 5, y: 3 } },
-  ];
-
-  const primera = correrReplicas(canastas, zonas, { numReplicas: 3, semillaBase: 7 });
-  const segunda = correrReplicas(canastas, zonas, { numReplicas: 3, semillaBase: 7 });
-
-  const distancias = (replicas) =>
-    replicas.map((r) => r.compras.map((c) => c.distancia));
-
-  assert.deepEqual(distancias(primera), distancias(segunda));
-});
-
-test('semillas distintas producen replicas distintas', () => {
-  const canastas = [['a'], ['b'], ['a', 'b'], ['b', 'a']];
-  const zonas = [
-    { id: 'a', parada: { x: 0, y: 3 } },
-    { id: 'b', parada: { x: 5, y: 3 } },
-  ];
-
-  const replicas = correrReplicas(canastas, zonas, {
-    numReplicas: 5,
-    semillaBase: 1,
-    comprasPorReplica: 20,
-  });
-
-  const ordenes = replicas.map((r) => JSON.stringify(r.compras.map((c) => c.orden)));
-  const distintos = new Set(ordenes);
-  assert.ok(distintos.size > 1, 'todas las replicas salieron iguales');
 });

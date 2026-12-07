@@ -47,7 +47,7 @@ es un recordatorio de lo que falta medir o confirmar.
 No se escribe ninguna sección con datos inventados. Donde falta un dato queda un
 marcador `[PENDIENTE: ...]` y se anota en esta tabla.
 
-## Actualización al modelo de grafo (pendiente, etapa 11)
+## Actualización al modelo de grafo (pendiente, etapa 12)
 
 El modelo cambió en las etapas 8 a 10: ya no usa 8 zonas ni distancia Manhattan.
 Antes de entregar hay que reescribir estas partes, que hoy describen el modelo

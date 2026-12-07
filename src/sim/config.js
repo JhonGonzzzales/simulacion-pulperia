@@ -1,30 +1,12 @@
 // Parametros del modelo.
 //
-// SUPUESTO: las medidas del local NO han sido tomadas con cinta metrica
-// todavia. Se usan valores plausibles para poder avanzar y se deben
-// verificar en el local. Al medir, solo se cambian los numeros de aqui.
+// La geometria del local ya no esta aca: sale de data/plano_asis.json.
+// Lo que queda son parametros de tiempo, que siguen siendo SUPUESTOS hasta
+// medirlos en el local.
 
-// El local se representa como una cuadricula en metros.
-// X = ancho del local (de pared a pared).
-// Y = profundidad del local (desde la entrada hacia el fondo).
-export const MEDIDAS_LOCAL = {
-  ancho: 8, // SUPUESTO: 8 metros
-  profundidad: 6, // SUPUESTO: 6 metros
-};
-
-// Altura con la que se dibujan los estantes de las zonas.
-// SUPUESTO: estanteria de 1.5 metros de alto.
+// Altura con la que se dibujan los estantes.
+// SUPUESTO: estanteria de 1.5 metros de alto (solo visual).
 export const ALTO_ESTANTE = 1.5;
-
-// Puntos fijos del recorrido de compra, en metros.
-// La entrada y la salida son el mismo punto porque el cliente entra y sale
-// por la misma puerta.
-// La caja se ubica a un costado de la puerta, para no bloquear el paso.
-export const PUNTOS_FIJOS = {
-  entrada: { x: 4, y: 0 },
-  caja: { x: 6.3, y: 1.2 },
-  salida: { x: 4, y: 0 },
-};
 
 // Velocidad de caminata del cliente dentro del local, en metros por segundo.
 // SUPUESTO: 1.0 m/s, una persona caminando sin apuro en un local pequeno.

@@ -47,6 +47,19 @@ test('cada replica usa su semilla, empezando en la semilla base', () => {
   );
 });
 
+test('semillas distintas producen replicas distintas', () => {
+  const replicas = correrReplicas(canastas, escenario, grafo, {
+    numReplicas: 5,
+    comprasPorReplica: 20,
+    semillaBase: 1,
+  });
+
+  const ordenes = replicas.map((r) =>
+    JSON.stringify(r.compras.map((c) => c.orden))
+  );
+  assert.ok(new Set(ordenes).size > 1, 'todas las replicas salieron iguales');
+});
+
 test('el resumen cuenta una compra por fila y un pago por compra', () => {
   const replicas = correrReplicas(canastas, escenario, grafo, opciones);
   const resumen = resumirReplicas(replicas, escenario);

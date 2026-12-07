@@ -35,13 +35,13 @@ Se agrega una entrada por etapa, con fecha.
 
 | Dato | Valor usado | Dónde se cambia | Estado |
 |---|---|---|---|
-| Ancho del local | 8 m | `src/sim/config.js` | SUPUESTO |
-| Profundidad del local | 6 m | `src/sim/config.js` | SUPUESTO |
+| Medidas del local | 6 × 12 m | `data/plano_asis.json` | APROXIMADO (croquis a mano) |
+| Posición de estantes, islas y cajas | ver plano | `data/plano_asis.json` | APROXIMADO (croquis a mano) |
+| Categoría en cada estante | ver asignaciones | `data/asignacion_*.json` | DATOS DE PRUEBA (propuesta) |
 | Alto de estantería | 1.5 m | `src/sim/config.js` | SUPUESTO (solo visual) |
-| Posición de entrada y caja | ver `config.js` | `src/sim/config.js` | SUPUESTO |
-| Ubicación de las 8 zonas | ver JSON | `data/layout_asis.json` | SUPUESTO: distribución típica, no levantada |
-| Velocidad de caminata | (etapa 3) | `src/sim/config.js` | SUPUESTO |
-| Tiempo fijo por categoría | (etapa 3) | `src/sim/config.js` | SUPUESTO |
+| Velocidad de caminata | 1.0 m/s | `src/sim/config.js` | SUPUESTO |
+| Tiempo fijo por categoría | 12 s | `src/sim/config.js` | SUPUESTO |
+| Regla de pago | nodo de pago más cercano | `src/sim/ruta.js` | SUPUESTO |
 | Canastas de compra | (etapa 3) | `data/canastas.csv` | DATOS DE PRUEBA |
 
 ---
@@ -159,7 +159,7 @@ y defendible.
 | Distancia = **Dijkstra** sobre el grafo, no Manhattan | Manhattan ignoraba el muro central: unir dos puntos "en diagonal" daba recorridos que el cliente no puede hacer. El grafo solo une nodos conectados por un pasillo. |
 | Peso de cada tramo = **largo euclidiano** | Es el largo real del pasillo. En este plano todos los tramos son horizontales o verticales, así que coincide con Manhattan; si un tramo futuro es diagonal, el peso sigue siendo correcto. |
 | Los dos casos obligatorios quedan como **tests** (3.50 m y 4.50 m) | Si alguien mueve un nodo y rompe el plano, la prueba falla antes de que los resultados cambien sin aviso. |
-| El plano nuevo se llama `plano_asis.json` | El layout viejo (`layout_asis.json`) sigue en uso por la app hasta terminar la migración; así cada etapa deja el repositorio funcionando. |
+| El plano nuevo se llama `plano_asis.json` | El layout viejo quedó en uso por la app hasta la etapa 11, así cada etapa dejó el repositorio funcionando; después se retiró. |
 
 ## Etapa 9 — asignación de categorías y ruta sobre el grafo
 
@@ -210,6 +210,25 @@ R2 531, L2 378, L3 367, L1 326, R1 321, T2 314 y R4 309. Los pagos se reparten
 P1W 643 y P2 707; **P1 nunca se elige** porque P1W y P2 quedan más cerca de las
 últimas paradas. Es un dato para revisar si el modelo de pago debe fijar una
 caja en vez de elegir la más cercana.
+
+## Etapa 11 — scripts, CSV y limpieza del modelo anterior
+
+| Decisión | Por qué |
+|---|---|
+| Los scripts usan `scripts/lib/escenarios.js` | Evita repetir la carga de plano, canastas, grafo y asignaciones en tres archivos; si cambia una ruta, se cambia en un solo lugar. |
+| `docs/resultados.csv` tiene columnas de **compra, salida y total** | Son las tres distancias del modelo; separarlas permite ver que la mejora viene del recorrido de compra y no de la salida. |
+| Se agregan `docs/visitas.csv` y `docs/pagos.csv` | El modelo pide visitas por estante y por nodo de pago; en CSV se pueden graficar después sin volver a simular. |
+| Se elimina el modelo anterior (`distancia.js`, `recorrido.js`, `replicas.js`, `zonas.js`, layouts viejos) | Ya no lo usa nadie y mantener dos modelos duplica el mantenimiento. Queda en el historial de git (etapas 1 a 7). |
+| `config.js` conserva solo los parámetros de tiempo | La geometría ahora es dato (`plano_asis.json`); el local de 8 × 6 era un supuesto que ya no aplica. |
+| Se mantiene la regla del **pago más cercano** aunque P1 nunca se elija | Cambiarla ahora invalidaría todos los resultados y no hay observación real de filas. Queda como SUPUESTO explícito y como punto a revisar con datos de campo. |
+
+**Resultado de la comparación (30 réplicas, 45 compras por réplica):**
+
+| Escenario | Compra | Salida | Total | Tiempo | Mejora dist. | Mejora tiempo |
+|---|---|---|---|---|---|---|
+| AS-IS | 19.58 m | 3.42 m | 23.01 m | 51.46 s | — | — |
+| TO-BE A | 15.69 m | 3.33 m | 19.02 m | 47.48 s | 17.3% | 7.7% |
+| TO-BE B | 17.57 m | 3.41 m | 20.99 m | 49.44 s | 8.8% | 3.9% |
 
 
 

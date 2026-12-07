@@ -41,10 +41,10 @@ export function resumirReplicas(replicas, escenario) {
   const distanciasPorReplica = replicas.map((r) =>
     promedio(r.compras.map((c) => c.distanciaTotal))
   );
-  const comprasPorReplica = replicas.map((r) =>
+  const distanciasCompraPorReplica = replicas.map((r) =>
     promedio(r.compras.map((c) => c.distanciaCompra))
   );
-  const salidasPorReplica = replicas.map((r) =>
+  const distanciasSalidaPorReplica = replicas.map((r) =>
     promedio(r.compras.map((c) => c.distanciaSalida))
   );
   const tiemposPorReplica = replicas.map((r) =>
@@ -103,12 +103,14 @@ export function resumirReplicas(replicas, escenario) {
   return {
     distanciaPromedio: promedio(distanciasPorReplica),
     distanciaDesviacion: desviacionEstandar(distanciasPorReplica),
-    compraPromedio: promedio(comprasPorReplica),
-    salidaPromedio: promedio(salidasPorReplica),
+    compraPromedio: promedio(distanciasCompraPorReplica),
+    salidaPromedio: promedio(distanciasSalidaPorReplica),
     tiempoPromedio: promedio(tiemposPorReplica),
     tiempoDesviacion: desviacionEstandar(tiemposPorReplica),
     totalCompras,
     distanciasPorReplica,
+    distanciasCompraPorReplica,
+    distanciasSalidaPorReplica,
     tiemposPorReplica,
     visitas,
     pagos,

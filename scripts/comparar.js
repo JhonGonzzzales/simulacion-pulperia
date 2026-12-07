@@ -1,83 +1,130 @@
-// Compara los escenarios (AS-IS y alternativas TO-BE) con las mismas canastas
-// y las mismas semillas. Se ejecuta con:  node scripts/comparar.js
+// Compara los escenarios (AS-IS y alternativas TO-BE) con el mismo plano, las
+// mismas canastas y las mismas semillas. Se ejecuta con:
+//   node scripts/comparar.js
 //
-// Guarda docs/resultados.csv con una fila por replica y escenario.
+// Guarda:
+//   docs/resultados.csv -> una fila por replica y escenario
+//   docs/visitas.csv    -> visitas por estante en cada escenario
+//   docs/pagos.csv      -> pagos por nodo en cada escenario
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { correrReplicas } from '../src/sim/replicas.js';
-import { resumirReplicas } from '../src/sim/metricas.js';
-import { parsearCanastas } from '../src/sim/canastas.js';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { correrReplicas, resumirReplicas } from '../src/sim/simulacion.js';
 import { NUM_REPLICAS, SEMILLA_BASE } from '../src/sim/config.js';
+import { cargarBase, cargarEscenario, ESCENARIOS } from './lib/escenarios.js';
 
-// Solo cambia el archivo de layout: el codigo de simulacion es el mismo.
-const ESCENARIOS = [
-  { nombre: 'AS-IS', archivo: 'data/layout_asis.json' },
-  { nombre: 'TO-BE 1', archivo: 'data/layout_toba.json' },
-  { nombre: 'TO-BE 2', archivo: 'data/layout_tob2.json' },
-];
+const { plano, canastas, grafo } = cargarBase();
 
-const canastas = parsearCanastas(readFileSync('data/canastas.csv', 'utf8'));
+// Solo cambia el archivo de asignacion: el resto es identico.
+const resultados = ESCENARIOS.map((e) => {
+  const escenario = cargarEscenario(plano, e.archivo);
+  const replicas = correrReplicas(canastas, escenario, grafo);
+  return {
+    nombre: e.nombre,
+    escenario,
+    resumen: resumirReplicas(replicas, escenario),
+  };
+});
 
-const resultados = [];
-for (const escenario of ESCENARIOS) {
-  const layout = JSON.parse(readFileSync(escenario.archivo, 'utf8'));
-  const replicas = correrReplicas(canastas, layout.zonas);
-  const resumen = resumirReplicas(replicas, layout.zonas);
-  resultados.push({ ...escenario, resumen });
-}
-
-// Tabla comparativa en la terminal.
 console.log(
   `Replicas: ${NUM_REPLICAS} | Compras por replica: ${canastas.length} | Semilla base: ${SEMILLA_BASE}`
 );
 console.log('');
 console.log(
-  'Escenario | Dist. prom (m) | Desv. est. | Tiempo prom (s) | Desv. est. | Mejora dist. | Mejora tiempo'
+  'Escenario | Compra (m) | Salida (m) | Total (m) | Desv. | Tiempo (s) | Desv. | Mejora dist. | Mejora tiempo'
 );
 console.log(
-  '----------+----------------+------------+-----------------+------------+--------------+--------------'
+  '----------+------------+------------+-----------+-------+------------+-------+--------------+--------------'
 );
 
 const base = resultados[0].resumen;
 
 for (const r of resultados) {
   const s = r.resumen;
-  const mejoraDistancia = ((base.distanciaPromedio - s.distanciaPromedio) / base.distanciaPromedio) * 100;
-  const mejoraTiempo = ((base.tiempoPromedio - s.tiempoPromedio) / base.tiempoPromedio) * 100;
+  const mejoraDistancia =
+    ((base.distanciaPromedio - s.distanciaPromedio) / base.distanciaPromedio) *
+    100;
+  const mejoraTiempo =
+    ((base.tiempoPromedio - s.tiempoPromedio) / base.tiempoPromedio) * 100;
 
   const nombre = r.nombre.padEnd(9);
-  const dist = s.distanciaPromedio.toFixed(2).padStart(14);
-  const distDesv = s.distanciaDesviacion.toFixed(2).padStart(10);
-  const tiempo = s.tiempoPromedio.toFixed(2).padStart(15);
-  const tiempoDesv = s.tiempoDesviacion.toFixed(2).padStart(10);
+  const compra = s.compraPromedio.toFixed(2).padStart(10);
+  const salida = s.salidaPromedio.toFixed(2).padStart(10);
+  const total = s.distanciaPromedio.toFixed(2).padStart(9);
+  const totalDesv = s.distanciaDesviacion.toFixed(2).padStart(5);
+  const tiempo = s.tiempoPromedio.toFixed(2).padStart(10);
+  const tiempoDesv = s.tiempoDesviacion.toFixed(2).padStart(5);
   const mejoraD = `${mejoraDistancia.toFixed(1)}%`.padStart(12);
   const mejoraT = `${mejoraTiempo.toFixed(1)}%`.padStart(12);
 
-  console.log(`${nombre} |${dist} |${distDesv} |${tiempo} |${tiempoDesv} |${mejoraD} |${mejoraT}`);
+  console.log(
+    `${nombre} |${compra} |${salida} |${total} |${totalDesv} |${tiempo} |${tiempoDesv} |${mejoraD} |${mejoraT}`
+  );
 }
 
-// Visitas por zona del escenario con menor distancia.
+// Estantes y cajas del escenario con menor distancia total.
 const mejor = resultados.reduce((a, b) =>
   b.resumen.distanciaPromedio < a.resumen.distanciaPromedio ? b : a
 );
+
 console.log('');
-console.log(`Zonas mas visitadas en ${mejor.nombre}:`);
-const visitas = [...mejor.resumen.visitas].sort((a, b) => b.veces - a.veces).slice(0, 4);
-for (const v of visitas) {
-  console.log(`  ${v.nombre.padEnd(18)} ${v.porcentaje.toFixed(1)}% de las compras`);
+console.log(`Estantes mas visitados en ${mejor.nombre}:`);
+for (const v of mejor.resumen.visitas.slice(0, 4)) {
+  console.log(
+    `  ${v.estante.padEnd(5)} ${String(v.categoria).padEnd(12)} ${v.porcentaje.toFixed(1)}% de las compras`
+  );
 }
 
-// Archivo para el informe y para el analisis en Python.
+console.log('');
+console.log(`Pagos en ${mejor.nombre}:`);
+for (const p of mejor.resumen.pagos) {
+  console.log(
+    `  ${p.nodo.padEnd(5)} ${p.porcentaje.toFixed(1)}% de las compras`
+  );
+}
+
+// Archivos para el informe y para el analisis en Python.
 mkdirSync('docs', { recursive: true });
-const filas = ['escenario,replica,distancia_promedio_m,tiempo_promedio_s'];
+
+const filas = [
+  'escenario,replica,distancia_compra_m,distancia_salida_m,distancia_total_m,tiempo_s',
+];
 for (const r of resultados) {
-  r.resumen.distanciasPorReplica.forEach((distancia, i) => {
+  r.resumen.distanciasPorReplica.forEach((total, i) => {
     filas.push(
-      `${r.nombre},${i + 1},${distancia.toFixed(4)},${r.resumen.tiemposPorReplica[i].toFixed(4)}`
+      [
+        r.nombre,
+        i + 1,
+        r.resumen.distanciasCompraPorReplica[i].toFixed(4),
+        r.resumen.distanciasSalidaPorReplica[i].toFixed(4),
+        total.toFixed(4),
+        r.resumen.tiemposPorReplica[i].toFixed(4),
+      ].join(',')
     );
   });
 }
 writeFileSync('docs/resultados.csv', filas.join('\n') + '\n', 'utf8');
 
+const filasVisitas = ['escenario,estante,categoria,veces,porcentaje'];
+for (const r of resultados) {
+  for (const v of r.resumen.visitas) {
+    filasVisitas.push(
+      [r.nombre, v.estante, v.categoria, v.veces, v.porcentaje.toFixed(4)].join(
+        ','
+      )
+    );
+  }
+}
+writeFileSync('docs/visitas.csv', filasVisitas.join('\n') + '\n', 'utf8');
+
+const filasPagos = ['escenario,nodo,veces,porcentaje'];
+for (const r of resultados) {
+  for (const p of r.resumen.pagos) {
+    filasPagos.push(
+      [r.nombre, p.nodo, p.veces, p.porcentaje.toFixed(4)].join(',')
+    );
+  }
+}
+writeFileSync('docs/pagos.csv', filasPagos.join('\n') + '\n', 'utf8');
+
 console.log('');
-console.log('Resultados guardados en docs/resultados.csv');
+console.log('Resultados guardados en docs/resultados.csv, docs/visitas.csv y docs/pagos.csv');

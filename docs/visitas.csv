@@ -1,0 +1,25 @@
+escenario,estante,categoria,veces,porcentaje
+AS-IS,B1,bebidas,655,48.5185
+AS-IS,R2,abarrotes,531,39.3333
+AS-IS,L2,lacteos,378,28.0000
+AS-IS,L3,snacks,367,27.1852
+AS-IS,L1,conservas,326,24.1481
+AS-IS,R1,higiene,321,23.7778
+AS-IS,T2,limpieza,314,23.2593
+AS-IS,R4,panaderia,309,22.8889
+TO-BE A,L3,bebidas,655,48.5185
+TO-BE A,B1,abarrotes,531,39.3333
+TO-BE A,I4,lacteos,378,28.0000
+TO-BE A,I5,snacks,367,27.1852
+TO-BE A,R4,conservas,326,24.1481
+TO-BE A,L1,higiene,321,23.7778
+TO-BE A,T2,limpieza,314,23.2593
+TO-BE A,R3,panaderia,309,22.8889
+TO-BE B,B1,bebidas,655,48.5185
+TO-BE B,L1,abarrotes,531,39.3333
+TO-BE B,I5,lacteos,378,28.0000
+TO-BE B,L3,snacks,367,27.1852
+TO-BE B,L2,conservas,326,24.1481
+TO-BE B,R1,higiene,321,23.7778
+TO-BE B,R2,limpieza,314,23.2593
+TO-BE B,I4,panaderia,309,22.8889
