@@ -2,22 +2,8 @@ import * as THREE from 'three';
 import { ALTO_ESTANTE } from '../sim/config.js';
 import { aPosicion3D } from './local.js';
 import { nombreCategoria } from './nombres.js';
+import { colorCategoria, COLOR_LIBRE } from './colores.js';
 
-// Colores por categoria. Solo son para la vista: la simulacion no los usa.
-const COLORES = {
-  abarrotes: 0x4e8c4a,
-  bebidas: 0x3d7bd9,
-  lacteos: 0x58a6b8,
-  congelados: 0x6fc3e8,
-  golosinas: 0xd46fa8,
-  snacks: 0xd9822b,
-  cuidado_personal: 0x9b59b6,
-  limpieza: 0x8e6fb5,
-  hogar: 0x8d6e63,
-  cigarrillos: 0x7a7a52,
-  mascotas: 0xd4b03a,
-};
-const COLOR_LIBRE = 0xb3aea5;
 const ALTO_MURO = 1.9;
 
 // Dibuja el plano del local y la asignacion del escenario:
@@ -116,7 +102,7 @@ function crearEstante(estante, categorias, indice) {
   const anchoX = vertical ? estante.prof : estante.largo;
   const anchoZ = vertical ? estante.largo : estante.prof;
   const color =
-    categorias.length > 0 ? (COLORES[categorias[0]] ?? 0x8a8a8a) : COLOR_LIBRE;
+    categorias.length > 0 ? colorCategoria(categorias[0]) : COLOR_LIBRE;
 
   const grupo = new THREE.Group();
 

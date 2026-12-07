@@ -19,7 +19,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 10 | Observación de filas y de la caja usada | 2.3, 4 | Falta: hoy se paga en el nodo más cercano |
 | 11 | Fotografías del local | Anexos | Falta |
 | 12 | Diagrama de flujo definitivo | 2.2 | **Hecho:** Figura 1 del Word; reemplazar si la carrera exige otro formato |
-| 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | Falta |
+| 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | **Hecho:** Figura A1 del Word y `docs/evidencias/etapa16_editor_3d.png` |
 
 ## Secciones escritas con datos pendientes
 
@@ -47,7 +47,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real + TO-BE/canastas de prueba** |
 | 5.1–5.2 | `5_conclusiones.md` y Word | Conclusiones y recomendaciones preliminares |
 | Referencias | `referencias.md` y Word | Fuentes verificables; falta ajustar al formato de la carrera |
-| Anexos | `anexos.md` y Word | Datos, figuras y pendientes de fotos/capturas |
+| Anexos | `anexos.md` y Word | Datos, figuras y pendiente de fotografías del local |
 
 ## Regla que se está siguiendo
 
@@ -98,5 +98,16 @@ Siguen pendientes:
 - La tabla de validación de 3.4 con 10 a 15 recorridos observados.
 - Las ventas reales y los tiempos medidos para reemplazar los datos de prueba
   de la sección 4.
-- Las fotografías del local (Anexo C) y la captura actualizada de la vista 3D
-  (Anexo B).
+- Las fotografías del local (Anexo C).
+
+## Actualización de la etapa 16
+
+La aplicación ya tiene un editor de distribución: se abre con el botón **Editar
+distribución**, permite arrastrar categorías entre estantes (o tocar origen y
+destino en móvil) y recalcula las métricas en vivo. Incluye Deshacer, Volver al
+AS-IS y Guardar propuesta en JSON.
+
+La captura de la vista 3D desde la entrada, con el editor abierto, quedó en
+`docs/evidencias/etapa16_editor_3d.png` y en la Figura A1 del Anexo B.
+
+Queda pendiente el panel flotante y el ajuste fino para móvil (etapa 17).

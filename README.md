@@ -36,6 +36,8 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   quedó guardado como `Proyecto_Final_Borrador_original.docx`.
 - **Etapa 15:** vista 3D corregida para mirar desde la entrada (la
   izquierda/derecha coincide con la del cliente) y títulos del Word en negro.
+- **Etapa 16:** editor de distribución con arrastrar y soltar, métricas en vivo,
+  deshacer, volver al AS-IS y guardar la propuesta en JSON.
 
 La **distribución AS-IS ya es la del local**. Las **canastas**, la **velocidad**
 y el **tiempo por categoría** siguen siendo datos de prueba o supuestos, y la
@@ -205,6 +207,8 @@ index.html    página que carga el programa
 | `src/view/plano3d.js` | Dibuja pasillos, muro, estantes (con una o varias categorías), cajas, nodos de pago y entrada. |
 | `src/view/clientes.js` | Cliente 3D, camino por nodos, ruta dibujada y animación. |
 | `src/view/nombres.js` | Nombres con acentos para mostrar las 11 categorías. |
+| `src/view/colores.js` | Colores de las categorías para el 3D y el editor. |
+| `src/view/editor.js` | Editor de distribución: arrastrar categorías, deshacer, volver al AS-IS y guardar JSON. |
 | `src/view/panel.js` | Panel HTML con botones de escenario, métricas y compra en curso. |
 | `src/main.js` | Une las piezas y arranca el dibujo. |
 | `tests/grafo.test.js` | Pruebas del grafo y Dijkstra, incluidos los 3.50 m y 4.50 m calculados a mano. |
@@ -219,6 +223,7 @@ index.html    página que carga el programa
 | `analisis/actualizar_word.py` | Regenera el Word desde el borrador, conservando portada e índice. |
 | `Proyecto_Final_Borrador_actualizado.docx` | Informe final con secciones 1 a 5, referencias y anexos. |
 | `Proyecto_Final_Borrador_original.docx` | Copia de seguridad del borrador original, sin modificar. |
+| `docs/evidencias/etapa16_editor_3d.png` | Captura de la vista 3D desde la entrada con el editor de distribución abierto. |
 
 ## Cómo cambiar la distribución
 
@@ -315,6 +320,22 @@ Arriba a la izquierda:
 - **Compra en curso:** número, canasta, estantes visitados, categorías
   cubiertas, compra, salida, total, tiempo y nodo de pago.
 
+### Editor de distribución
+
+El botón **Editar distribución** abre una ventana a la derecha con los 17
+estantes y sus categorías.
+
+- En escritorio, se **arrastra** una categoría de un estante a otro.
+- En móvil, se **toca** la categoría y después el estante de destino.
+- Al soltar, se recalcula el escenario completo: plano 3D, ruta, distancia,
+  tiempo y % de mejora contra el AS-IS.
+- **Deshacer** vuelve al movimiento anterior; **Volver al AS-IS** carga la
+  distribución real; **Guardar propuesta** descarga un JSON con el formato de
+  `data/asignacion_*.json`.
+- El editor no mueve muebles: cambia qué categorías tiene cada estante, que es
+  la decisión que se quiere evaluar. Tampoco permite duplicar una categoría en
+  el mismo estante.
+
 ### Por qué no se muestran varios clientes a la vez
 
 El modelo simula **compras independientes**: no modela la interacción entre
@@ -338,10 +359,8 @@ pantalla, `x = 6` a la derecha y la entrada queda adelante, abajo.
 
 1. **Datos reales de demanda:** cargar las ventas por ticket, medir la velocidad
    y el tiempo por categoría, y validar con 10 a 15 recorridos observados.
-2. **Interactividad:** arrastrar categorías entre estantes con recálculo en vivo
-   (etapa 16).
-3. **Panel flotante y responsive:** ventana arrastrable, límites de pantalla y
+2. **Panel flotante y responsive:** ventana arrastrable, límites de pantalla y
    diseño para móvil (etapa 17).
-4. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
+3. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
    tabla comparativa, boxplots e intervalos de confianza desde
    `docs/resultados.csv`.

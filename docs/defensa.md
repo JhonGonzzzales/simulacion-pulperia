@@ -76,6 +76,12 @@ Qué decir de cada archivo, en lenguaje simple.
 > como un espejo. Ahora la entrada queda adelante y abajo, y el eje X del modelo
 > se invierte al pasarlo a 3D para que x = 0 quede a la izquierda."
 
+*¿Se puede probar otra distribución sin editar archivos?*
+> "Sí. El botón Editar distribución abre un panel con los 17 estantes. Se arrastra
+> una categoría a otro estante (o se toca origen y destino en móvil) y el sistema
+> recalcula la ruta, la distancia, el tiempo y el porcentaje de mejora en el
+> momento. También tiene Deshacer, Volver al AS-IS y Guardar propuesta en JSON."
+
 *¿Por qué el cliente va a la parada más cercana y no a la más lejana primero?*
 > "Porque representa el comportamiento real: uno va tomando lo que le queda más
 > a mano. La ruta óptima global sería el mínimo teórico, no lo que hace una

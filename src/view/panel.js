@@ -2,12 +2,13 @@
 // Muestra los botones de escenario, las metricas de las replicas y la compra
 // que se esta animando en ese momento.
 
-export function crearPanel(escenarios, alElegirEscenario) {
+export function crearPanel(escenarios, alElegirEscenario, alEditar) {
   const panel = document.createElement('div');
   panel.className = 'panel';
   panel.innerHTML = `
     <h1>Simulación de recorridos</h1>
     <div class="botones"></div>
+    <button type="button" class="boton-editar">Editar distribución</button>
     <div class="metricas"></div>
     <div class="compra"></div>
   `;
@@ -15,6 +16,7 @@ export function crearPanel(escenarios, alElegirEscenario) {
   const contenedorBotones = panel.querySelector('.botones');
   const cajaMetricas = panel.querySelector('.metricas');
   const cajaCompra = panel.querySelector('.compra');
+  const botonEditar = panel.querySelector('.boton-editar');
 
   // Un boton por escenario.
   const botones = new Map();
@@ -26,13 +28,20 @@ export function crearPanel(escenarios, alElegirEscenario) {
     botones.set(escenario.id, boton);
   }
 
+  botonEditar.addEventListener('click', () => alEditar());
+
   document.body.appendChild(panel);
 
   return {
     marcarActivo(id) {
       for (const [clave, boton] of botones) {
-        boton.classList.toggle('activo', clave === id);
+        boton.classList.toggle('activo', id !== null && clave === id);
       }
+    },
+
+    marcarEditorActivo(activo) {
+      botonEditar.classList.toggle('activo', activo);
+      botonEditar.textContent = activo ? 'Cerrar editor' : 'Editar distribución';
     },
 
     // Metricas del escenario: promedios de las replicas.

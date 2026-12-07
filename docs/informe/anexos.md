@@ -28,9 +28,11 @@ los resultados por réplica están en `data/canastas.csv`, `docs/resultados.csv`
 - **Figura 1:** diagrama de flujo del recorrido (sección 2.2).
 - **Figura 2:** plano AS-IS con la distribución real (sección 3.3).
 - **Figura 3:** comparación de escenarios (sección 4.3).
+- **Figura A1:** vista 3D desde la entrada y editor de distribución.
 
-[PENDIENTE: insertar una captura actualizada de la vista 3D en el navegador, con
-los botones AS-IS / TO-BE A / TO-BE B y el panel de métricas.]
+![Vista 3D desde la entrada y editor de distribución](../evidencias/etapa16_editor_3d.png)
+
+*Figura A1. Vista 3D desde la entrada y editor de distribución.*
 
 ## Anexo C. Evidencias del entorno laboral
 

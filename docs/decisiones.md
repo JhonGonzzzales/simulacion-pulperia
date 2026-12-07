@@ -306,3 +306,20 @@ palabras, con portada y títulos del índice conservados. El original quedó en
 `x = 0`, derecha = `x = 6`, entrada adelante). Los títulos del Word quedaron en
 negro y el texto del documento no cambió.
 
+## Etapa 16 — editor de distribución con arrastrar y soltar
+
+| Decisión | Por qué |
+|---|---|
+| Editar la distribución en un panel aparte, no mover muebles en 3D | La decisión que se evalúa es qué categoría va en cada estante. Mover un mueble cambiaría el plano y el grafo de pasillos, no solo la distribución. |
+| Mover una categoría de un estante a otro (no copiarla) | Así se conserva el número total de apariciones de cada categoría y ninguna queda sin estante. Si el estante de origen queda vacío, se marca como libre. |
+| Recalcular todo al soltar | El plano 3D, la ruta, la distancia, el tiempo y el % de mejora se actualizan en el momento. El usuario ve el efecto de cada cambio sin recargar la página. |
+| Usar arrastrar y soltar en escritorio y tocar origen/destino en móvil | HTML5 drag and drop no funciona bien en pantallas táctiles. El modo de dos toques es la alternativa simple y accesible. |
+| Bloquear una categoría repetida en el mismo estante | Dos veces la misma categoría en un estante no aporta información y haría ambigua la visita. El editor avisa y no aplica el cambio. |
+| Guardar la propuesta como JSON | El archivo tiene el mismo formato que `data/asignacion_*.json`, así que se puede volver a cargar como escenario o usar en los scripts. |
+| Mantener la base AS-IS original para el % de mejora | Aunque el usuario edite la distribución, la comparación debe seguir siendo contra la distribución real, no contra la versión editada. |
+| Insertar una captura actualizada en el Anexo B del Word | La captura muestra la vista desde la entrada y el editor abierto; reemplaza el `[PENDIENTE]` que quedaba en ese anexo. |
+
+**Resultado:** el editor permite mover categorías, actualiza las métricas en vivo
+y tiene Deshacer, Volver al AS-IS y Guardar propuesta. La captura quedó en
+`docs/evidencias/etapa16_editor_3d.png` y en la Figura A1 del Word.
+
