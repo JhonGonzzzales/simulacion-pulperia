@@ -27,9 +27,11 @@ Se agrega una entrada por etapa, con fecha.
 - `y` = profundidad, de 0 (pared de la entrada) a 12 m (fondo).
 - En Three.js la altura es el eje Y, así que la profundidad del modelo se dibuja
   sobre el eje **Z**. La conversión está en `src/view/local.js` (`aPosicion3D`).
-- La cámara mira el local desde el fondo hacia la entrada: el eje X del 3D
-  coincide con la izquierda/derecha del plano, y la entrada queda al fondo de la
-  imagen. Con el mouse se puede girar la vista.
+- La cámara mira el local **desde la entrada hacia el fondo**: la entrada queda
+  adelante y abajo de la imagen. Para que la izquierda/derecha coincida con la de
+  una persona que entra, el eje X del modelo se invierte al pasarlo a 3D
+  (`aPosicion3D` usa `ancho - x`): `x = 0` queda a la izquierda de la pantalla y
+  `x = 6` a la derecha. Con el mouse se puede girar la vista.
 
 ## Supuestos (hay que verificarlos en el local)
 
@@ -289,4 +291,18 @@ de prueba.
 **Resultado:** `Proyecto_Final_Borrador_actualizado.docx`, 21 páginas y 6.347
 palabras, con portada y títulos del índice conservados. El original quedó en
 `Proyecto_Final_Borrador_original.docx`.
+
+## Etapa 15 — orientación 3D y títulos del Word en negro
+
+| Decisión | Por qué |
+|---|---|
+| Poner la cámara en la entrada y mirar hacia el fondo | La vista anterior miraba desde el fondo hacia la entrada. Eso hacía que el local se viera como un espejo: la izquierda del plano quedaba del lado contrario al de una persona que entra. Ahora la entrada queda adelante y abajo, y el fondo arriba. |
+| Invertir el eje X al pasarlo a 3D (`ancho - x`) | Con la cámara mirando hacia el fondo, su “derecha” es el X negativo del mundo. Para que `x = 0` quede a la izquierda de la pantalla y `x = 6` a la derecha, la posición 3D usa `ancho - x`. La ruta, el cliente y las etiquetas usan la misma conversión, así que todo queda coherente. |
+| Corregir también el giro del cliente | El cuerpo se orientaba con el X del modelo; al invertir el eje, había que negar esa componente para que mire hacia donde camina. |
+| Cambiar solo el color de los títulos del Word | El usuario ya había editado el documento. Se abrió el archivo actual y se cambiaron únicamente los estilos Heading 1, 2 y 3 y sus runs a negro, sin tocar párrafos, tablas ni imágenes. Se comprobó que el texto quedara idéntico. |
+| Actualizar el generador para que también deje los títulos en negro | Si en el futuro se regenera el Word desde el borrador, los títulos deben salir negros sin depender de un ajuste manual. |
+
+**Resultado:** la vista 3D coincide con la orientación del plano (izquierda =
+`x = 0`, derecha = `x = 6`, entrada adelante). Los títulos del Word quedaron en
+negro y el texto del documento no cambió.
 

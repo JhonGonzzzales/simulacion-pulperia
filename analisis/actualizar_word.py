@@ -19,7 +19,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Inches, Pt
+from docx.shared import Inches, Pt, RGBColor
 
 RAIZ = Path(__file__).resolve().parent.parent
 ORIGINAL = RAIZ / "Proyecto_Final_Borrador.docx"
@@ -87,6 +87,33 @@ def _bordes_tabla(tabla):
         el.set(qn("w:color"), "auto")
         borders.append(el)
     tblPr.append(borders)
+
+
+def _forzar_color_negro(rPr):
+    color = rPr.find(qn("w:color"))
+    if color is None:
+        color = OxmlElement("w:color")
+        rPr.append(color)
+    color.set(qn("w:val"), "000000")
+    for atributo in ("themeColor", "themeTint", "themeShade"):
+        clave = qn(f"w:{atributo}")
+        if color.get(clave) is not None:
+            del color.attrib[clave]
+
+
+def _titulos_negros(doc: Document):
+    """Deja los titulos en negro, sin los colores naranja/azul/gris del tema."""
+    negro = RGBColor(0, 0, 0)
+    for nombre in ("Heading 1", "Heading 2", "Heading 3"):
+        estilo = doc.styles[nombre]
+        estilo.font.color.rgb = negro
+        _forzar_color_negro(estilo.element.get_or_add_rPr())
+
+    for parrafo in doc.paragraphs:
+        if parrafo.style.name.startswith("Heading"):
+            for run in parrafo.runs:
+                run.font.color.rgb = negro
+                _forzar_color_negro(run._element.get_or_add_rPr())
 
 
 def h1(doc: Document, texto: str, salto: bool = True):
@@ -1140,6 +1167,7 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
     # Párrafo final para que el documento no termine en tabla.
     doc.add_paragraph(style="Normal")
 
+    _titulos_negros(doc)
     doc.save(ACTUALIZADO)
     print(f"Copia del original: {RESPALDO}")
     print(f"Documento actualizado: {ACTUALIZADO}")

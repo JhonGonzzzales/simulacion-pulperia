@@ -34,6 +34,8 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   (`Proyecto_Final_Borrador_actualizado.docx`) con la portada y los títulos del
   índice intactos, secciones 4 y 5, referencias, anexos y figuras. El original
   quedó guardado como `Proyecto_Final_Borrador_original.docx`.
+- **Etapa 15:** vista 3D corregida para mirar desde la entrada (la
+  izquierda/derecha coincide con la del cliente) y títulos del Word en negro.
 
 La **distribución AS-IS ya es la del local**. Las **canastas**, la **velocidad**
 y el **tiempo por categoría** siguen siendo datos de prueba o supuestos, y la
@@ -327,17 +329,19 @@ animan en secuencia.
 
 En Three.js la altura es el eje Y, así que la profundidad del modelo se dibuja
 sobre el eje Z (`src/view/local.js`, función `aPosicion3D`). La cámara mira el
-local desde el fondo hacia la entrada: la izquierda/derecha del 3D coincide con
-la del plano, y la entrada queda al fondo de la imagen.
+local desde la entrada hacia el fondo. Para que la izquierda/derecha coincida
+con la de una persona que entra, el eje X del modelo se invierte al pasarlo a
+3D (`aPosicion3D` usa `ancho - x`). Así `x = 0` queda a la izquierda de la
+pantalla, `x = 6` a la derecha y la entrada queda adelante, abajo.
 
 ## Qué sigue
 
 1. **Datos reales de demanda:** cargar las ventas por ticket, medir la velocidad
    y el tiempo por categoría, y validar con 10 a 15 recorridos observados.
 2. **Interactividad:** arrastrar categorías entre estantes con recálculo en vivo
-   (etapa 15).
+   (etapa 16).
 3. **Panel flotante y responsive:** ventana arrastrable, límites de pantalla y
-   diseño para móvil (etapa 16).
+   diseño para móvil (etapa 17).
 4. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
    tabla comparativa, boxplots e intervalos de confianza desde
    `docs/resultados.csv`.

@@ -16,11 +16,11 @@ export function crearEscena(contenedor, plano) {
     0.1,
     100
   );
-  // Vista aerea en perspectiva: mira el local desde arriba y desde el fondo.
-  // Asi el eje X del dibujo coincide con la izquierda/derecha del plano y los
-  // estantes del fondo no tapan los de adelante. Se desplaza un poco a la
-  // izquierda para que el panel de informacion no tape ese lado.
-  camara.position.set(ancho / 2 - 1.5, 11, largo + 6);
+  // Vista aerea en perspectiva: mira el local desde la entrada hacia el fondo.
+  // Asi la izquierda/derecha coincide con la de una persona que entra al local
+  // y los estantes del fondo no tapan los de adelante. El objetivo se corre un
+  // poco a la derecha para que el panel de informacion no tape la vista.
+  camara.position.set(ancho / 2 + 1.5, 11, -6);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(window.devicePixelRatio);
@@ -30,7 +30,7 @@ export function crearEscena(contenedor, plano) {
   // Permite girar y acercar la camara con el mouse (util para revisar el
   // modelo durante la defensa). Viene incluido en Three.js.
   const controles = new OrbitControls(camara, renderer.domElement);
-  controles.target.set(ancho / 2 - 1.5, 0, largo / 2 - 0.5);
+  controles.target.set(ancho / 2 + 1.5, 0, largo / 2 + 0.5);
   controles.update();
 
   // Luz general (para que nada quede completamente negro) y una luz

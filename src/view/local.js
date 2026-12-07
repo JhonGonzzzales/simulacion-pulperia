@@ -3,14 +3,22 @@ import * as THREE from 'three';
 // El modelo de simulacion trabaja en un plano (x, y) en metros.
 // En Three.js la altura es el eje Y, asi que la profundidad del local
 // (la "y" del modelo) se dibuja sobre el eje Z.
+//
+// La camara mira desde la entrada hacia el fondo. Para que la izquierda y la
+// derecha coincidan con las de una persona que entra al local, el eje X del
+// modelo se invierte al pasarlo a 3D. Asi x=0 (izquierda del plano) queda a la
+// izquierda de la pantalla y x=6 (derecha) a la derecha.
+let anchoLocal = 6;
+
 export function aPosicion3D(punto, altura = 0) {
-  return new THREE.Vector3(punto.x, altura, punto.y);
+  return new THREE.Vector3(anchoLocal - punto.x, altura, punto.y);
 }
 
 // Dibuja el cascaron del local: piso y cuadricula de 1 metro.
 // Las medidas salen del plano (6 x 12 m), no de constantes.
 export function crearLocal(escena, plano) {
   const { ancho, largo } = plano.dimensiones_m;
+  anchoLocal = ancho;
 
   // Piso: un rectangulo plano acostado sobre el piso (rotado -90 grados en X).
   const piso = new THREE.Mesh(

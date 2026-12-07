@@ -118,9 +118,10 @@ export function crearAnimador(cliente, puntos, opciones = {}) {
       )
     );
 
-    // Orienta el cuerpo hacia donde camina.
+    // Orienta el cuerpo hacia donde camina. El eje X del modelo se invierte
+    // al pasarlo a 3D (aPosicion3D), por eso la componente X cambia de signo.
     cliente.rotation.y = Math.atan2(
-      tramo.hasta.x - tramo.desde.x,
+      -(tramo.hasta.x - tramo.desde.x),
       tramo.hasta.y - tramo.desde.y
     );
   };

@@ -70,6 +70,12 @@ Qué decir de cada archivo, en lenguaje simple.
 > el camino de ida y el de vuelta midan lo mismo y que todas las paradas sean
 > alcanzables."
 
+*¿Por qué la vista 3D se ve desde la entrada?*
+> "Porque así la izquierda y la derecha coinciden con las de una persona que
+> entra al local. La cámara anterior miraba desde el fondo y el local se veía
+> como un espejo. Ahora la entrada queda adelante y abajo, y el eje X del modelo
+> se invierte al pasarlo a 3D para que x = 0 quede a la izquierda."
+
 *¿Por qué el cliente va a la parada más cercana y no a la más lejana primero?*
 > "Porque representa el comportamiento real: uno va tomando lo que le queda más
 > a mano. La ruta óptima global sería el mínimo teórico, no lo que hace una
