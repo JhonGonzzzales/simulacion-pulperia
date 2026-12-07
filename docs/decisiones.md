@@ -11,20 +11,20 @@ Se agrega una entrada por etapa, con fecha.
 
 | # | Decisión | Por qué | Alternativa descartada |
 |---|---|---|---|
-| 1 | Simular en **JavaScript + Three.js**, no en Python/SimPy | El objetivo del proyecto es *ver* el recorrido en 3D y comparar layouts; con Three.js la simulación y el dibujo comparten los mismos datos. Además todo corre en el navegador, sin instalar nada. | SimPy + visor aparte (lo que decía el borrador del informe): obliga a dos programas y a pasar resultados de uno a otro. **La sección 3.2 del informe debe reescribirse.** |
+| 1 | Simular en **JavaScript + Three.js**, no en Python/SimPy | El objetivo del proyecto es *ver* el recorrido en 3D y comparar distribuciones; con Three.js la simulación y el dibujo comparten los mismos datos. Además todo corre en el navegador, sin instalar nada. | SimPy + visor aparte (lo que decía el borrador del Word): obliga a dos programas y a pasar resultados de uno a otro. La sección 3.2 del informe ya justifica el cambio. |
 | 2 | **Vite** como servidor de desarrollo | Recarga automática al guardar y arma el proyecto para publicarlo con un comando. | Abrir el HTML con doble clic: los `import` de módulos fallan por seguridad del navegador. |
 | 3 | Proyecto armado **a mano**, sin plantilla | Solo existen los archivos que usamos; cada uno se puede explicar. | `npm create vite`: trae archivos de ejemplo que hay que borrar. |
-| 4 | Distancia **Manhattan** (|dx| + |dy|) | El cliente camina por pasillos en ángulo recto, no en diagonal. Es la forma más simple y defendible. **Superada en la etapa 8** por el grafo de pasillos. | Distancia euclidiana: subestima el recorrido real. |
-| 5 | **Sin pathfinding** | Con 6–10 zonas y pasillos anchos, el orden de visita pesa más que esquivar estantes. Se declara como limitación. **Superada en la etapa 8** con el grafo de pasillos. | Algoritmo A*: agrega complejidad que no cambia la comparación entre layouts. |
+| 4 | Distancia = **camino más corto del grafo (Dijkstra)** | El cliente camina por los pasillos del plano y no puede cruzar estantes ni el muro central. Reemplaza a la distancia Manhattan de las etapas 1 a 7. | Manhattan: podía dar un recorrido menor al real porque ignoraba los muebles. |
+| 5 | **Con pathfinding** sobre el grafo de pasillos | El plano tiene muro central e islas; el camino debe respetar la red de nodos. Reemplaza a la regla "sin pathfinding" de las etapas 1 a 7. | A*: el plano es chico y Dijkstra ya es suficiente; A* no cambiaría el resultado. |
 | 6 | Recorrido por **vecino más cercano** | El cliente real va a lo que le queda más cerca; es una regla simple y reproducible. | Ruta óptima (fuerza bruta): no representa a una persona, solo daría el mínimo teórico. |
-| 7 | Cada zona tiene **centro** y **parada** | `centro` es dónde se dibuja el estante; `parada` es dónde se para el cliente (frente al estante). Separarlos evita que el cliente "entre" al estante. | Calcular la parada sola: requiere saber de qué lado está el pasillo. |
-| 8 | Los escenarios se definen **solo cambiando el JSON** de layout | El código de simulación no cambia entre AS-IS y TO-BE; así la comparación es justa. | Duplicar código por escenario: imposible de comparar. |
+| 7 | Cada estante tiene un **nodo de parada** | El mueble se dibuja en el plano, pero el cliente se detiene en el nodo del pasillo frente a él. Separarlos evita que el cliente "entre" al estante. | Calcular la parada sola: requiere saber de qué lado está el pasillo. |
+| 8 | Los escenarios se definen **solo cambiando la asignación** de categorías | El plano es el mismo; cambia qué categoría ocupa cada estante. Así la comparación es justa. | Mover también los muebles: mezclaría el efecto de la distribución con el de la geometría. |
 | 9 | Semilla en el generador aleatorio (`rng.js`) | Los resultados se pueden repetir y defender; cualquiera obtiene la misma tabla. | `Math.random()`: cada corrida da otro número. |
 
 ## Convención de coordenadas
 
-- `x` = ancho del local, de 0 a 8 m.
-- `y` = profundidad, de 0 (pared de la entrada) a 6 m (fondo).
+- `x` = ancho del local, de 0 a 6 m.
+- `y` = profundidad, de 0 (pared de la entrada) a 12 m (fondo).
 - En Three.js la altura es el eje Y, así que la profundidad del modelo se dibuja
   sobre el eje **Z**. La conversión está en `src/view/local.js` (`aPosicion3D`).
 - La cámara mira el local desde el fondo hacia la entrada: el eje X del 3D
@@ -229,6 +229,17 @@ caja en vez de elegir la más cercana.
 | AS-IS | 19.58 m | 3.42 m | 23.01 m | 51.46 s | — | — |
 | TO-BE A | 15.69 m | 3.33 m | 19.02 m | 47.48 s | 17.3% | 7.7% |
 | TO-BE B | 17.57 m | 3.41 m | 20.99 m | 49.44 s | 8.8% | 3.9% |
+
+## Etapa 12 — informe y defensa al modelo de grafo
+
+| Decisión | Por qué |
+|---|---|
+| Se reescriben 1.3, 2.2, 3.1 y 3.3 en vez de parchearlas | Las secciones describían 8 zonas, Manhattan y ausencia de pathfinding; un parche hubiera dejado contradicciones con el modelo actual. |
+| La sección 4 se escribe como **borrador** con los resultados de prueba | Los números salen del simulador y sirven para verificar el método, pero las entradas aún no son del local real. Queda marcada al inicio y al final. |
+| La sección 5 no se escribe todavía | Depende de la sección 4 con datos reales y de la validación 3.4; escribirla ahora sería inventar conclusiones. |
+| `docs/defensa.md` se reorganiza alrededor del modelo actual | Las respuestas viejas sobre Manhattan, zonas y pathfinding habrían hecho quedar mal en la defensa. Las etapas 1 a 7 quedan como historial corto. |
+| Se conserva el ejemplo ENT→L3 = 3.50 m y ENT→B1 = 4.50 m | Son la prueba de que el grafo y Dijkstra reproducen distancias calculadas a mano; son fáciles de explicar en la defensa. |
+| Se documenta que P1 nunca se elige | Es una consecuencia visible de la regla de pago más cercano; conviene declararla antes de que la pregunten. |
 
 
 

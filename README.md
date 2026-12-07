@@ -5,7 +5,7 @@ recorrido de compra de los clientes de una pulpería para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: etapas 1 a 11 completadas
+## Estado actual: etapas 1 a 12 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local.
 - **Etapa 2:** las zonas se leen de un JSON y se dibujan con etiqueta.
@@ -21,11 +21,13 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   AS-IS / TO-BE A / TO-BE B.
 - **Etapa 11:** scripts de terminal migrados al grafo, CSV nuevos y retiro del
   modelo anterior.
+- **Etapa 12:** informe (1.3, 2.2, 3.1, 3.3), guía de defensa y borrador de la
+  sección 4 actualizados al modelo de grafo.
 
 Los resultados siguen siendo **con datos de prueba y supuestos**. Al medir el
 local y cargar las ventas reales, los números cambian; el código no.
 
-## Etapas 8 a 11: modelo sobre el plano real
+## Etapas 8 a 12: modelo sobre el plano real
 
 El plano vive en `data/plano_asis.json` y trae el local de **6 × 12 m** con sus
 pasillos, estantes, muro central y dos cajas. El escenario ya no cambia el
@@ -41,6 +43,9 @@ plano: cambia solo la **asignación** categoría → estante
 - Los scripts de terminal (`replicas.js`, `comparar.js`, `recorrido_ejemplo.js`)
   usan el mismo modelo. La comparación guarda compra, salida, total, tiempo,
   visitas por estante y pagos por nodo.
+- El informe (`docs/informe/`) y la guía de defensa (`docs/defensa.md`) describen
+  este modelo. La sección 4 es un **borrador con datos de prueba**; falta
+  reemplazarla cuando se midan el local y las ventas reales.
 
 ## Resultados actuales (con datos de prueba)
 
@@ -269,8 +274,8 @@ la del plano, y la entrada queda al fondo de la imagen.
    cargar las ventas reales (ver `docs/informe/_pendientes.md`).
 2. **Validación:** medir 10 a 15 recorridos reales y comparar contra el simulador
    (sección 3.4 del informe).
-3. **Informe y defensa:** actualizar las secciones 1.3, 2.2, 3.1 y 3.3 y
-   `docs/defensa.md` al modelo de grafo (etapa 12).
+3. **Cerrar el informe:** reemplazar el borrador de la sección 4 por los
+   resultados con datos reales y escribir la sección 5.
 4. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
    tabla comparativa, boxplots e intervalos de confianza desde
    `docs/resultados.csv`.
