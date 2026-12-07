@@ -56,11 +56,11 @@ export function crearEscena(contenedor) {
   // alActualizar (opcional) recibe el tiempo transcurrido desde el cuadro
   // anterior, en segundos, y sirve para animar objetos.
   function iniciar(alActualizar = () => {}) {
-    const reloj = new THREE.Clock();
+    const reloj = new THREE.Timer();
 
     renderer.setAnimationLoop(() => {
-      const delta = reloj.getDelta();
-      alActualizar(delta);
+      reloj.update();
+      alActualizar(reloj.getDelta());
       controles.update();
       renderer.render(escena, camara);
     });
