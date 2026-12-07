@@ -14,8 +14,8 @@ Se agrega una entrada por etapa, con fecha.
 | 1 | Simular en **JavaScript + Three.js**, no en Python/SimPy | El objetivo del proyecto es *ver* el recorrido en 3D y comparar layouts; con Three.js la simulación y el dibujo comparten los mismos datos. Además todo corre en el navegador, sin instalar nada. | SimPy + visor aparte (lo que decía el borrador del informe): obliga a dos programas y a pasar resultados de uno a otro. **La sección 3.2 del informe debe reescribirse.** |
 | 2 | **Vite** como servidor de desarrollo | Recarga automática al guardar y arma el proyecto para publicarlo con un comando. | Abrir el HTML con doble clic: los `import` de módulos fallan por seguridad del navegador. |
 | 3 | Proyecto armado **a mano**, sin plantilla | Solo existen los archivos que usamos; cada uno se puede explicar. | `npm create vite`: trae archivos de ejemplo que hay que borrar. |
-| 4 | Distancia **Manhattan** (|dx| + |dy|) | El cliente camina por pasillos en ángulo recto, no en diagonal. Es la forma más simple y defendible. | Distancia euclidiana: subestima el recorrido real. |
-| 5 | **Sin pathfinding** | Con 6–10 zonas y pasillos anchos, el orden de visita pesa más que esquivar estantes. Se declara como limitación. | Algoritmo A*: agrega complejidad que no cambia la comparación entre layouts. |
+| 4 | Distancia **Manhattan** (|dx| + |dy|) | El cliente camina por pasillos en ángulo recto, no en diagonal. Es la forma más simple y defendible. **Superada en la etapa 8** por el grafo de pasillos. | Distancia euclidiana: subestima el recorrido real. |
+| 5 | **Sin pathfinding** | Con 6–10 zonas y pasillos anchos, el orden de visita pesa más que esquivar estantes. Se declara como limitación. **Superada en la etapa 8** con el grafo de pasillos. | Algoritmo A*: agrega complejidad que no cambia la comparación entre layouts. |
 | 6 | Recorrido por **vecino más cercano** | El cliente real va a lo que le queda más cerca; es una regla simple y reproducible. | Ruta óptima (fuerza bruta): no representa a una persona, solo daría el mínimo teórico. |
 | 7 | Cada zona tiene **centro** y **parada** | `centro` es dónde se dibuja el estante; `parada` es dónde se para el cliente (frente al estante). Separarlos evita que el cliente "entre" al estante. | Calcular la parada sola: requiere saber de qué lado está el pasillo. |
 | 8 | Los escenarios se definen **solo cambiando el JSON** de layout | El código de simulación no cambia entre AS-IS y TO-BE; así la comparación es justa. | Duplicar código por escenario: imposible de comparar. |
@@ -150,6 +150,38 @@ solo 3.6% de mejora en tiempo. **Si se quiere reducir el tiempo total, hay que
 atacar también el tiempo de búsqueda del producto** (señalización, orden dentro
 del estante), no solo la ubicación de las categorías. Es una conclusión honesta
 y defendible.
+
+## Etapa 8 — plano real (6 × 12 m) y grafo de pasillos
+
+| Decisión | Por qué |
+|---|---|
+| Pasar de 8 zonas dibujadas a un **plano con nodos y pasillos** | El croquis real trae muro central, islas y dos cajas; una caja de 8 zonas no puede representarlo. El cliente ahora camina por los pasillos y no cruza estantes. |
+| Distancia = **Dijkstra** sobre el grafo, no Manhattan | Manhattan ignoraba el muro central: unir dos puntos "en diagonal" daba recorridos que el cliente no puede hacer. El grafo solo une nodos conectados por un pasillo. |
+| Peso de cada tramo = **largo euclidiano** | Es el largo real del pasillo. En este plano todos los tramos son horizontales o verticales, así que coincide con Manhattan; si un tramo futuro es diagonal, el peso sigue siendo correcto. |
+| Los dos casos obligatorios quedan como **tests** (3.50 m y 4.50 m) | Si alguien mueve un nodo y rompe el plano, la prueba falla antes de que los resultados cambien sin aviso. |
+| El plano nuevo se llama `plano_asis.json` | El layout viejo (`layout_asis.json`) sigue en uso por la app hasta terminar la migración; así cada etapa deja el repositorio funcionando. |
+
+## Etapa 9 — asignación de categorías y ruta sobre el grafo
+
+| Decisión | Por qué |
+|---|---|
+| El escenario es un archivo **`asignacion_*.json`** (categoría → estante) | El plano no cambia entre escenarios. Cambiar solo la asignación garantiza el mismo local, las mismas canastas y las mismas semillas para los tres. |
+| La ruta se mide en **compra / salida / total** | "Comprar" termina cuando el cliente paga; caminar hasta la puerta es real y también cuenta. Reportar las tres permite explicar de dónde sale cada diferencia. |
+| El cliente paga en el **nodo de pago más cercano** | Es una regla simple y reproducible: no modela filas ni cajas cerradas. C1 tiene dos lados (P1, P1W) y C2 uno (P2); se elige el más cercano a la última compra. **SUPUESTO** hasta observar el local. |
+| Las tres asignaciones son **DATOS DE PRUEBA** | No se observó el local todavía. La AS-IS es plausible (bebidas y snacks junto a la caja); TO-BE A ordena por frecuencia de venta y TO-BE B por afinidad entre categorías. Reemplazarlas no requiere tocar código. |
+| La app sigue con el modelo viejo hasta la etapa 10 | Cada etapa deja el repositorio funcionando: `grafo`, `escenario` y `ruta` tienen tests y todavía no se usan en pantalla. |
+
+**Prueba de coherencia (45 canastas de prueba, promedio simple):**
+
+| Escenario | Compra | Salida | Total | Tiempo |
+|---|---|---|---|---|
+| AS-IS | 19.30 m | 3.43 m | 22.74 m | 51.27 s |
+| TO-BE A (rotación) | 15.31 m | 3.37 m | 18.68 m | 47.21 s |
+| TO-BE B (afinidad) | 17.41 m | 3.39 m | 20.80 m | 49.34 s |
+
+Son números de verificación, no el resultado oficial: faltan las réplicas y la
+vista nueva. La mejora de la salida es casi nula (3.43 → 3.37 m) porque todas
+las cajas están cerca de la puerta; la diferencia está en el recorrido de compra.
 
 
 

@@ -1,0 +1,15 @@
+{
+  "_nota": "DATOS DE PRUEBA: propuesta TO-BE A, no validada en el local. Criterio: ordenar las categorias por frecuencia de compra en data/canastas.csv (bebidas 22, abarrotes 18, lacteos 13, snacks 13, conservas 11, panaderia 11, higiene 10, limpieza 9) y poner las mas frecuentes en los estantes con la parada mas cercana a la entrada.",
+  "escenario": "TO-BE A: rotacion (frecuentes cerca)",
+  "criterio": "Las categorias que mas se venden quedan en las paradas mas cercanas a ENT: L3 = 3.50 m, B1 = 4.50 m, L2 = 5.20 m e islas I4/I5 = 6.00 m. Las de menor rotacion pasan al fondo.",
+  "asignacion": {
+    "bebidas": "L3",
+    "abarrotes": "B1",
+    "lacteos": "I4",
+    "snacks": "I5",
+    "conservas": "R4",
+    "panaderia": "R3",
+    "higiene": "L1",
+    "limpieza": "T2"
+  }
+}

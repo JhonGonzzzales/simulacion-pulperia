@@ -30,8 +30,12 @@ el **camino más corto (Dijkstra)** sobre los pasillos del plano.
 - **Hecho:** grafo y Dijkstra en `src/sim/grafo.js`, con los dos casos
   obligatorios del plano en `tests/grafo.test.js`: ENT→L3 = **3.50 m** y
   ENT→B1 = **4.50 m**, más simetría ida/vuelta y alcance de todas las paradas.
-- **Pendiente:** usar el grafo en `recorrido.js`, cargar la asignación de
-  categorías por estante y migrar la vista 3D y las réplicas.
+- **Hecho:** asignación categoría → estante en `data/asignacion_*.json` y ruta
+  sobre el grafo en `src/sim/escenario.js` + `src/sim/ruta.js`. La ruta se
+  parte en **compra** (entrada → nodo de pago), **salida** (pago → entrada) y
+  **total**; el cliente paga en el nodo de pago más cercano de cualquier caja.
+- **Pendiente:** dibujar el plano nuevo en 3D, migrar el panel, las réplicas y
+  la comparación.
 
 La app y los resultados de abajo siguen siendo los del modelo anterior hasta
 terminar la migración. El layout viejo queda en `data/layout_asis.json`.
@@ -122,8 +126,13 @@ index.html    página que carga el programa
 |---|---|
 | `src/sim/config.js` | Medidas del local, alto de estante, puntos fijos y parámetros de tiempo (velocidad y tiempo por categoría). |
 | `src/sim/grafo.js` | Grafo de pasillos del plano y camino más corto (Dijkstra). |
+| `src/sim/escenario.js` | Cruza el plano con la asignación: qué estante y qué parada usa cada categoría. |
+| `src/sim/ruta.js` | Ruta sobre el grafo: parada más cercana, pago más cercano y distancias de compra, salida y total. |
 | `src/sim/distancia.js` | Distancia Manhattan entre dos puntos y suma de los tramos de un recorrido. |
 | `data/plano_asis.json` | Plano 6 × 12 m: nodos, pasillos, estantes con su `nodo_parada` y cajas con sus nodos de pago. |
+| `data/asignacion_asis.json` | **DATOS DE PRUEBA**: categoría → estante de la distribución actual propuesta. |
+| `data/asignacion_tobe_a.json` | **DATOS DE PRUEBA**: TO-BE A, categorías más frecuentes cerca de la entrada. |
+| `data/asignacion_tobe_b.json` | **DATOS DE PRUEBA**: TO-BE B, categorías que se compran juntas, próximas. |
 | `src/sim/recorrido.js` | Recorrido de una canasta: entrada, categorías por cercanía, caja y salida. Devuelve orden, puntos, distancia y tiempo. |
 | `src/sim/rng.js` | Generador de números aleatorios con semilla (mulberry32). |
 | `src/sim/canastas.js` | Convierte el texto de `canastas.csv` en una lista de canastas. |
@@ -140,6 +149,7 @@ index.html    página que carga el programa
 | `src/view/panel.js` | Panel HTML con botones de escenario, métricas y compra en curso. |
 | `src/main.js` | Une las piezas y arranca el dibujo. |
 | `tests/grafo.test.js` | Pruebas del grafo y Dijkstra, incluidos los 3.50 m y 4.50 m calculados a mano. |
+| `tests/ruta.test.js` | Pruebas de la ruta sobre el grafo con un plano chico y números redondos, y con el plano real. |
 | `tests/distancia.test.js` | Pruebas de distancia con casos calculados a mano. |
 | `tests/recorrido.test.js` | Pruebas de recorrido con un layout pequeño y números redondos. |
 | `tests/metricas.test.js` | Pruebas de promedio, desviación estándar y repetibilidad con la misma semilla. |

@@ -1,0 +1,15 @@
+{
+  "_nota": "DATOS DE PRUEBA: propuesta TO-BE B, no validada en el local. Criterio: agrupar por afinidad las categorias que mas aparecen juntas en las canastas de prueba. Panaderia+lacteos: 8 ventas juntas (P(lacteos|panaderia)=72.7%). Bebidas+snacks: 9 juntas (P(bebidas|snacks)=69.2%). Higiene+limpieza: 5 juntas (55.6% y 50.0%). Abarrotes+conservas: 5 juntas (45.5% y 27.8%).",
+  "escenario": "TO-BE B: afinidad (se compran juntas)",
+  "criterio": "Cada par afin queda en la misma zona para no cruzar el local dos veces: panaderia y lacteos comparten la parada de las islas I4/I5; bebidas y snacks quedan junto a la entrada; abarrotes y conservas comparten la gondola izquierda; higiene y limpieza comparten la derecha.",
+  "asignacion": {
+    "panaderia": "I4",
+    "lacteos": "I5",
+    "bebidas": "B1",
+    "snacks": "L3",
+    "abarrotes": "L1",
+    "conservas": "L2",
+    "higiene": "R1",
+    "limpieza": "R2"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "_nota": "DATOS DE PRUEBA: esta asignacion NO fue levantada en el local. Es una propuesta plausible para poder simular; reemplazarla por la observacion real de que categoria esta en cada estante. Unidades: metros. Letras del plano: L = góndola izquierda, R = góndola derecha, T = fondo, B = frente junto a la entrada, I = isla central.",
+  "escenario": "AS-IS (propuesta de prueba)",
+  "criterio": "Distribucion tipica de pulperia: bebidas frias y snacks cerca de la caja (compra por impulso), panaderia al frente, abarrotes y lacteos a media distancia, conservas e higiene en los extremos y limpieza al fondo.",
+  "asignacion": {
+    "bebidas": "B1",
+    "snacks": "L3",
+    "panaderia": "R4",
+    "lacteos": "L2",
+    "abarrotes": "R2",
+    "conservas": "L1",
+    "higiene": "R1",
+    "limpieza": "T2"
+  }
+}
