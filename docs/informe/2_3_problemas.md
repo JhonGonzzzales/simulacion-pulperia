@@ -22,9 +22,9 @@ rotación.]
 ## 3. Categorías que se compran juntas, separadas en el local
 
 Cuando dos categorías aparecen casi siempre en la misma compra (por ejemplo
-panadería con lácteos), tenerlas en extremos opuestos obliga a cruzar el local
-en cada venta. Agruparlas reduciría el recorrido sin cambiar el tamaño del
-local.
+lácteos con congelados, o bebidas con snacks), tenerlas en extremos opuestos
+obliga a cruzar el local en cada venta. Agruparlas reduciría el recorrido sin
+cambiar el tamaño del local.
 
 [PENDIENTE: calcular la frecuencia con que aparecen juntas cada par de
 categorías, a partir de las ventas reales.]

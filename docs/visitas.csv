@@ -1,25 +1,48 @@
-escenario,estante,categoria,veces,porcentaje
-AS-IS,B1,bebidas,655,48.5185
-AS-IS,R2,abarrotes,531,39.3333
-AS-IS,L2,lacteos,378,28.0000
-AS-IS,L3,snacks,367,27.1852
-AS-IS,L1,conservas,326,24.1481
-AS-IS,R1,higiene,321,23.7778
-AS-IS,T2,limpieza,314,23.2593
-AS-IS,R4,panaderia,309,22.8889
-TO-BE A,L3,bebidas,655,48.5185
-TO-BE A,B1,abarrotes,531,39.3333
-TO-BE A,I4,lacteos,378,28.0000
-TO-BE A,I5,snacks,367,27.1852
-TO-BE A,R4,conservas,326,24.1481
-TO-BE A,L1,higiene,321,23.7778
-TO-BE A,T2,limpieza,314,23.2593
-TO-BE A,R3,panaderia,309,22.8889
-TO-BE B,B1,bebidas,655,48.5185
-TO-BE B,L1,abarrotes,531,39.3333
-TO-BE B,I5,lacteos,378,28.0000
-TO-BE B,L3,snacks,367,27.1852
-TO-BE B,L2,conservas,326,24.1481
-TO-BE B,R1,higiene,321,23.7778
-TO-BE B,R2,limpieza,314,23.2593
-TO-BE B,I4,panaderia,309,22.8889
+escenario,estante,categorias,veces,porcentaje
+AS-IS,L2,bebidas;cigarrillos;snacks,464,34.3704
+AS-IS,I4,golosinas;abarrotes,426,31.5556
+AS-IS,L3,snacks;golosinas,349,25.8519
+AS-IS,T2,lacteos;congelados,317,23.4815
+AS-IS,R4,limpieza;cuidado_personal,306,22.6667
+AS-IS,I3,abarrotes,185,13.7037
+AS-IS,B1,hogar,126,9.3333
+AS-IS,T3,abarrotes;mascotas,63,4.6667
+AS-IS,R3,limpieza;cuidado_personal,50,3.7037
+AS-IS,T1,bebidas,0,0.0000
+AS-IS,L1,abarrotes,0,0.0000
+AS-IS,I1A,abarrotes,0,0.0000
+AS-IS,I1B,abarrotes,0,0.0000
+AS-IS,R1,abarrotes,0,0.0000
+AS-IS,R2,abarrotes,0,0.0000
+AS-IS,I2,bebidas;abarrotes,0,0.0000
+AS-IS,I5,abarrotes;limpieza,0,0.0000
+TO-BE A,L3,abarrotes;bebidas,862,63.8519
+TO-BE A,B1,abarrotes;lacteos;congelados,317,23.4815
+TO-BE A,R4,abarrotes;golosinas,249,18.4444
+TO-BE A,I5,abarrotes;limpieza,236,17.4815
+TO-BE A,I4,abarrotes;cuidado_personal,207,15.3333
+TO-BE A,L2,abarrotes;bebidas;snacks,188,13.9259
+TO-BE A,L1,abarrotes;hogar,126,9.3333
+TO-BE A,R3,abarrotes;cigarrillos,91,6.7407
+TO-BE A,I3,abarrotes;mascotas,63,4.6667
+TO-BE A,I2,abarrotes;bebidas,0,0.0000
+TO-BE A,R2,snacks;golosinas,0,0.0000
+TO-BE A,T1,limpieza,0,0.0000
+TO-BE A,I1A,cuidado_personal,0,0.0000
+TO-BE A,R1,limpieza,0,0.0000
+TO-BE B,L3,bebidas;golosinas,553,40.9630
+TO-BE B,I5,limpieza;abarrotes,457,33.8519
+TO-BE B,R4,limpieza;cuidado_personal,356,26.3704
+TO-BE B,I4,abarrotes;lacteos,245,18.1481
+TO-BE B,I3,abarrotes;congelados,176,13.0370
+TO-BE B,B1,bebidas;snacks;cigarrillos,142,10.5185
+TO-BE B,L2,bebidas;snacks;golosinas,137,10.1481
+TO-BE B,T1,hogar,126,9.3333
+TO-BE B,T3,abarrotes;mascotas,63,4.6667
+TO-BE B,R3,limpieza;cuidado_personal,0,0.0000
+TO-BE B,L1,abarrotes,0,0.0000
+TO-BE B,I1A,abarrotes,0,0.0000
+TO-BE B,I1B,abarrotes,0,0.0000
+TO-BE B,R1,abarrotes,0,0.0000
+TO-BE B,R2,abarrotes,0,0.0000
+TO-BE B,I2,abarrotes,0,0.0000

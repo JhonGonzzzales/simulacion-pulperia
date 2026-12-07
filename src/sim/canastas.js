@@ -2,13 +2,13 @@
 //
 // El archivo tiene una fila por categoria de cada venta:
 //   venta_id,categoria
+//   1,abarrotes
 //   1,bebidas
-//   1,snacks
-//   2,panaderia
+//   2,lacteos
 // Las lineas que empiezan con # se ignoran (se usan para avisos y comentarios).
 
 // Convierte el texto del CSV en una lista de canastas.
-// Devuelve, por ejemplo: [['bebidas','snacks'], ['panaderia'], ...]
+// Devuelve, por ejemplo: [['abarrotes','bebidas'], ['lacteos'], ...]
 export function parsearCanastas(texto) {
   const porVenta = new Map();
 

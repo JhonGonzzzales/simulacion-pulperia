@@ -18,10 +18,11 @@ describir en cinco pasos:
 
 El modelo conserva la estructura del proceso, pero simplifica los pasos 2 y 4:
 
-- El paso 2 se representa como una secuencia de visitas a las **paradas de las
-  categorías** de la canasta. El cliente se mueve por el grafo de pasillos y
-  elige, en cada paso, la parada pendiente que queda **más cerca en metros de
-  recorrido** (camino más corto con Dijkstra).
+- El paso 2 se representa como una secuencia de visitas a los **estantes que
+  tienen las categorías** de la canasta. El cliente se mueve por el grafo de
+  pasillos y elige, en cada paso, el estante más cercano que tenga al menos una
+  categoría pendiente (camino más corto con Dijkstra). Al llegar, cubre todas
+  las categorías pendientes de ese estante.
 - El paso 4 (el pago) no se modela como demora, porque el estudio se concentra
   en el recorrido. El cliente se dirige al **nodo de pago más cercano** de
   cualquiera de las dos cajas y desde ahí vuelve a la entrada. Solo se cuenta el
@@ -34,14 +35,15 @@ El modelo conserva la estructura del proceso, pero simplifica los pasos 2 y 4:
               |
               v
      +----------------------+
-     | Ir a la parada       |<------+
-     | pendiente mas cercana|       |
+     | Ir al estante        |<------+
+     | pendiente mas cercano|       |
      | (camino mas corto)   |       |
      +----------+-----------+       |
                 |                   | quedan categorias
                 v                   | pendientes
      +----------------------+       |
-     | ¿Quedan categorias?  |-------+
+     | Cubrir sus categorias|       |
+     | y ver si quedan      |-------+
      +----------+-----------+
                 | no
                 v
@@ -56,8 +58,8 @@ El modelo conserva la estructura del proceso, pero simplifica los pasos 2 y 4:
         +-----------+
 ```
 
-La diferencia con el proceso real es que la persona no siempre elige la parada
-más cercana: a veces sigue un recorrido aprendido o pasa primero por lo que ve.
+La diferencia con el proceso real es que la persona no siempre elige el estante
+más cercano: a veces sigue un recorrido aprendido o pasa primero por lo que ve.
 La regla del vecino más cercano es una simplificación reproducible, no una
 afirmación sobre el comportamiento de todos los clientes.
 

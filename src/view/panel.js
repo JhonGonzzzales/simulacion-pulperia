@@ -54,10 +54,23 @@ export function crearPanel(escenarios, alElegirEscenario) {
     },
 
     // Datos de la compra que se esta animando.
-    mostrarCompra({ numero, total, nombres, distancia, compra, salida, pago, tiempo }) {
+    mostrarCompra({
+      numero,
+      total,
+      nombres,
+      distancia,
+      compra,
+      salida,
+      pago,
+      tiempo,
+      paradas,
+      categorias,
+    }) {
       cajaCompra.innerHTML = `
         <div class="titulo-compra">Compra ${numero} de ${total}</div>
         <div class="canasta">${nombres.join(', ')}</div>
+        <div class="fila"><span>Estantes visitados</span><span class="valor">${paradas}</span></div>
+        <div class="fila"><span>Categorías cubiertas</span><span class="valor">${categorias}</span></div>
         <div class="fila"><span>Compra</span><span class="valor">${compra.toFixed(2)} m</span></div>
         <div class="fila"><span>Salida</span><span class="valor">${salida.toFixed(2)} m</span></div>
         <div class="fila"><span>Total</span><span class="valor">${distancia.toFixed(2)} m</span></div>

@@ -9,9 +9,9 @@ es un recordatorio de lo que falta medir o confirmar.
 |---|---|---|---|
 | 1 | Largo y ancho del local (metros) | 2.1, 1.3, 3.3 | Falta: hoy hay un croquis aproximado de 6 × 12 m |
 | 2 | Ubicación exacta de la puerta y de las cajas | 2.1, 3.3 | Falta: el plano es aproximado |
-| 3 | Lista definitiva de categorías (máximo 10) | 1.3, 3.1 | Falta: el modelo usa 8 propuestas |
-| 4 | Posición actual de cada categoría (croquis) | 3.1, 3.3 | Falta: hoy hay tres asignaciones de prueba |
-| 5 | Ventas reales (categorías por venta) | 3.1, 4 | Falta: hoy hay 45 ventas de prueba |
+| 3 | Lista definitiva de categorías | 1.3, 3.1 | **Hecho:** 11 categorías reales del catálogo |
+| 4 | Posición actual de cada categoría (croquis) | 3.1, 3.3 | **Hecho:** AS-IS levantada; confirmar si T2 incluye congelados y si mascotas está en T3 |
+| 5 | Ventas reales (categorías por venta) | 3.1, 4 | Falta: hoy hay 45 ventas de prueba con las 11 categorías |
 | 6 | Ventas por día y clientes por hora | 1.1, 2.1 | Falta |
 | 7 | Velocidad de caminata medida con cronómetro | 3.3 | Falta: hoy es supuesto (1.0 m/s) |
 | 8 | Tiempo de tomar un producto (cronómetro) | 3.3 | Falta: hoy es supuesto (12 s) |
@@ -37,10 +37,10 @@ es un recordatorio de lo que falta medir o confirmar.
 | 2.1 | `2_1_contexto.md` | |
 | 2.2 | `2_2_proceso.md` | Diagrama de texto actualizado; falta la imagen definitiva |
 | 2.3 | `2_3_problemas.md` | |
-| 3.1 | `3_1_datos.md` | Actualizada a plano + asignaciones; datos reales pendientes |
+| 3.1 | `3_1_datos.md` | Actualizada a 11 categorías y distribución estante → lista; ventas reales pendientes |
 | 3.2 | `3_2_herramientas.md` | **Reemplaza la versión SimPy del Word** |
-| 3.3 | `3_3_modelo.md` | Reescrita con nodos, Dijkstra, asignación y tres distancias |
-| 4 | `4_resultados.md` | **Borrador con resultados del simulador usando DATOS DE PRUEBA**; falta reemplazar por datos reales |
+| 3.3 | `3_3_modelo.md` | Reescrita con nodos, Dijkstra, distribución multestante y tres distancias |
+| 4 | `4_resultados.md` | **Borrador con AS-IS real + TO-BE/canastas de prueba**; falta reemplazar por datos reales |
 
 ## Regla que se está siguiendo
 
@@ -57,3 +57,21 @@ asignación de categorías y distancias de compra, salida y total. Ya no hablan 
 La sección 4 quedó como borrador con los resultados de la corrida de prueba. No
 se debe entregar como resultado del local hasta reemplazar el plano, la
 asignación y las canastas por los datos reales.
+
+## Actualización de la etapa 13
+
+La distribución AS-IS ya es la del local y el modelo usa las 11 categorías
+reales. La AS-IS se guarda como **estante → lista de categorías**, porque el
+local mezcla categorías en un estante y usa varios estantes para Abarrotes.
+
+Sigue pendiente lo que depende de datos que no existen todavía:
+
+- Ventas reales por ticket (hoy hay 45 ventas de prueba con las 11 categorías).
+- Velocidad y tiempo por categoría medidos con cronómetro.
+- Confirmación de si T2 incluye los congelados y si los 2 productos de mascotas
+  están exactamente en T3.
+- 10 a 15 recorridos observados para la validación 3.4.
+
+Los conteos de productos entregados por el negocio (Abarrotes 214, Cuidado
+personal 99, etc.) no se usan como demanda: son cantidad de productos del
+catálogo, no ventas.

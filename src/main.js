@@ -112,6 +112,8 @@ function iniciarCompra(generacion) {
     salida: ruta.distanciaSalida,
     pago: ruta.nodoPago,
     tiempo: ruta.tiempo,
+    paradas: ruta.paradas.length,
+    categorias: ruta.orden.length,
   });
 
   estado.animar = crearAnimador(cliente, puntos, {

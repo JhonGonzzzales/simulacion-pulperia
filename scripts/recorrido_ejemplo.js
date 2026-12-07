@@ -12,12 +12,20 @@ const escenario = cargarEscenario(plano, 'data/asignacion_asis.json');
 const canasta = canastas[0];
 const r = calcularRuta(canasta, escenario, grafo);
 
-const paradas = r.paradas.map((p) => `${p.nodo} (${p.categoria})`);
+const paradas = r.paradas.map(
+  (p) => `${p.nodo} (${p.cubiertas.join(' + ')})`
+);
 
 console.log('Canasta:', canasta.join(', '));
 console.log(
   'Ruta:',
   ['ENT', ...paradas, `${r.nodoPago} (pago)`, 'ENT'].join(' -> ')
+);
+console.log(
+  'Paradas:',
+  r.paradas.length,
+  '| Categorias cubiertas:',
+  r.orden.length
 );
 console.log(
   'Compra:',

@@ -10,10 +10,10 @@ Qué decir de cada archivo, en lenguaje simple.
 
 **El modelo en una frase:**
 > "El local es un plano de 6 × 12 m con pasillos, estantes y dos cajas. El
-> cliente entra, va a la parada de cada categoría de su canasta por el camino
-> más corto del pasillo (Dijkstra), paga en el nodo más cercano y sale. Comparo
-> la distribución actual con dos reubicaciones usando las mismas canastas y las
-> mismas semillas."
+> cliente entra, busca el estante más cercano que tenga alguna categoría de su
+> canasta, cubre todas las categorías de ese estante, paga en el nodo más
+> cercano y sale. Comparo la distribución real con dos reubicaciones usando las
+> mismas canastas y las mismas semillas."
 
 ---
 
@@ -22,23 +22,23 @@ Qué decir de cada archivo, en lenguaje simple.
 | Archivo | Qué decir |
 |---|---|
 | `data/plano_asis.json` | "Es la geometría del local: 31 nodos, 12 polilíneas de pasillo, 17 estantes o islas, el muro central, la entrada y las dos cajas. Está armado desde un croquis a mano, así que es aproximado." |
-| `data/asignacion_asis.json` | "Dice qué categoría va en qué estante en la distribución actual. Es una propuesta de prueba, no la distribución real levantada." |
-| `data/asignacion_tobe_a.json` | "Alternativa A: las categorías más frecuentes cerca de la entrada." |
-| `data/asignacion_tobe_b.json` | "Alternativa B: las categorías que se compran juntas, próximas entre sí." |
+| `data/asignacion_asis.json` | "Es la distribución real levantada en el local: cada estante con la lista de categorías que tiene. Un estante puede tener varias y Abarrotes ocupa 10 estantes." |
+| `data/asignacion_tobe_a.json` | "Alternativa A de prueba: las categorías más frecuentes cerca de la entrada, conservando el número de estantes por categoría." |
+| `data/asignacion_tobe_b.json` | "Alternativa B de prueba: las categorías que se compran juntas, próximas entre sí." |
 | `src/sim/grafo.js` | "Arma el grafo con los nodos y las polilíneas del plano, y calcula el camino más corto con Dijkstra. La distancia de cada arista es la longitud en metros; como todos los tramos son horizontales o verticales, coincide con la distancia Manhattan, pero ahora el camino no cruza muebles." |
-| `src/sim/escenario.js` | "Cruza el plano con la asignación: devuelve la parada de cada categoría y los nodos de pago de las cajas. Valida que no haya dos categorías en el mismo estante ni paradas inexistentes." |
-| `src/sim/ruta.js` | "Calcula la ruta de una canasta: parada pendiente más cercana, nodo de pago más cercano y vuelta a la entrada. Devuelve el camino por nodos y tres distancias: compra, salida y total." |
-| `src/sim/simulacion.js` | "Corre 30 réplicas de 45 compras con semillas 1 a 30 y resume promedios, desviaciones, visitas por estante y pagos por nodo." |
+| `src/sim/escenario.js` | "Cruza el plano con la distribución estante → categorías: devuelve la parada de cada estante, los estantes de cada categoría y los nodos de pago. Valida estantes inexistentes, listas vacías y categorías repetidas dentro de un estante." |
+| `src/sim/ruta.js` | "Calcula la ruta de una canasta: estante pendiente más cercano, cubre sus categorías, paga en el nodo más cercano y vuelve a la entrada. Devuelve el camino por nodos y tres distancias: compra, salida y total." |
+| `src/sim/simulacion.js` | "Corre 30 réplicas de 45 compras con semillas 1 a 30 y resume promedios, desviaciones, visitas por estante, visitas por categoría y pagos por nodo." |
 | `src/sim/config.js` | "Solo quedan los parámetros de tiempo y de las réplicas: 1 m/s, 12 s por categoría, 30 réplicas y la semilla base. La geometría ya no está acá, está en el plano." |
 | `src/sim/rng.js` | "Generador con semilla (mulberry32). Con la misma semilla da los mismos números, así los resultados se pueden repetir." |
 | `src/sim/canastas.js` | "Lee el CSV de ventas y lo convierte en una lista de canastas, agrupando por `venta_id`. Ignora las líneas que empiezan con #." |
 | `src/sim/metricas.js` | "Promedio y desviación estándar muestral." |
-| `src/view/plano3d.js` | "Dibuja el piso, la red de pasillos, los estantes con su etiqueta `id · categoría`, el muro, las cajas y la entrada." |
+| `src/view/plano3d.js` | "Dibuja el piso, la red de pasillos, los estantes con su etiqueta (`id · categorías`), el muro, las cajas y la entrada. Un estante con varias categorías resume la lista en el cartel." |
 | `src/view/clientes.js` | "Dibuja el cliente, la ruta como línea amarilla y lo anima nodo a nodo por el camino que calculó `src/sim`. Hace una pausa en cada parada." |
 | `src/view/panel.js` | "Muestra los botones AS-IS / TO-BE A / TO-BE B, las métricas de las 30 réplicas y los datos de la compra que se está animando." |
 | `src/main.js` | "Es el director de orquesta: carga plano, canastas y asignación, arma el escenario, dibuja y encadena las compras." |
 | `scripts/comparar.js` | "Corre los tres escenarios con las mismas canastas y semillas, imprime la tabla y guarda los CSV de resultados, visitas y pagos." |
-| `tests/grafo.test.js`, `tests/ruta.test.js`, `tests/simulacion.test.js` | "Pruebas automáticas con `node --test`. Incluyen los dos casos obligatorios del plano: ENT→L3 = 3.50 m y ENT→B1 = 4.50 m, calculados a mano." |
+| `tests/grafo.test.js`, `tests/ruta.test.js`, `tests/simulacion.test.js` | "Pruebas automáticas con `node --test`. Incluyen los dos casos obligatorios del plano (ENT→L3 = 3.50 m y ENT→B1 = 4.50 m), estantes con varias categorías y categorías en varios estantes." |
 
 ## Preguntas probables sobre el modelo actual
 
@@ -73,8 +73,11 @@ Qué decir de cada archivo, en lenguaje simple.
 > informe y en `docs/decisiones.md`."
 
 *¿Qué pasa si dos categorías quedan en el mismo estante?*
-> "El programa rechaza la asignación al cargarla. La regla es un estante por
-> categoría; si se repite, lanza un error en vez de calcular una ruta ambigua."
+> "Se permite, porque en el local real pasa: L2 tiene bebidas, cigarrillos y
+> snacks. El cliente visita ese estante una sola vez y cubre todas las
+> categorías pendientes que tenga. El tiempo sí suma 12 s por cada categoría,
+> porque buscar tres productos demora más que buscar uno. Lo que el programa
+> rechaza es una lista vacía o una categoría repetida dentro del mismo estante."
 
 *¿Por qué las tres distancias (compra, salida y total)?*
 > "Porque significan cosas distintas. La compra es lo que se puede reducir
@@ -83,22 +86,22 @@ Qué decir de cada archivo, en lenguaje simple.
 > total, no se vería de dónde viene la mejora."
 
 *¿Por qué la mejora en tiempo es menor que la de distancia?*
-> "Porque el tiempo no es solo caminar. En el AS-IS, de 51.46 s por compra,
-> 23.01 s son recorrido y 28.45 s son el tiempo fijo de buscar y tomar los
-> productos (≈2.4 categorías × 12 s). Si la distancia baja 17.3%, el tiempo baja
-> 7.7%. Para bajar el tiempo de verdad hay que reducir también el tiempo de
+> "Porque el tiempo no es solo caminar. En el AS-IS, de 40.17 s por compra,
+> 17.31 s son recorrido y 22.86 s son el tiempo fijo de buscar y tomar los
+> productos (≈1.91 categorías × 12 s). Si la distancia baja 23.6%, el tiempo baja
+> 10.2%. Para bajar el tiempo de verdad hay que reducir también el tiempo de
 > búsqueda."
 
 *¿Cuál es la mejor alternativa?*
-> "Con los datos de prueba, la TO-BE A: 19.02 m y 47.48 s contra 23.01 m y
-> 51.46 s del AS-IS, un 17.3% menos de distancia y un 7.7% menos de tiempo. La
-> TO-BE B también mejora, pero menos: 20.99 m y 49.44 s (8.8% y 3.9%)."
+> "Con los datos actuales, la TO-BE A: 13.23 m y 36.09 s contra 17.31 m y
+> 40.17 s del AS-IS, un 23.6% menos de distancia y un 10.2% menos de tiempo. La
+> TO-BE B también mejora, pero menos: 15.10 m y 37.96 s (12.7% y 5.5%)."
 
 *¿Cómo sabes que la mejora es por la distribución y no por el azar?*
 > "Porque los tres escenarios usan el mismo plano, las mismas canastas y las
-> mismas semillas. La única variable que cambia es el archivo de asignación.
-> Además, la diferencia entre AS-IS y TO-BE A (3.99 m) es más de tres veces la
-> desviación estándar entre réplicas (1.19 m en el AS-IS)."
+> mismas semillas. La única variable que cambia es el archivo de distribución.
+> Además, la diferencia entre AS-IS y TO-BE A (4.08 m) es casi cuatro veces la
+> desviación estándar entre réplicas (1.07 m en el AS-IS)."
 
 *¿Por qué no hay varios clientes caminando a la vez?*
 > "Porque el modelo simula compras independientes: no representa congestión ni
@@ -117,10 +120,18 @@ Qué decir de cada archivo, en lenguaje simple.
 > tabla. Con semilla, cualquiera repite los mismos números."
 
 *¿Estos números ya son los resultados del proyecto?*
-> "No. Son resultados del simulador con datos de prueba: plano aproximado,
-> asignaciones propuestas y 45 canastas generadas. Sirven para verificar que el
-> programa calcula bien y para comparar el método. Los resultados del local
-> salen cuando se reemplacen las medidas, la distribución y las ventas reales."
+> "No del todo. La distribución AS-IS ya es la real del local. Pero las
+> canastas, la velocidad, el tiempo por categoría y las dos propuestas TO-BE
+> siguen siendo datos de prueba o supuestos. Sirven para verificar el método y
+> comparar las alternativas; los resultados definitivos salen cuando se carguen
+> las ventas reales y se midan los tiempos."
+
+*¿Por qué hay estantes que nunca se visitan?*
+> "Porque el modelo no distingue productos dentro de una categoría. Si Abarrotes
+> está en 10 estantes, el cliente va al más cercano y no recorre los otros
+> nueve. Es una limitación declarada: para usar todos los estantes haría falta
+> saber qué producto específico busca y en qué estante está. La distribución
+> real se conserva igual porque es la del local."
 
 ---
 
@@ -153,15 +164,17 @@ se usan en el informe.
 | Dato | Estado |
 |---|---|
 | Plano 6 × 12 m | Aproximado, desde croquis a mano |
-| Distribución de categorías | Propuesta de prueba (tres archivos) |
-| Canastas | 45 ventas generadas (DATOS DE PRUEBA) |
+| Categorías | 11 reales (catálogo del negocio) |
+| Distribución AS-IS | Real (levantamiento del autor) |
+| Distribuciones TO-BE | Propuestas de prueba (A y B) |
+| Canastas | 45 ventas de ejemplo (DATOS DE PRUEBA) |
 | Velocidad 1.0 m/s | Supuesto |
 | Tiempo 12 s por categoría | Supuesto |
 | Recorridos reales de validación | Pendientes (10 a 15) |
 
 **Pregunta probable:** *¿Qué falta para que el trabajo esté completo?*
-> "Medir el local con cinta, levantar qué categoría hay en cada estante, cargar
-> las ventas reales y medir 10 a 15 recorridos para validar. El código ya está
-> preparado: se cambian los archivos de `data/` y se vuelve a correr
-> `npm run comparar`. La lista completa está en
+> "Cargar las ventas reales, medir la velocidad y el tiempo por categoría, y
+> medir 10 a 15 recorridos para validar. La distribución AS-IS ya está
+> levantada. El código ya está preparado: se cambian los archivos de `data/` y
+> se vuelve a correr `npm run comparar`. La lista completa está en
 > `docs/informe/_pendientes.md`."

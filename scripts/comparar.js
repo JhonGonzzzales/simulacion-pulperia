@@ -70,9 +70,13 @@ console.log('');
 console.log(`Estantes mas visitados en ${mejor.nombre}:`);
 for (const v of mejor.resumen.visitas.slice(0, 4)) {
   console.log(
-    `  ${v.estante.padEnd(5)} ${String(v.categoria).padEnd(12)} ${v.porcentaje.toFixed(1)}% de las compras`
+    `  ${v.estante.padEnd(5)} ${v.categorias.join(' + ').padEnd(28)} ${v.porcentaje.toFixed(1)}% de las compras`
   );
 }
+console.log('');
+console.log(
+  `Promedio por compra en ${mejor.nombre}: ${mejor.resumen.paradasPromedio.toFixed(2)} estantes y ${mejor.resumen.categoriasPromedio.toFixed(2)} categorias`
+);
 
 console.log('');
 console.log(`Pagos en ${mejor.nombre}:`);
@@ -104,17 +108,35 @@ for (const r of resultados) {
 }
 writeFileSync('docs/resultados.csv', filas.join('\n') + '\n', 'utf8');
 
-const filasVisitas = ['escenario,estante,categoria,veces,porcentaje'];
+const filasVisitas = ['escenario,estante,categorias,veces,porcentaje'];
 for (const r of resultados) {
   for (const v of r.resumen.visitas) {
     filasVisitas.push(
-      [r.nombre, v.estante, v.categoria, v.veces, v.porcentaje.toFixed(4)].join(
-        ','
-      )
+      [
+        r.nombre,
+        v.estante,
+        v.categorias.join(';'),
+        v.veces,
+        v.porcentaje.toFixed(4),
+      ].join(',')
     );
   }
 }
 writeFileSync('docs/visitas.csv', filasVisitas.join('\n') + '\n', 'utf8');
+
+const filasCategorias = ['escenario,categoria,veces,porcentaje'];
+for (const r of resultados) {
+  for (const v of r.resumen.visitasCategoria) {
+    filasCategorias.push(
+      [r.nombre, v.categoria, v.veces, v.porcentaje.toFixed(4)].join(',')
+    );
+  }
+}
+writeFileSync(
+  'docs/visitas_categoria.csv',
+  filasCategorias.join('\n') + '\n',
+  'utf8'
+);
 
 const filasPagos = ['escenario,nodo,veces,porcentaje'];
 for (const r of resultados) {
@@ -127,4 +149,4 @@ for (const r of resultados) {
 writeFileSync('docs/pagos.csv', filasPagos.join('\n') + '\n', 'utf8');
 
 console.log('');
-console.log('Resultados guardados en docs/resultados.csv, docs/visitas.csv y docs/pagos.csv');
+console.log('Resultados guardados en docs/resultados.csv, docs/visitas.csv, docs/visitas_categoria.csv y docs/pagos.csv');

@@ -1,18 +1,19 @@
 # 2.1. Contexto del sistema
 
 El sistema estudiado es la **Pulpería FDTEULP**, un comercio de barrio dedicado
-a la venta de abarrotes, bebidas, snacks, lácteos, productos de limpieza e
-higiene personal, entre otros.
+a la venta de abarrotes, bebidas, lácteos y helados, congelados, golosinas y
+galletas, snacks, cuidado personal, limpieza del hogar, artículos de hogar,
+cigarrillos y mascotas.
 
 | Aspecto | Descripción |
 |---|---|
 | Ubicación | Av. 6 de agosto |
-| Rubro | Abarrotes, bebidas, snacks, lácteos, limpieza e higiene |
+| Rubro | Abarrotes, bebidas, lácteos y helados, congelados, golosinas, snacks, cuidado personal, limpieza, hogar, cigarrillos y mascotas |
 | Personal en caja | 2 personas |
 | Tipo de clientes | Público general del barrio |
-| Tamaño del local | [PENDIENTE: medir largo y ancho en metros] |
+| Tamaño del local | 6 × 12 m aproximados (croquis); falta medir con cinta |
 | Horario de atención | [PENDIENTE: confirmar] |
-| Cantidad de categorías en venta | [PENDIENTE: confirmar; el modelo usa 8] |
+| Categorías en venta | 11 categorías definidas para el modelo |
 
 ## Características relevantes para el modelo
 

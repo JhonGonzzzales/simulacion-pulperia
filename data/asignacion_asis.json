@@ -1,15 +1,24 @@
 {
-  "_nota": "DATOS DE PRUEBA: esta asignacion NO fue levantada en el local. Es una propuesta plausible para poder simular; reemplazarla por la observacion real de que categoria esta en cada estante. Unidades: metros. Letras del plano: L = góndola izquierda, R = góndola derecha, T = fondo, B = frente junto a la entrada, I = isla central.",
-  "escenario": "AS-IS (propuesta de prueba)",
-  "criterio": "Distribucion tipica de pulperia: bebidas frias y snacks cerca de la caja (compra por impulso), panaderia al frente, abarrotes y lacteos a media distancia, conservas e higiene en los extremos y limpieza al fondo.",
-  "asignacion": {
-    "bebidas": "B1",
-    "snacks": "L3",
-    "panaderia": "R4",
-    "lacteos": "L2",
-    "abarrotes": "R2",
-    "conservas": "L1",
-    "higiene": "R1",
-    "limpieza": "T2"
+  "_nota": "AS-IS REAL: distribucion levantada por el autor en la Pulperia FDTEULP. Cada estante guarda la lista de categorias que tiene hoy. Un estante puede tener varias categorias (L2, R3, R4...) y una categoria puede ocupar varios estantes (abarrotes). Quedan dudas menores anotadas en docs/informe/_pendientes.md: si 'carnes frias y/o lacteos' incluye congelados y si los 2 productos de mascotas estan exactamente en T3.",
+  "escenario": "AS-IS: distribucion real",
+  "fuente": "Levantamiento del autor en el local (diciembre de 2026)",
+  "estantes": {
+    "T1": ["bebidas"],
+    "T2": ["lacteos", "congelados"],
+    "T3": ["abarrotes", "mascotas"],
+    "L1": ["abarrotes"],
+    "I1A": ["abarrotes"],
+    "I1B": ["abarrotes"],
+    "R1": ["abarrotes"],
+    "R2": ["abarrotes"],
+    "I2": ["bebidas", "abarrotes"],
+    "I3": ["abarrotes"],
+    "L2": ["bebidas", "cigarrillos", "snacks"],
+    "I4": ["golosinas", "abarrotes"],
+    "I5": ["abarrotes", "limpieza"],
+    "R3": ["limpieza", "cuidado_personal"],
+    "R4": ["limpieza", "cuidado_personal"],
+    "L3": ["snacks", "golosinas"],
+    "B1": ["hogar"]
   }
 }

@@ -16,9 +16,9 @@ Se agrega una entrada por etapa, con fecha.
 | 3 | Proyecto armado **a mano**, sin plantilla | Solo existen los archivos que usamos; cada uno se puede explicar. | `npm create vite`: trae archivos de ejemplo que hay que borrar. |
 | 4 | Distancia = **camino más corto del grafo (Dijkstra)** | El cliente camina por los pasillos del plano y no puede cruzar estantes ni el muro central. Reemplaza a la distancia Manhattan de las etapas 1 a 7. | Manhattan: podía dar un recorrido menor al real porque ignoraba los muebles. |
 | 5 | **Con pathfinding** sobre el grafo de pasillos | El plano tiene muro central e islas; el camino debe respetar la red de nodos. Reemplaza a la regla "sin pathfinding" de las etapas 1 a 7. | A*: el plano es chico y Dijkstra ya es suficiente; A* no cambiaría el resultado. |
-| 6 | Recorrido por **vecino más cercano** | El cliente real va a lo que le queda más cerca; es una regla simple y reproducible. | Ruta óptima (fuerza bruta): no representa a una persona, solo daría el mínimo teórico. |
+| 6 | Recorrido por **estante pendiente más cercano** | El cliente real va a lo que le queda más cerca; es una regla simple y reproducible. Al llegar a un estante cubre todas las categorías pendientes que tenga. | Ruta óptima (fuerza bruta): no representa a una persona, solo daría el mínimo teórico. |
 | 7 | Cada estante tiene un **nodo de parada** | El mueble se dibuja en el plano, pero el cliente se detiene en el nodo del pasillo frente a él. Separarlos evita que el cliente "entre" al estante. | Calcular la parada sola: requiere saber de qué lado está el pasillo. |
-| 8 | Los escenarios se definen **solo cambiando la asignación** de categorías | El plano es el mismo; cambia qué categoría ocupa cada estante. Así la comparación es justa. | Mover también los muebles: mezclaría el efecto de la distribución con el de la geometría. |
+| 8 | Los escenarios se definen **solo cambiando la distribución** de categorías (estante → lista) | El plano es el mismo; cambia qué categorías ocupa cada estante. Así la comparación es justa. | Mover también los muebles: mezclaría el efecto de la distribución con el de la geometría. |
 | 9 | Semilla en el generador aleatorio (`rng.js`) | Los resultados se pueden repetir y defender; cualquiera obtiene la misma tabla. | `Math.random()`: cada corrida da otro número. |
 
 ## Convención de coordenadas
@@ -37,12 +37,16 @@ Se agrega una entrada por etapa, con fecha.
 |---|---|---|---|
 | Medidas del local | 6 × 12 m | `data/plano_asis.json` | APROXIMADO (croquis a mano) |
 | Posición de estantes, islas y cajas | ver plano | `data/plano_asis.json` | APROXIMADO (croquis a mano) |
-| Categoría en cada estante | ver asignaciones | `data/asignacion_*.json` | DATOS DE PRUEBA (propuesta) |
+| Categorías del modelo | 11 categorías reales | `data/asignacion_*.json` | REAL (catálogo del negocio) |
+| Distribución AS-IS | 17 estantes, estante → lista | `data/asignacion_asis.json` | REAL (levantamiento del autor) |
+| Distribuciones TO-BE | A y B | `data/asignacion_tobe_*.json` | DATOS DE PRUEBA |
+| Número de estantes por categoría | igual al AS-IS en los TO-BE | `data/asignacion_*.json` | SUPUESTO (para comparar solo la ubicación) |
 | Alto de estantería | 1.5 m | `src/sim/config.js` | SUPUESTO (solo visual) |
 | Velocidad de caminata | 1.0 m/s | `src/sim/config.js` | SUPUESTO |
 | Tiempo fijo por categoría | 12 s | `src/sim/config.js` | SUPUESTO |
 | Regla de pago | nodo de pago más cercano | `src/sim/ruta.js` | SUPUESTO |
-| Canastas de compra | (etapa 3) | `data/canastas.csv` | DATOS DE PRUEBA |
+| Estante usado por categoría | el más cercano; no distingue productos | `src/sim/ruta.js` | SUPUESTO / limitación |
+| Canastas de compra | 45 ventas de ejemplo con 11 categorías | `data/canastas.csv` | DATOS DE PRUEBA |
 
 ---
 
@@ -241,7 +245,30 @@ caja en vez de elegir la más cercana.
 | Se conserva el ejemplo ENT→L3 = 3.50 m y ENT→B1 = 4.50 m | Son la prueba de que el grafo y Dijkstra reproducen distancias calculadas a mano; son fáciles de explicar en la defensa. |
 | Se documenta que P1 nunca se elige | Es una consecuencia visible de la regla de pago más cercano; conviene declararla antes de que la pregunten. |
 
+## Etapa 13 — distribución real y 11 categorías
 
+| Decisión | Por qué |
+|---|---|
+| Cambiar el formato a **estante → lista de categorías** | El local real mezcla categorías en un mismo estante (L2: bebidas, cigarrillos y snacks) y usa varios estantes para una misma categoría (Abarrotes en 10). El formato anterior "una categoría = un estante" no podía representarlo. |
+| Usar las **11 categorías reales** | Son las del catálogo del negocio. Los conteos entregados (Abarrotes 214, Cuidado personal 99…) son productos, no ventas, así que no se usan como frecuencia de compra. |
+| La **AS-IS es real**; los TO-BE siguen siendo datos de prueba | Ya hay un levantamiento del autor en el local. Las ventas reales todavía no están, así que las propuestas A y B se armaron con una frecuencia supuesta y afinidades de las canastas de prueba. |
+| Mantener el **número de estantes por categoría** en los TO-BE | Si una propuesta duplicara Abarrotes en más estantes, la comparación mezclaría ubicación con aumento de espacio. Se conserva el espacio y solo se cambia la ubicación. |
+| Regla: **estante más cercano con alguna categoría pendiente**, y al llegar cubrir todas | Es la forma natural de usar el nuevo formato. Un estante con tres categorías se visita una vez, pero el tiempo suma 12 s por cada categoría. |
+| Contar el tiempo por **categoría cubierta**, no por parada | Buscar tres productos en un mismo estante demora más que buscar uno, aunque el cliente se detenga una sola vez. |
+| Aceptar que varios estantes queden sin visitar | Como el modelo no distingue productos dentro de una categoría, el cliente va al estante más cercano de Abarrotes y no recorre los otros nueve. Es una limitación declarada, no un error de datos. |
+| Las etiquetas 3D resumen la lista (`L2 · Bebidas + Cigarrillos +1`) | Un cartel con las tres categorías completas tapaba los estantes vecinos; la lista completa queda en los datos y en el panel. |
 
+**Resultado de la corrida (30 réplicas, 45 compras por réplica):**
+
+| Escenario | Compra | Salida | Total | Tiempo | Mejora dist. | Mejora tiempo |
+|---|---|---|---|---|---|---|
+| AS-IS | 14.15 m | 3.16 m | 17.31 m | 40.17 s | — | — |
+| TO-BE A | 9.89 m | 3.34 m | 13.23 m | 36.09 s | 23.6% | 10.2% |
+| TO-BE B | 11.94 m | 3.16 m | 15.10 m | 37.96 s | 12.7% | 5.5% |
+
+La AS-IS bajó respecto de la etapa 12 (23.01 → 17.31 m) porque la distribución
+real tiene Abarrotes y Bebidas en varios estantes cercanos. Sigue siendo un
+resultado del modelo, no una medición del local: las canastas y los tiempos son
+de prueba.
 
 

@@ -18,7 +18,7 @@ const plano = {
 
 const escenario = crearEscenario(plano, {
   escenario: 'prueba',
-  asignacion: { bebidas: 'E1', snacks: 'E2' },
+  estantes: { E1: ['bebidas'], E2: ['snacks'] },
 });
 const grafo = crearGrafo(plano);
 const canastas = [['bebidas'], ['snacks'], ['bebidas', 'snacks']];
@@ -86,6 +86,26 @@ test('las visitas por estante suman las paradas de todas las compras', () => {
   );
   // Solo se listan los estantes con categoria asignada.
   assert.equal(resumen.visitas.length, 2);
+  assert.deepEqual(
+    resumen.visitas.map((v) => v.categorias).sort(),
+    [['bebidas'], ['snacks']]
+  );
+});
+
+test('las visitas por categoria suman las categorias cubiertas', () => {
+  const replicas = correrReplicas(canastas, escenario, grafo, opciones);
+  const resumen = resumirReplicas(replicas, escenario);
+
+  const esperadas = replicas.reduce(
+    (total, r) =>
+      total + r.compras.reduce((suma, c) => suma + c.orden.length, 0),
+    0
+  );
+  assert.equal(
+    resumen.visitasCategoria.reduce((total, v) => total + v.veces, 0),
+    esperadas
+  );
+  assert.equal(resumen.visitasCategoria.length, 2);
 });
 
 test('el promedio de las distancias por replica es la distancia promedio', () => {
@@ -96,4 +116,25 @@ test('el promedio de las distancias por replica es la distancia promedio', () =>
     resumen.distanciasPorReplica.reduce((a, b) => a + b, 0) /
     resumen.distanciasPorReplica.length;
   assert.ok(Math.abs(media - resumen.distanciaPromedio) < 1e-9);
+});
+
+test('un estante con dos categorias cuenta una parada y dos categorias', () => {
+  const juntos = crearEscenario(plano, {
+    estantes: { E1: ['bebidas', 'snacks'] },
+  });
+  const replicas = correrReplicas(
+    [['bebidas', 'snacks']],
+    juntos,
+    grafo,
+    opciones
+  );
+  const resumen = resumirReplicas(replicas, juntos);
+
+  assert.equal(resumen.visitas.length, 1);
+  assert.deepEqual(resumen.visitas[0].categorias, ['bebidas', 'snacks']);
+  assert.equal(resumen.paradasPromedio, 1);
+  assert.equal(resumen.categoriasPromedio, 2);
+  // ENT -> N1 = 2; N1 -> P1 = 6; compra 8; salida P1 -> ENT = 8; total 16.
+  // tiempo = 16 + 2 * 12 = 40 s
+  assert.equal(resumen.tiempoPromedio, 40);
 });

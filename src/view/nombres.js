@@ -3,14 +3,17 @@
 // embellecen para el panel y las etiquetas del 3D.
 
 const NOMBRES = {
-  bebidas: 'Bebidas',
-  snacks: 'Snacks',
-  panaderia: 'Panadería',
-  lacteos: 'Lácteos',
   abarrotes: 'Abarrotes',
-  limpieza: 'Limpieza',
-  higiene: 'Higiene',
-  conservas: 'Conservas',
+  bebidas: 'Bebidas',
+  lacteos: 'Lácteos y helados',
+  congelados: 'Congelados',
+  golosinas: 'Golosinas y galletas',
+  snacks: 'Snacks',
+  cuidado_personal: 'Cuidado personal',
+  limpieza: 'Limpieza del hogar',
+  hogar: 'Hogar y varios',
+  cigarrillos: 'Cigarrillos',
+  mascotas: 'Mascotas',
 };
 
 export function nombreCategoria(id) {

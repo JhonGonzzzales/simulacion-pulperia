@@ -5,14 +5,17 @@ import { nombreCategoria } from './nombres.js';
 
 // Colores por categoria. Solo son para la vista: la simulacion no los usa.
 const COLORES = {
-  bebidas: 0x3d7bd9,
-  snacks: 0xd9822b,
-  panaderia: 0xb08d57,
-  lacteos: 0x58a6b8,
   abarrotes: 0x4e8c4a,
+  bebidas: 0x3d7bd9,
+  lacteos: 0x58a6b8,
+  congelados: 0x6fc3e8,
+  golosinas: 0xd46fa8,
+  snacks: 0xd9822b,
+  cuidado_personal: 0x9b59b6,
   limpieza: 0x8e6fb5,
-  higiene: 0xc76f9e,
-  conservas: 0xd4b03a,
+  hogar: 0x8d6e63,
+  cigarrillos: 0x7a7a52,
+  mascotas: 0xd4b03a,
 };
 const COLOR_LIBRE = 0xb3aea5;
 const ALTO_MURO = 1.9;
@@ -27,21 +30,18 @@ const ALTO_MURO = 1.9;
 export function crearPlano3D(escena, plano, escenario) {
   const grupo = new THREE.Group();
 
-  const categoriaPorEstante = new Map();
+  const categoriasPorEstante = new Map();
   for (const parada of escenario.paradas.values()) {
-    categoriaPorEstante.set(parada.estante, parada.categoria);
+    categoriasPorEstante.set(parada.estante, parada.categorias);
   }
 
   grupo.add(crearPasillos(plano));
   grupo.add(crearMuro(plano.muro_central));
 
   for (let i = 0; i < plano.estantes.length; i++) {
+    const estante = plano.estantes[i];
     grupo.add(
-      crearEstante(
-        plano.estantes[i],
-        categoriaPorEstante.get(plano.estantes[i].id),
-        i
-      )
+      crearEstante(estante, categoriasPorEstante.get(estante.id) ?? [], i)
     );
   }
 
@@ -108,13 +108,15 @@ function crearMuro(muro) {
 
 // Estante individual. orient "V" = largo sobre el eje y (profundidad);
 // "H" = largo sobre el eje x (ancho).
-// El indice alterna la altura de la etiqueta para que dos estantes vecinos
-// (por ejemplo I1A e I1B) no se tapen el cartel.
-function crearEstante(estante, categoria, indice) {
+// Un estante puede tener varias categorias: se dibuja con el color de la
+// primera y la etiqueta resume la lista. El indice alterna la altura de la
+// etiqueta para que dos estantes vecinos (por ejemplo I1A e I1B) no se tapen.
+function crearEstante(estante, categorias, indice) {
   const vertical = estante.orient === 'V';
   const anchoX = vertical ? estante.prof : estante.largo;
   const anchoZ = vertical ? estante.largo : estante.prof;
-  const color = categoria ? (COLORES[categoria] ?? 0x8a8a8a) : COLOR_LIBRE;
+  const color =
+    categorias.length > 0 ? (COLORES[categorias[0]] ?? 0x8a8a8a) : COLOR_LIBRE;
 
   const grupo = new THREE.Group();
 
@@ -134,14 +136,13 @@ function crearEstante(estante, categoria, indice) {
   contorno.position.copy(malla.position);
   grupo.add(contorno);
 
-  const texto = categoria
-    ? `${estante.id} · ${nombreCategoria(categoria)}`
-    : `${estante.id} (libre)`;
+  const texto = textoDeEstante(estante.id, categorias);
+  const anchoEtiqueta = Math.min(2.9, Math.max(1.5, 0.55 + texto.length * 0.04));
   const etiqueta = crearEtiqueta(
     texto,
-    1.5,
+    anchoEtiqueta,
     0.375,
-    categoria ? '#ffffff' : '#d8d4cc'
+    categorias.length > 0 ? '#ffffff' : '#d8d4cc'
   );
   etiqueta.position.copy(
     aPosicion3D(
@@ -152,6 +153,17 @@ function crearEstante(estante, categoria, indice) {
   grupo.add(etiqueta);
 
   return grupo;
+}
+
+// Texto corto para el cartel del estante. Con tres o mas categorias se muestran
+// las dos primeras y "+N" para que la etiqueta no tape los estantes vecinos.
+// La lista completa se ve en el panel y en los archivos de datos.
+function textoDeEstante(id, categorias) {
+  if (categorias.length === 0) return `${id} (libre)`;
+
+  const nombres = categorias.map(nombreCategoria);
+  if (nombres.length <= 2) return `${id} · ${nombres.join(' + ')}`;
+  return `${id} · ${nombres.slice(0, 2).join(' + ')} +${nombres.length - 2}`;
 }
 
 // Caja o mostrador de pago, con una marca verde en cada nodo de pago.

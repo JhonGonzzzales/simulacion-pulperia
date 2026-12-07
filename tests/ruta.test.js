@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { crearEscenario } from '../src/sim/escenario.js';
 import { crearGrafo } from '../src/sim/grafo.js';
 import { calcularRuta } from '../src/sim/ruta.js';
+import { parsearCanastas } from '../src/sim/canastas.js';
 
 // Plano inventado y chico para poder calcular a mano:
 //
@@ -11,7 +12,7 @@ import { calcularRuta } from '../src/sim/ruta.js';
 //    |
 //   ENT (0,0) --2-- N1 (0,2) --4-- N2 (4,2) --2-- P1 (4,0)
 //
-//   E1 (bebidas) se para en N1; E2 (snacks) se para en N2.
+//   E1 se para en N1; E2 se para en N2.
 //   C1 paga en P1; C2 paga en P2.
 const plano = {
   entrada: { nodo: 'ENT' },
@@ -36,16 +37,16 @@ const plano = {
   ],
 };
 
-const asignacion = {
+const distribucion = {
   escenario: 'prueba',
-  asignacion: { bebidas: 'E1', snacks: 'E2' },
+  estantes: { E1: ['bebidas'], E2: ['snacks'] },
 };
 
-const escenario = crearEscenario(plano, asignacion);
+const escenario = crearEscenario(plano, distribucion);
 const grafo = crearGrafo(plano);
 const opciones = { velocidad: 1, tiempoPorCategoria: 12 };
 
-test('va a la parada mas cercana, paga en P1 y vuelve: 8 + 8 = 16 m', () => {
+test('va al estante pendiente mas cercano, paga en P1 y vuelve: 8 + 8 = 16 m', () => {
   // A mano:
   //   ENT -> N1 (bebidas) = 2   (snacks esta a 6, va primero bebidas)
   //   N1  -> N2 (snacks)  = 4
@@ -57,6 +58,10 @@ test('va a la parada mas cercana, paga en P1 y vuelve: 8 + 8 = 16 m', () => {
 
   assert.deepEqual(r.orden, ['bebidas', 'snacks']);
   assert.deepEqual(r.paradas.map((p) => p.estante), ['E1', 'E2']);
+  assert.deepEqual(r.paradas.map((p) => p.cubiertas), [
+    ['bebidas'],
+    ['snacks'],
+  ]);
   assert.equal(r.nodoPago, 'P1');
   assert.equal(r.distanciaCompra, 8);
   assert.equal(r.distanciaSalida, 8);
@@ -110,6 +115,37 @@ test('una categoria repetida se visita una sola vez', () => {
   assert.equal(r.distanciaTotal, una.distanciaTotal);
 });
 
+test('un estante con varias categorias se visita una vez y cubre todas', () => {
+  // E1 tiene bebidas y snacks. ENT -> N1 = 2; N1 -> P2 = 2.
+  // compra = 4 m; salida = 4 m; total = 8 m; tiempo = 8 + 2 * 12 = 32 s
+  const juntos = crearEscenario(plano, {
+    estantes: { E1: ['bebidas', 'snacks'] },
+  });
+  const r = calcularRuta(['bebidas', 'snacks'], juntos, grafo, opciones);
+
+  assert.equal(r.paradas.length, 1);
+  assert.equal(r.paradas[0].estante, 'E1');
+  assert.deepEqual(r.paradas[0].cubiertas, ['bebidas', 'snacks']);
+  assert.deepEqual(r.orden, ['bebidas', 'snacks']);
+  assert.equal(r.distanciaTotal, 8);
+  assert.equal(r.tiempo, 32);
+});
+
+test('una categoria puede estar en varios estantes y se usa el mas cercano', () => {
+  // bebidas esta en E1 (2 m) y en E2 (6 m). Va primero a E1 por bebidas; luego
+  // a E2 por snacks. El resto es igual al primer test: 16 m y 40 s.
+  const repartido = crearEscenario(plano, {
+    estantes: { E1: ['bebidas'], E2: ['bebidas', 'snacks'] },
+  });
+  const r = calcularRuta(['bebidas', 'snacks'], repartido, grafo, opciones);
+
+  assert.deepEqual(r.paradas.map((p) => p.estante), ['E1', 'E2']);
+  assert.deepEqual(r.paradas[0].cubiertas, ['bebidas']);
+  assert.deepEqual(r.paradas[1].cubiertas, ['snacks']);
+  assert.deepEqual(r.orden, ['bebidas', 'snacks']);
+  assert.equal(r.distanciaTotal, 16);
+});
+
 test('si una categoria no esta asignada, avisa con un error claro', () => {
   assert.throws(
     () => calcularRuta(['panaderia'], escenario, grafo, opciones),
@@ -117,22 +153,47 @@ test('si una categoria no esta asignada, avisa con un error claro', () => {
   );
 });
 
-test('la asignacion no puede usar un estante inexistente', () => {
+test('la distribucion no puede usar un estante inexistente', () => {
   assert.throws(
-    () => crearEscenario(plano, { asignacion: { bebidas: 'NO_EXISTE' } }),
+    () => crearEscenario(plano, { estantes: { NO_EXISTE: ['bebidas'] } }),
     /no existe en el plano/
   );
 });
 
-test('un estante no puede tener dos categorias', () => {
+test('un estante debe tener al menos una categoria', () => {
   assert.throws(
-    () => crearEscenario(plano, { asignacion: { bebidas: 'E1', snacks: 'E1' } }),
-    /mas de una categoria/
+    () => crearEscenario(plano, { estantes: { E1: [] } }),
+    /al menos una categoria/
   );
 });
 
-// Los tres archivos de asignacion deben cubrir todas las categorias del plano
-// y producir rutas alcanzables para cada una.
+test('una categoria no puede repetirse dentro del mismo estante', () => {
+  assert.throws(
+    () => crearEscenario(plano, { estantes: { E1: ['bebidas', 'bebidas'] } }),
+    /repetida/
+  );
+});
+
+test('la distribucion debe traer el objeto estantes', () => {
+  assert.throws(() => crearEscenario(plano, {}), /objeto "estantes"/);
+});
+
+// Los tres archivos de distribucion deben cubrir las mismas 11 categorias
+// reales y producir rutas alcanzables para cada una.
+const CATEGORIAS = [
+  'abarrotes',
+  'bebidas',
+  'lacteos',
+  'congelados',
+  'golosinas',
+  'snacks',
+  'cuidado_personal',
+  'limpieza',
+  'hogar',
+  'cigarrillos',
+  'mascotas',
+];
+
 const planoReal = JSON.parse(
   readFileSync(new URL('../data/plano_asis.json', import.meta.url), 'utf8')
 );
@@ -144,13 +205,15 @@ const archivos = [
 ];
 
 for (const archivo of archivos) {
-  test(`plano real + ${archivo}: toda categoria tiene ruta`, () => {
+  test(`plano real + ${archivo}: las 11 categorias tienen ruta`, () => {
     const datos = JSON.parse(
       readFileSync(new URL(`../data/${archivo}`, import.meta.url), 'utf8')
     );
     const real = crearEscenario(planoReal, datos);
 
-    for (const categoria of real.paradas.keys()) {
+    assert.deepEqual([...real.categorias].sort(), [...CATEGORIAS].sort());
+
+    for (const categoria of real.categorias) {
       const r = calcularRuta([categoria], real, grafoReal);
       assert.ok(Number.isFinite(r.distanciaTotal) && r.distanciaTotal > 0);
       assert.equal(r.camino[0], 'ENT');
@@ -159,3 +222,43 @@ for (const archivo of archivos) {
     }
   });
 }
+
+test('todas las categorias de las canastas estan en la distribucion AS-IS', () => {
+  const datos = JSON.parse(
+    readFileSync(new URL('../data/asignacion_asis.json', import.meta.url), 'utf8')
+  );
+  const texto = readFileSync(
+    new URL('../data/canastas.csv', import.meta.url),
+    'utf8'
+  );
+  const real = crearEscenario(planoReal, datos);
+
+  for (const canasta of parsearCanastas(texto)) {
+    for (const categoria of canasta) {
+      assert.ok(
+        real.categorias.has(categoria),
+        `la canasta usa "${categoria}", que no esta en la distribucion`
+      );
+    }
+  }
+});
+
+test('la distribucion AS-IS conserva los estantes reales del levantamiento', () => {
+  const datos = JSON.parse(
+    readFileSync(new URL('../data/asignacion_asis.json', import.meta.url), 'utf8')
+  );
+  const real = crearEscenario(planoReal, datos);
+
+  // Un estante con varias categorias.
+  assert.deepEqual(real.paradas.get('L2').categorias, [
+    'bebidas',
+    'cigarrillos',
+    'snacks',
+  ]);
+  // Congelados va con carnes frias y lacteos; mascotas con abarrotes.
+  assert.ok(real.paradas.get('T2').categorias.includes('congelados'));
+  assert.ok(real.paradas.get('T3').categorias.includes('mascotas'));
+  // Una categoria en varios estantes: abarrotes ocupa 10 y bebidas 3.
+  assert.equal(real.estantesPorCategoria.get('abarrotes').length, 10);
+  assert.equal(real.estantesPorCategoria.get('bebidas').length, 3);
+});

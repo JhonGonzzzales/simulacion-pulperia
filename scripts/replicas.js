@@ -49,13 +49,17 @@ console.log(
 console.log(`  Compras simuladas:         ${resumen.totalCompras}`);
 console.log('');
 
-// Visitas por estante (no por categoria: la categoria cambia de estante).
+// Visitas por estante (no por categoria: un estante puede tener varias).
 console.log('VISITAS POR ESTANTE (sobre el total de compras)');
 for (const v of resumen.visitas) {
   console.log(
-    `  ${v.estante.padEnd(5)} ${String(v.categoria).padEnd(12)} ${String(v.veces).padStart(5)} veces  (${v.porcentaje.toFixed(1)}%)`
+    `  ${v.estante.padEnd(5)} ${v.categorias.join(' + ').padEnd(28)} ${String(v.veces).padStart(5)} veces  (${v.porcentaje.toFixed(1)}%)`
   );
 }
+console.log('');
+console.log(
+  `  Promedio por compra: ${resumen.paradasPromedio.toFixed(2)} estantes y ${resumen.categoriasPromedio.toFixed(2)} categorias`
+);
 console.log('');
 
 // Pagos por nodo.
