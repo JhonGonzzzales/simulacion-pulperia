@@ -19,7 +19,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 10 | Observación de filas y de la caja usada | 2.3, 4 | Falta: hoy se paga en el nodo más cercano |
 | 11 | Fotografías del local | Anexos | Falta |
 | 12 | Diagrama de flujo definitivo | 2.2 | **Hecho:** Figura 1 del Word; reemplazar si la carrera exige otro formato |
-| 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | **Hecho:** Figura A1 del Word y `docs/evidencias/etapa16_editor_3d.png` |
+| 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | **Hecho:** Figura A1 del Word y `docs/evidencias/etapa17_panel_ventana.png` |
 
 ## Secciones escritas con datos pendientes
 
@@ -108,6 +108,15 @@ destino en móvil) y recalcula las métricas en vivo. Incluye Deshacer, Volver a
 AS-IS y Guardar propuesta en JSON.
 
 La captura de la vista 3D desde la entrada, con el editor abierto, quedó en
-`docs/evidencias/etapa16_editor_3d.png` y en la Figura A1 del Anexo B.
+`docs/evidencias/etapa16_editor_3d.png`. La versión con el panel flotante y el
+botón de minimizar está en `docs/evidencias/etapa17_panel_ventana.png` y es la
+que se usa en la Figura A1 del Anexo B.
 
-Queda pendiente el panel flotante y el ajuste fino para móvil (etapa 17).
+## Actualización de la etapa 17
+
+El panel y el editor ahora se pueden arrastrar con mouse o touch, recordar su
+posición, minimizar/cerrar y adaptarse a móvil. En pantallas de hasta 720 px, el
+panel queda arriba y el editor abajo, sin superponerse.
+
+La captura de escritorio está en `docs/evidencias/etapa17_panel_ventana.png` y
+la de móvil en `docs/evidencias/etapa17_responsive.png`.

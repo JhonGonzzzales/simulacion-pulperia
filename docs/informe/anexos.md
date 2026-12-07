@@ -30,7 +30,7 @@ los resultados por réplica están en `data/canastas.csv`, `docs/resultados.csv`
 - **Figura 3:** comparación de escenarios (sección 4.3).
 - **Figura A1:** vista 3D desde la entrada y editor de distribución.
 
-![Vista 3D desde la entrada y editor de distribución](../evidencias/etapa16_editor_3d.png)
+![Vista 3D desde la entrada y editor de distribución](../evidencias/etapa17_panel_ventana.png)
 
 *Figura A1. Vista 3D desde la entrada y editor de distribución.*
 

@@ -1,22 +1,41 @@
 // Panel de informacion en pantalla (HTML encima del dibujo 3D).
 // Muestra los botones de escenario, las metricas de las replicas y la compra
-// que se esta animando en ese momento.
+// que se esta animando en ese momento. Se puede arrastrar y minimizar.
+
+import { hacerArrastrable } from './ventana.js';
 
 export function crearPanel(escenarios, alElegirEscenario, alEditar) {
   const panel = document.createElement('div');
   panel.className = 'panel';
   panel.innerHTML = `
-    <h1>Simulación de recorridos</h1>
-    <div class="botones"></div>
-    <button type="button" class="boton-editar">Editar distribución</button>
-    <div class="metricas"></div>
-    <div class="compra"></div>
+    <div class="panel-cabecera">
+      <h1>Simulación de recorridos</h1>
+      <div class="panel-acciones">
+        <button type="button" class="panel-minimizar" title="Minimizar">−</button>
+        <button type="button" class="panel-cerrar" title="Cerrar">×</button>
+      </div>
+    </div>
+    <div class="panel-cuerpo">
+      <div class="botones"></div>
+      <button type="button" class="boton-editar">Editar distribución</button>
+      <div class="metricas"></div>
+      <div class="compra"></div>
+    </div>
   `;
 
   const contenedorBotones = panel.querySelector('.botones');
   const cajaMetricas = panel.querySelector('.metricas');
   const cajaCompra = panel.querySelector('.compra');
   const botonEditar = panel.querySelector('.boton-editar');
+  const botonMinimizar = panel.querySelector('.panel-minimizar');
+  const botonCerrar = panel.querySelector('.panel-cerrar');
+  const cabecera = panel.querySelector('.panel-cabecera');
+
+  const reabrir = document.createElement('button');
+  reabrir.type = 'button';
+  reabrir.className = 'panel-reabrir';
+  reabrir.textContent = 'Panel';
+  reabrir.title = 'Mostrar el panel de métricas';
 
   // Un boton por escenario.
   const botones = new Map();
@@ -30,7 +49,30 @@ export function crearPanel(escenarios, alElegirEscenario, alEditar) {
 
   botonEditar.addEventListener('click', () => alEditar());
 
+  botonMinimizar.addEventListener('click', () => {
+    const minimizado = panel.classList.toggle('minimizado');
+    botonMinimizar.textContent = minimizado ? '+' : '−';
+    botonMinimizar.title = minimizado ? 'Restaurar' : 'Minimizar';
+  });
+
+  botonCerrar.addEventListener('click', () => {
+    panel.style.display = 'none';
+    reabrir.classList.add('visible');
+  });
+
+  reabrir.addEventListener('click', () => {
+    panel.style.display = '';
+    reabrir.classList.remove('visible');
+  });
+
   document.body.appendChild(panel);
+  document.body.appendChild(reabrir);
+
+  const arrastre = hacerArrastrable(panel, {
+    handle: cabecera,
+    clave: 'pulperia.panel.pos',
+  });
+  arrastre.aplicarGuardada();
 
   return {
     marcarActivo(id) {

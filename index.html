@@ -26,20 +26,102 @@
         top: 14px;
         left: 14px;
         width: 290px;
-        padding: 14px 16px;
+        max-height: calc(100vh - 28px);
+        display: flex;
+        flex-direction: column;
+        padding: 0;
         border-radius: 10px;
         background: rgba(22, 26, 31, 0.92);
         color: #e8e8e8;
         font-size: 13px;
         line-height: 1.6;
         box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+        z-index: 15;
       }
 
-      .panel h1 {
-        margin: 0 0 10px;
+      .panel.arrastrando,
+      .editor.arrastrando {
+        box-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
+      }
+
+      .panel-cabecera {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 14px 8px;
+        cursor: move;
+        user-select: none;
+        touch-action: none;
+      }
+
+      .panel-cabecera h1 {
+        margin: 0;
         font-size: 14px;
         font-weight: 600;
         letter-spacing: 0.3px;
+      }
+
+      .panel-acciones {
+        display: flex;
+        gap: 3px;
+        flex: 0 0 auto;
+      }
+
+      .panel-acciones button {
+        width: 24px;
+        height: 24px;
+        flex: 0 0 auto;
+        padding: 0;
+        border: 1px solid #3a414b;
+        border-radius: 5px;
+        background: #232931;
+        color: #cfd6df;
+        font-size: 16px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .panel-acciones button:hover {
+        color: #ffffff;
+        border-color: #5b9bd5;
+      }
+
+      .panel-cuerpo {
+        padding: 0 14px 14px;
+        overflow-y: auto;
+        min-height: 0;
+      }
+
+      .panel.minimizado .panel-cuerpo {
+        display: none;
+      }
+
+      .panel-reabrir {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        display: none;
+        padding: 7px 12px;
+        border: 1px solid #3a414b;
+        border-radius: 8px;
+        background: rgba(22, 26, 31, 0.94);
+        color: #cfd6df;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        z-index: 30;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      }
+
+      .panel-reabrir.visible {
+        display: block;
+      }
+
+      .panel-reabrir:hover {
+        color: #ffffff;
+        border-color: #5b9bd5;
       }
 
       .panel .botones {
@@ -143,6 +225,9 @@
         justify-content: space-between;
         align-items: flex-start;
         padding: 14px 16px 8px;
+        cursor: move;
+        user-select: none;
+        touch-action: none;
       }
 
       .editor-eyebrow {
@@ -325,8 +410,13 @@
           left: 8px;
           right: 8px;
           width: auto;
-          max-height: 46vh;
-          overflow-y: auto;
+          max-height: 38vh;
+          overflow: hidden;
+        }
+
+        .panel-reabrir {
+          top: 8px;
+          left: 8px;
         }
 
         .editor {
@@ -335,7 +425,7 @@
           right: 8px;
           bottom: 8px;
           width: auto;
-          max-height: 55vh;
+          max-height: 52vh;
         }
       }
     </style>

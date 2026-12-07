@@ -9,7 +9,7 @@ recorrido de compra de los clientes de la Pulpería FDTEULP para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: etapas 1 a 14 completadas
+## Estado actual: etapas 1 a 17 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local.
 - **Etapa 2:** las zonas se leen de un JSON y se dibujan con etiqueta.
@@ -38,6 +38,8 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   izquierda/derecha coincide con la del cliente) y títulos del Word en negro.
 - **Etapa 16:** editor de distribución con arrastrar y soltar, métricas en vivo,
   deshacer, volver al AS-IS y guardar la propuesta en JSON.
+- **Etapa 17:** panel y editor arrastrables, con minimizar/cerrar, posición
+  recordada y diseño responsive para móvil.
 
 La **distribución AS-IS ya es la del local**. Las **canastas**, la **velocidad**
 y el **tiempo por categoría** siguen siendo datos de prueba o supuestos, y la
@@ -224,6 +226,8 @@ index.html    página que carga el programa
 | `Proyecto_Final_Borrador_actualizado.docx` | Informe final con secciones 1 a 5, referencias y anexos. |
 | `Proyecto_Final_Borrador_original.docx` | Copia de seguridad del borrador original, sin modificar. |
 | `docs/evidencias/etapa16_editor_3d.png` | Captura de la vista 3D desde la entrada con el editor de distribución abierto. |
+| `docs/evidencias/etapa17_panel_ventana.png` | Captura del panel arrastrable y el editor con la vista desde la entrada. |
+| `docs/evidencias/etapa17_responsive.png` | Captura de la interfaz en una pantalla móvil. |
 
 ## Cómo cambiar la distribución
 
@@ -320,6 +324,11 @@ Arriba a la izquierda:
 - **Compra en curso:** número, canasta, estantes visitados, categorías
   cubiertas, compra, salida, total, tiempo y nodo de pago.
 
+El panel se puede **arrastrar** desde su cabecera con mouse o touch. Los botones
+`−` y `×` lo minimizan o cierran; si se cierra, queda un botón **Panel** en la
+esquina para volver a abrirlo. La posición se guarda en el navegador y se
+reajusta si cambia el tamaño de la ventana.
+
 ### Editor de distribución
 
 El botón **Editar distribución** abre una ventana a la derecha con los 17
@@ -335,6 +344,15 @@ estantes y sus categorías.
 - El editor no mueve muebles: cambia qué categorías tiene cada estante, que es
   la decisión que se quiere evaluar. Tampoco permite duplicar una categoría en
   el mismo estante.
+
+### Interfaz responsive
+
+- En escritorio, el panel y el editor son ventanas flotantes que se pueden
+  arrastrar y recordar su posición.
+- En pantallas de hasta 720 px, el panel queda como hoja superior y el editor
+  como hoja inferior; cada uno tiene su propio scroll y no se superponen.
+- El arrastre funciona con mouse y con touch. El panel se puede minimizar para
+  ver el plano y el editor se cierra con su botón `×`.
 
 ### Por qué no se muestran varios clientes a la vez
 
@@ -359,8 +377,6 @@ pantalla, `x = 6` a la derecha y la entrada queda adelante, abajo.
 
 1. **Datos reales de demanda:** cargar las ventas por ticket, medir la velocidad
    y el tiempo por categoría, y validar con 10 a 15 recorridos observados.
-2. **Panel flotante y responsive:** ventana arrastrable, límites de pantalla y
-   diseño para móvil (etapa 17).
-3. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
+2. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
    tabla comparativa, boxplots e intervalos de confianza desde
    `docs/resultados.csv`.

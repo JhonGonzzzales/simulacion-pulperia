@@ -82,6 +82,12 @@ Qué decir de cada archivo, en lenguaje simple.
 > recalcula la ruta, la distancia, el tiempo y el porcentaje de mejora en el
 > momento. También tiene Deshacer, Volver al AS-IS y Guardar propuesta en JSON."
 
+*¿El panel se puede mover?*
+> "Sí. El panel de métricas y el editor se arrastran desde su cabecera con mouse
+> o touch. La posición se guarda, se limita al tamaño de la pantalla y el panel
+> se puede minimizar o cerrar. En móvil, el panel queda arriba y el editor abajo,
+> cada uno con su propio scroll."
+
 *¿Por qué el cliente va a la parada más cercana y no a la más lejana primero?*
 > "Porque representa el comportamiento real: uno va tomando lo que le queda más
 > a mano. La ruta óptima global sería el mínimo teórico, no lo que hace una

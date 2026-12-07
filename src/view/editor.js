@@ -1,5 +1,6 @@
 import { nombreCategoria } from './nombres.js';
 import { colorCategoriaCss, textoParaCategoria } from './colores.js';
+import { hacerArrastrable } from './ventana.js';
 
 // Editor de la distribucion: muestra los estantes con sus categorias y permite
 // mover una categoria de un estante a otro. No mueve muebles: solo cambia que
@@ -270,6 +271,11 @@ export function crearEditor({
 
   document.body.appendChild(editor);
 
+  const arrastre = hacerArrastrable(editor, {
+    handle: editor.querySelector('.editor-cabecera'),
+    clave: 'pulperia.editor.pos',
+  });
+
   return {
     abrir(nuevaDistribucion) {
       distribucion = nuevaDistribucion;
@@ -277,6 +283,7 @@ export function crearEditor({
       editor.classList.add('abierto');
       mostrarAviso('');
       render();
+      arrastre.aplicarGuardada();
     },
 
     actualizar(nuevaDistribucion) {

@@ -323,3 +323,20 @@ negro y el texto del documento no cambió.
 y tiene Deshacer, Volver al AS-IS y Guardar propuesta. La captura quedó en
 `docs/evidencias/etapa16_editor_3d.png` y en la Figura A1 del Word.
 
+## Etapa 17 — panel flotante y diseño responsive
+
+| Decisión | Por qué |
+|---|---|
+| Arrastrar el panel y el editor desde su cabecera | El usuario pidió una ventana tipo Windows. La cabecera es el asa; los botones internos no arrastran. |
+| Limitar la posición al viewport | La ventana nunca debe quedar fuera de la pantalla. En cada movimiento se calcula el máximo permitido con el ancho y alto actuales. |
+| Guardar la posición en `localStorage` | Al recargar, el panel vuelve a donde el usuario lo dejó. Si cambia el tamaño de la ventana, se vuelve a limitar. |
+| Minimizar y cerrar el panel | `−` oculta el cuerpo y deja la cabecera; `×` oculta el panel y muestra un botón **Panel** para reabrirlo. |
+| En móvil, panel arriba y editor abajo | Las dos ventanas no caben una al lado de la otra. Se usan hojas separadas con scroll interno y un espacio para el 3D. |
+| Bajar las alturas a 38vh y 52vh en móvil | Con 46vh + 55vh se superponían. Con 38vh + 52vh queda un espacio entre ambas y se evita el solapamiento. |
+| Actualizar la captura del Anexo B | La Figura A1 ahora muestra la versión con cabecera arrastrable y botones de minimizar/cerrar. |
+
+**Resultado:** el panel y el editor se arrastran con mouse o touch, recuerdan su
+posición, se minimizan/cierran y se adaptan a móvil sin superponerse. La captura
+de escritorio está en `docs/evidencias/etapa17_panel_ventana.png` y la de móvil
+en `docs/evidencias/etapa17_responsive.png`.
+
