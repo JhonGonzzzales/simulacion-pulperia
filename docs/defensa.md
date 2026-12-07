@@ -40,6 +40,15 @@ Qué decir de cada archivo, en lenguaje simple.
 | `scripts/comparar.js` | "Corre los tres escenarios con las mismas canastas y semillas, imprime la tabla y guarda los CSV de resultados, visitas y pagos." |
 | `tests/grafo.test.js`, `tests/ruta.test.js`, `tests/simulacion.test.js` | "Pruebas automáticas con `node --test`. Incluyen los dos casos obligatorios del plano (ENT→L3 = 3.50 m y ENT→B1 = 4.50 m), estantes con varias categorías y categorías en varios estantes." |
 
+## Informe en Word
+
+| Archivo | Qué decir |
+|---|---|
+| `Proyecto_Final_Borrador_actualizado.docx` | "Es el informe completo: conserva la portada y los títulos del índice, y agrega resultados, conclusiones, referencias y anexos. La sección 4 está marcada como preliminar porque las ventas y los tiempos aún son de prueba." |
+| `Proyecto_Final_Borrador_original.docx` | "Es la copia de seguridad del borrador original, antes de editar." |
+| `analisis/figuras.py` | "Genera el diagrama de flujo, el plano AS-IS y el gráfico de comparación desde los datos del proyecto." |
+| `analisis/actualizar_word.py` | "Regenera el Word sin tocar la portada ni los títulos, para que el informe se pueda actualizar cuando lleguen los datos reales." |
+
 ## Preguntas probables sobre el modelo actual
 
 *¿Por qué usaste un grafo y Dijkstra?*

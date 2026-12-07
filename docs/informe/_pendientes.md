@@ -18,14 +18,17 @@ es un recordatorio de lo que falta medir o confirmar.
 | 9 | 10 a 15 recorridos reales medidos | 3.4 | Falta |
 | 10 | Observación de filas y de la caja usada | 2.3, 4 | Falta: hoy se paga en el nodo más cercano |
 | 11 | Fotografías del local | Anexos | Falta |
-| 12 | Diagrama de flujo definitivo | 2.2 | Hay un esquema de texto actualizado al grafo |
+| 12 | Diagrama de flujo definitivo | 2.2 | **Hecho:** Figura 1 del Word; reemplazar si la carrera exige otro formato |
+| 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | Falta |
 
-## Secciones que todavía no se escriben
+## Secciones escritas con datos pendientes
 
-| Sección | Por qué falta |
+| Sección | Qué falta |
 |---|---|
-| 3.4 Verificación y validación | Se escribe con los recorridos reales y la comparación contra el simulador |
-| 5. Conclusiones y recomendaciones | Al final, con base en la sección 4 y en los datos reales |
+| 3.4 Verificación y validación | La sección está escrita con la verificación interna; falta la tabla de 10 a 15 recorridos observados |
+| 4. Resultados y propuesta | Está escrita con AS-IS real; faltan ventas, tiempos medidos e intervalo de confianza |
+| 5. Conclusiones y recomendaciones | Está escrita como conclusión preliminar; debe revisarse cuando cambien los resultados |
+| Anexos | Faltan fotografías del local y una captura actualizada del simulador |
 
 ## Secciones ya escritas
 
@@ -40,7 +43,11 @@ es un recordatorio de lo que falta medir o confirmar.
 | 3.1 | `3_1_datos.md` | Actualizada a 11 categorías y distribución estante → lista; ventas reales pendientes |
 | 3.2 | `3_2_herramientas.md` | **Reemplaza la versión SimPy del Word** |
 | 3.3 | `3_3_modelo.md` | Reescrita con nodos, Dijkstra, distribución multestante y tres distancias |
-| 4 | `4_resultados.md` | **Borrador con AS-IS real + TO-BE/canastas de prueba**; falta reemplazar por datos reales |
+| 3.4 | `3_4_validacion.md` y Word | Verificación interna completa; validación externa pendiente |
+| 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real + TO-BE/canastas de prueba** |
+| 5.1–5.2 | `5_conclusiones.md` y Word | Conclusiones y recomendaciones preliminares |
+| Referencias | `referencias.md` y Word | Fuentes verificables; falta ajustar al formato de la carrera |
+| Anexos | `anexos.md` y Word | Datos, figuras y pendientes de fotos/capturas |
 
 ## Regla que se está siguiendo
 
@@ -75,3 +82,21 @@ Sigue pendiente lo que depende de datos que no existen todavía:
 Los conteos de productos entregados por el negocio (Abarrotes 214, Cuidado
 personal 99, etc.) no se usan como demanda: son cantidad de productos del
 catálogo, no ventas.
+
+## Actualización de la etapa 14
+
+El Word ya está completo en `Proyecto_Final_Borrador_actualizado.docx`. Se
+mantuvieron la portada y los títulos exactos del índice, y se agregaron 4.1–4.4,
+5.1–5.2, referencias y anexos. El original quedó como
+`Proyecto_Final_Borrador_original.docx`.
+
+Las figuras 1, 2 y 3 se generan con `python analisis/figuras.py`. El Word se
+regenera con `python analisis/actualizar_word.py` cuando cambien los datos.
+
+Siguen pendientes:
+
+- La tabla de validación de 3.4 con 10 a 15 recorridos observados.
+- Las ventas reales y los tiempos medidos para reemplazar los datos de prueba
+  de la sección 4.
+- Las fotografías del local (Anexo C) y la captura actualizada de la vista 3D
+  (Anexo B).

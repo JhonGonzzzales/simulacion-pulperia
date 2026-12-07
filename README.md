@@ -9,7 +9,7 @@ recorrido de compra de los clientes de la Pulpería FDTEULP para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: etapas 1 a 13 completadas
+## Estado actual: etapas 1 a 14 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local.
 - **Etapa 2:** las zonas se leen de un JSON y se dibujan con etiqueta.
@@ -30,13 +30,17 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
 - **Etapa 13:** distribución **real** del local (estante → lista de categorías),
   **11 categorías reales**, canastas de prueba con esas categorías y resultados
   regenerados. La AS-IS ya no es una propuesta.
+- **Etapa 14:** informe completo en Word
+  (`Proyecto_Final_Borrador_actualizado.docx`) con la portada y los títulos del
+  índice intactos, secciones 4 y 5, referencias, anexos y figuras. El original
+  quedó guardado como `Proyecto_Final_Borrador_original.docx`.
 
 La **distribución AS-IS ya es la del local**. Las **canastas**, la **velocidad**
 y el **tiempo por categoría** siguen siendo datos de prueba o supuestos, y la
 geometría viene de un croquis aproximado. Los TO-BE siguen marcados como
 `DATOS DE PRUEBA` hasta cargar las ventas reales.
 
-## Etapas 8 a 13: modelo sobre el plano real
+## Etapas 8 a 14: modelo sobre el plano real
 
 El plano vive en `data/plano_asis.json` y trae el local de **6 × 12 m** con sus
 pasillos, estantes, muro central y dos cajas. El escenario ya no cambia el
@@ -141,6 +145,23 @@ Para comprobar que compila para producción (opcional):
 npm run build
 ```
 
+Para regenerar las figuras del informe (requiere Python con Pillow):
+
+```bash
+pip install -r analisis/requirements.txt
+python analisis/figuras.py
+```
+
+Para regenerar el Word desde el borrador (requiere Python con `python-docx`):
+
+```bash
+python analisis/actualizar_word.py
+```
+
+El script guarda una copia del original y escribe
+`Proyecto_Final_Borrador_actualizado.docx` sin tocar la portada ni los títulos
+del índice.
+
 ## Estructura de carpetas
 
 ```
@@ -151,6 +172,7 @@ docs/         notas, evidencias y resultados para el informe
   evidencias/     capturas de pantalla por etapa
   informe/        secciones del informe en Markdown, listas para pasar a Word
 img/          logos de la pulpería
+analisis/     scripts de Python para las figuras y el Word (opcional)
 scripts/      programas que se ejecutan desde la terminal
 src/sim/      lógica pura de simulación (sin Three.js, sin navegador)
 src/view/     todo lo visual de Three.js
@@ -191,6 +213,10 @@ index.html    página que carga el programa
 | `scripts/replicas.js` | Réplicas del AS-IS y `docs/resultados_asis.csv`. |
 | `scripts/comparar.js` | Comparación de los tres escenarios y CSV de resultados, visitas y pagos. |
 | `scripts/lib/escenarios.js` | Carga compartida: plano, canastas, grafo y distribuciones. |
+| `analisis/figuras.py` | Genera el diagrama de flujo, el plano AS-IS y el gráfico de comparación con Pillow. |
+| `analisis/actualizar_word.py` | Regenera el Word desde el borrador, conservando portada e índice. |
+| `Proyecto_Final_Borrador_actualizado.docx` | Informe final con secciones 1 a 5, referencias y anexos. |
+| `Proyecto_Final_Borrador_original.docx` | Copia de seguridad del borrador original, sin modificar. |
 
 ## Cómo cambiar la distribución
 
@@ -308,10 +334,10 @@ la del plano, y la entrada queda al fondo de la imagen.
 
 1. **Datos reales de demanda:** cargar las ventas por ticket, medir la velocidad
    y el tiempo por categoría, y validar con 10 a 15 recorridos observados.
-2. **Word:** pasar las secciones 1 a 5 al documento respetando el índice (etapa
-   14).
-3. **Interactividad:** arrastrar categorías entre estantes con recálculo en vivo
-   (etapa 15) y panel flotante/responsive (etapa 16).
+2. **Interactividad:** arrastrar categorías entre estantes con recálculo en vivo
+   (etapa 15).
+3. **Panel flotante y responsive:** ventana arrastrable, límites de pantalla y
+   diseño para móvil (etapa 16).
 4. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
    tabla comparativa, boxplots e intervalos de confianza desde
    `docs/resultados.csv`.

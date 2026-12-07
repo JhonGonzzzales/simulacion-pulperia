@@ -32,6 +32,10 @@ promedio. La **TO-BE B** reduce 2.21 m. En los dos casos la mejora viene casi
 toda del tramo de **compra**; la **salida** cambia apenas (3.16 → 3.34 / 3.16 m)
 porque las dos cajas están cerca de la puerta y no se mueven.
 
+![Comparación de distancia y tiempo por escenario](../evidencias/etapa13_comparacion.png)
+
+*Figura 3. Comparación de distancia y tiempo promedio por escenario.*
+
 ## Por qué la mejora en tiempo es menor que la de distancia
 
 En el AS-IS, una compra promedio dura 40.17 s. De ese total, 17.31 s son

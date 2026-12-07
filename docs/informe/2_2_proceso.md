@@ -63,5 +63,9 @@ más cercano: a veces sigue un recorrido aprendido o pasa primero por lo que ve.
 La regla del vecino más cercano es una simplificación reproducible, no una
 afirmación sobre el comportamiento de todos los clientes.
 
+![Diagrama de flujo del recorrido modelado](../evidencias/etapa13_flujo.png)
+
+*Figura 1. Diagrama de flujo del recorrido modelado.*
+
 [PENDIENTE: reemplazar este esquema de texto por el diagrama de flujo definitivo
 (imagen) y confirmar si el cliente entrega una lista o pide de memoria.]

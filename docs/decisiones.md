@@ -271,4 +271,22 @@ real tiene Abarrotes y Bebidas en varios estantes cercanos. Sigue siendo un
 resultado del modelo, no una medición del local: las canastas y los tiempos son
 de prueba.
 
+## Etapa 14 — informe completo en Word
+
+| Decisión | Por qué |
+|---|---|
+| Guardar `Proyecto_Final_Borrador_original.docx` antes de editar | El usuario pidió conservar una copia del borrador. El archivo original queda intacto y el trabajo se hace sobre `Proyecto_Final_Borrador_actualizado.docx`. |
+| Reemplazar solo el cuerpo y dejar la portada intacta | La portada tiene los logos, el título, el autor, el docente y la fecha. El script empieza a escribir después del salto de página de la portada. |
+| Copiar los títulos exactos del índice | El índice se sigue al pie de la letra: 1 a 5, referencias y anexos, con los mismos nombres y numerales. |
+| Agregar 4.1–4.4, 5.1–5.2, referencias y anexos | El borrador terminaba en 3.4. El índice ya incluía esas secciones, así que se escribieron con los resultados disponibles y se marcaron los datos faltantes. |
+| Escribir la sección 4 como resultado **preliminar** | La AS-IS es real, pero las canastas, la velocidad, el tiempo por categoría y los TO-BE son de prueba. Las tablas lo declaran al inicio y en cada punto dudoso. |
+| Generar las figuras con Pillow | El diagrama de flujo, el plano AS-IS y el gráfico de comparación se generan desde los datos del proyecto, sin depender de capturas manuales. |
+| Usar solo referencias verificables | Se citan Banks et al., Law y Kelton, Dijkstra, la documentación de Three.js y Vite, y el levantamiento propio. No se inventaron fuentes. |
+| No agregar un índice automático | El borrador no traía TOC y el usuario tiene su propio índice. Se conservan los títulos para que Word lo genere o lo actualice sin cambios. |
+| Dejar `[PENDIENTE: ...]` en validación, ventas, tiempos y fotos | No se rellenan datos que no existen. La sección 3.4 y los anexos indican exactamente qué falta medir. |
+| Versionar el script `analisis/actualizar_word.py` | Si cambian los resultados, el Word se regenera con un comando y no se edita a mano sección por sección. |
+
+**Resultado:** `Proyecto_Final_Borrador_actualizado.docx`, 21 páginas y 6.347
+palabras, con portada y títulos del índice conservados. El original quedó en
+`Proyecto_Final_Borrador_original.docx`.
 

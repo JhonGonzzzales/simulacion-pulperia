@@ -198,5 +198,9 @@ distribución cubran las 11 categorías reales.
 
 Los resultados que produce este modelo se presentan en el capítulo 4.
 
+![Plano AS-IS con la distribución real](../evidencias/etapa13_plano_asis.png)
+
+*Figura 2. Plano AS-IS con la distribución real de las 11 categorías.*
+
 [PENDIENTE: actualizar la tabla de parámetros cuando se midan los valores reales
 del local y se carguen las ventas.]
