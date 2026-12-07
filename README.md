@@ -20,6 +20,22 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
 Los resultados siguen siendo **con datos de prueba y supuestos**. Al medir el
 local y cargar las ventas reales, los números cambian; el código no.
 
+## Etapa 8: migración al plano real (en curso)
+
+El proyecto pasa de un layout de 8 zonas dibujado a mano a un **plano 6 × 12 m**
+con pasillos y un grafo de nodos (`data/plano_asis.json`). Ya no se camina en
+diagonal ni en línea recta: el cliente se mueve por los nodos y la distancia es
+el **camino más corto (Dijkstra)** sobre los pasillos del plano.
+
+- **Hecho:** grafo y Dijkstra en `src/sim/grafo.js`, con los dos casos
+  obligatorios del plano en `tests/grafo.test.js`: ENT→L3 = **3.50 m** y
+  ENT→B1 = **4.50 m**, más simetría ida/vuelta y alcance de todas las paradas.
+- **Pendiente:** usar el grafo en `recorrido.js`, cargar la asignación de
+  categorías por estante y migrar la vista 3D y las réplicas.
+
+La app y los resultados de abajo siguen siendo los del modelo anterior hasta
+terminar la migración. El layout viejo queda en `data/layout_asis.json`.
+
 ## Resultados actuales (con datos de prueba)
 
 ```
@@ -86,7 +102,7 @@ npm run build
 ## Estructura de carpetas
 
 ```
-data/         datos de entrada: layout AS-IS y canastas de compra
+data/         datos de entrada: plano con nodos, canastas y layouts
 docs/         notas, evidencias y resultados para el informe
   decisiones.md   por qué se tomó cada decisión y qué es supuesto
   defensa.md      qué decir de cada archivo en la defensa
@@ -105,7 +121,9 @@ index.html    página que carga el programa
 | Archivo | Qué hace |
 |---|---|
 | `src/sim/config.js` | Medidas del local, alto de estante, puntos fijos y parámetros de tiempo (velocidad y tiempo por categoría). |
+| `src/sim/grafo.js` | Grafo de pasillos del plano y camino más corto (Dijkstra). |
 | `src/sim/distancia.js` | Distancia Manhattan entre dos puntos y suma de los tramos de un recorrido. |
+| `data/plano_asis.json` | Plano 6 × 12 m: nodos, pasillos, estantes con su `nodo_parada` y cajas con sus nodos de pago. |
 | `src/sim/recorrido.js` | Recorrido de una canasta: entrada, categorías por cercanía, caja y salida. Devuelve orden, puntos, distancia y tiempo. |
 | `src/sim/rng.js` | Generador de números aleatorios con semilla (mulberry32). |
 | `src/sim/canastas.js` | Convierte el texto de `canastas.csv` en una lista de canastas. |
@@ -121,6 +139,7 @@ index.html    página que carga el programa
 | `src/view/clientes.js` | Cliente 3D, camino en L, ruta dibujada y animación. |
 | `src/view/panel.js` | Panel HTML con botones de escenario, métricas y compra en curso. |
 | `src/main.js` | Une las piezas y arranca el dibujo. |
+| `tests/grafo.test.js` | Pruebas del grafo y Dijkstra, incluidos los 3.50 m y 4.50 m calculados a mano. |
 | `tests/distancia.test.js` | Pruebas de distancia con casos calculados a mano. |
 | `tests/recorrido.test.js` | Pruebas de recorrido con un layout pequeño y números redondos. |
 | `tests/metricas.test.js` | Pruebas de promedio, desviación estándar y repetibilidad con la misma semilla. |
