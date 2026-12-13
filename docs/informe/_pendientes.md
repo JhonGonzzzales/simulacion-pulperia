@@ -7,16 +7,16 @@ es un recordatorio de lo que falta medir o confirmar.
 
 | # | Dato | Para qué sección | Estado |
 |---|---|---|---|
-| 1 | Largo y ancho del local (metros) | 2.1, 1.3, 3.3 | Falta: hoy hay un croquis aproximado de 6 × 12 m |
+| 1 | Largo y ancho del local (metros) | 2.1, 1.3, 3.3 | Falta: hoy hay un croquis actualizado de 6 × 13,1 m en L, sin cinta |
 | 2 | Ubicación exacta de la puerta y de las cajas | 2.1, 3.3 | Falta: el plano es aproximado |
-| 3 | Lista definitiva de categorías | 1.3, 3.1 | **Hecho:** 11 categorías reales del catálogo |
-| 4 | Posición actual de cada categoría (croquis) | 3.1, 3.3 | **Hecho:** AS-IS levantada; confirmar si T2 incluye congelados y si mascotas está en T3 |
-| 5 | Ventas reales (categorías por venta) | 3.1, 4 | Falta: hoy hay 45 ventas de prueba con las 11 categorías |
+| 3 | Lista definitiva de categorías | 1.3, 3.1 | **Hecho:** 11 categorías comerciales + pan como punto de venta |
+| 4 | Posición actual de cada categoría (croquis) | 3.1, 3.3 | **Parcial:** 23 estantes confirmados; faltan L4, L5 y R5. Confirmar T2 y mascotas |
+| 5 | Ventas reales (categorías por venta) | 3.1, 4 | **Parcial:** rotación real de 30 días; falta el detalle por ticket |
 | 6 | Ventas por día y clientes por hora | 1.1, 2.1 | Falta |
 | 7 | Velocidad de caminata medida con cronómetro | 3.3 | Falta: hoy es supuesto (1.0 m/s) |
 | 8 | Tiempo de tomar un producto (cronómetro) | 3.3 | Falta: hoy es supuesto (12 s) |
 | 9 | 10 a 15 recorridos reales medidos | 3.4 | Falta |
-| 10 | Observación de filas y de la caja usada | 2.3, 4 | Falta: hoy se paga en el nodo más cercano |
+| 10 | Observación de filas y de la caja usada | 2.3, 4 | Falta: hoy se paga en el nodo más cercano (P1/P1W/P2) |
 | 11 | Fotografías del local | Anexos | Falta |
 | 12 | Diagrama de flujo definitivo | 2.2 | **Hecho:** Figura 1 del Word; reemplazar si la carrera exige otro formato |
 | 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | **Hecho:** Figura A1 del Word y `docs/evidencias/etapa17_panel_ventana.png` |
@@ -26,7 +26,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | Sección | Qué falta |
 |---|---|
 | 3.4 Verificación y validación | La sección está escrita con la verificación interna; falta la tabla de 10 a 15 recorridos observados |
-| 4. Resultados y propuesta | Está escrita con AS-IS real; faltan ventas, tiempos medidos e intervalo de confianza |
+| 4. Resultados y propuesta | Está escrita con AS-IS real y rotación de 30 días; faltan tickets, tiempos medidos e intervalo de confianza |
 | 5. Conclusiones y recomendaciones | Está escrita como conclusión preliminar; debe revisarse cuando cambien los resultados |
 | Anexos | Faltan fotografías del local y una captura actualizada del simulador |
 
@@ -36,15 +36,15 @@ es un recordatorio de lo que falta medir o confirmar.
 |---|---|---|
 | 1.1 | `1_1_problema.md` | |
 | 1.2 | `1_2_objetivos.md` | |
-| 1.3 | `1_3_alcance.md` | Actualizada al plano, el grafo y Dijkstra |
-| 2.1 | `2_1_contexto.md` | |
+| 1.3 | `1_3_alcance.md` | Actualizada al plano en L, el grafo y Dijkstra |
+| 2.1 | `2_1_contexto.md` | Actualizada a 6 × 13,1 m |
 | 2.2 | `2_2_proceso.md` | Diagrama de texto actualizado; falta la imagen definitiva |
 | 2.3 | `2_3_problemas.md` | |
-| 3.1 | `3_1_datos.md` | Actualizada a 11 categorías y distribución estante → lista; ventas reales pendientes |
+| 3.1 | `3_1_datos.md` | Actualizada a 11 categorías + pan, plano en L y rotación real de 30 días |
 | 3.2 | `3_2_herramientas.md` | **Reemplaza la versión SimPy del Word** |
-| 3.3 | `3_3_modelo.md` | Reescrita con nodos, Dijkstra, distribución multestante y tres distancias |
-| 3.4 | `3_4_validacion.md` y Word | Verificación interna completa; validación externa pendiente |
-| 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real + TO-BE/canastas de prueba** |
+| 3.3 | `3_3_modelo.md` | Reescrita con 45 nodos, 28 pasillos, distribución multestante y pan separado |
+| 3.4 | `3_4_validacion.md` y Word | 41 pruebas y validación geométrica; validación externa pendiente |
+| 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real, rotación real y canastas calibradas** |
 | 5.1–5.2 | `5_conclusiones.md` y Word | Conclusiones y recomendaciones preliminares |
 | Referencias | `referencias.md` y Word | Fuentes verificables; falta ajustar al formato de la carrera |
 | Anexos | `anexos.md` y Word | Datos, figuras y pendiente de fotografías del local |
@@ -120,3 +120,28 @@ panel queda arriba y el editor abajo, sin superponerse.
 
 La captura de escritorio está en `docs/evidencias/etapa17_panel_ventana.png` y
 la de móvil en `docs/evidencias/etapa17_responsive.png`.
+
+## Actualización de la etapa 18 (plano corregido y rotación real)
+
+El plano se rehízo con el croquis actualizado: **6 × 13,1 m en forma de L, 26
+estantes, 45 nodos y 28 polilíneas**. La simulación usa un grafo nuevo y
+`tests/geometria.test.js` comprueba que ningún pasillo cruce muebles.
+
+La distribución AS-IS se completó solo con datos confirmados: los IDs que
+coinciden con el levantamiento anterior conservan su contenido, los estantes
+nuevos con nombre propio usan la asignación del autor y la antigua I5 se parte
+en I5A (abarrotes) e I5B (limpieza). **L4, L5 y R5 quedan libres** porque el
+autor no indicó qué tienen; no se les inventó una categoría.
+
+Se cargó la **rotación real de 30 días** (378 productos, 6.176 unidades, Bs
+43.502,30) y se generaron 45 canastas calibradas con esa rotación. Siguen siendo
+un **SUPUESTO**, porque no hay ventas por ticket: no se sabe qué se compró junto.
+
+Pendientes que no dependen del código:
+
+- Detalle de ventas por ticket (para canastas y afinidad reales).
+- Categorías de L4, L5 y R5.
+- Medición con cinta de la geometría y de la posición de puerta y cajas.
+- Velocidad y tiempo por categoría medidos con cronómetro.
+- 10 a 15 recorridos observados para la validación 3.4.
+- Fotografías del local.

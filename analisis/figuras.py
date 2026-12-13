@@ -26,6 +26,7 @@ FUENTE = "C:/Windows/Fonts/segoeui.ttf"
 FUENTE_NEGRITA = "C:/Windows/Fonts/segoeuib.ttf"
 
 COLORES = {
+    "pan": "#d9a441",
     "abarrotes": "#4e8c4a",
     "bebidas": "#3d7bd9",
     "lacteos": "#58a6b8",
@@ -40,6 +41,7 @@ COLORES = {
 }
 
 NOMBRES = {
+    "pan": "Pan casero",
     "abarrotes": "Abarrotes",
     "bebidas": "Bebidas",
     "lacteos": "Lácteos",
@@ -235,7 +237,8 @@ def generar_plano():
     )
     draw.text(
         (ancho / 2, 75),
-        "6 × 12 m · 17 estantes · distribución real (geometría aproximada)",
+        f"{ancho_m:g} × {largo_m:g} m · {len(plano['estantes'])} estantes · "
+        "distribución real (geometría aproximada)",
         font=fuente(19),
         fill="#5b6470",
         anchor="mm",
@@ -245,16 +248,54 @@ def generar_plano():
         return margen + x * escala
 
     def py(y):
-        # La entrada (y=0) queda abajo; el fondo (y=12) arriba.
+        # La entrada (y=0) queda abajo; el fondo queda arriba.
         return margen + 100 + (largo_m - y) * escala
 
-    # Piso y cuadrícula
-    piso = (px(0), py(largo_m), px(ancho_m), py(0))
-    draw.rectangle(piso, fill="#ffffff", outline="#1b1f24", width=3)
+    def dentro(x, y):
+        contorno = plano.get("contorno_m")
+        if not contorno:
+            return 0 <= x <= ancho_m and 0 <= y <= largo_m
+        adentro = False
+        for i in range(len(contorno)):
+            xi, yi = contorno[i]
+            xj, yj = contorno[i - 1]
+            cruza = (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi
+            if cruza:
+                adentro = not adentro
+        return adentro
+
+    # Piso con la forma real del local y cuadrícula recortada al contorno.
+    if plano.get("contorno_m"):
+        puntos = [(px(x), py(y)) for x, y in plano["contorno_m"]]
+        draw.polygon(puntos, fill="#ffffff")
+        draw.line(puntos + [puntos[0]], fill="#1b1f24", width=3)
+    else:
+        draw.rectangle(
+            (px(0), py(largo_m), px(ancho_m), py(0)),
+            fill="#ffffff",
+            outline="#1b1f24",
+            width=3,
+        )
+
+    paso = 0.05
     for i in range(1, int(ancho_m)):
-        draw.line((px(i), py(0), px(i), py(largo_m)), fill="#e3e0d8", width=1)
+        t = 0.0
+        while t <= largo_m:
+            if dentro(i, t):
+                inicio = t
+                while t <= largo_m and dentro(i, t):
+                    t += paso
+                draw.line((px(i), py(inicio), px(i), py(t)), fill="#e3e0d8", width=1)
+            t += paso
     for j in range(1, int(largo_m)):
-        draw.line((px(0), py(j), px(ancho_m), py(j)), fill="#e3e0d8", width=1)
+        t = 0.0
+        while t <= ancho_m:
+            if dentro(t, j):
+                inicio = t
+                while t <= ancho_m and dentro(t, j):
+                    t += paso
+                draw.line((px(inicio), py(j), px(t), py(j)), fill="#e3e0d8", width=1)
+            t += paso
 
     # Muro central
     muro = plano["muro_central"]
@@ -301,6 +342,21 @@ def generar_plano():
         )
         draw.text((tx, ty - th / 2 - 2), etiqueta, font=fnt, fill="#1b1f24", anchor="mm")
 
+    # Obstaculos (muebles que no venden, por ejemplo los casilleros)
+    for obstaculo in plano.get("obstaculos", []):
+        x0 = px(obstaculo["cx"] - obstaculo["ancho"] / 2)
+        x1 = px(obstaculo["cx"] + obstaculo["ancho"] / 2)
+        y0 = py(obstaculo["cy"] + obstaculo["prof"] / 2)
+        y1 = py(obstaculo["cy"] - obstaculo["prof"] / 2)
+        draw.rectangle((x0, y0, x1, y1), fill="#555b63", outline="#1b1f24", width=2)
+        draw.text(
+            ((x0 + x1) / 2, (y0 + y1) / 2 - 10),
+            obstaculo["id"],
+            font=fuente(10, True),
+            fill="#ffffff",
+            anchor="mm",
+        )
+
     # Cajas
     for caja in plano["cajas"]:
         x0 = px(caja["cx"] - caja["ancho"] / 2)
@@ -342,10 +398,26 @@ def generar_plano():
 
 
 def generar_comparacion():
+    # Los promedios se leen de docs/resultados.csv para que la figura no quede
+    # desactualizada si se vuelve a correr la simulacion.
+    import csv
+    from collections import defaultdict
+
+    distancias = defaultdict(list)
+    tiempos = defaultdict(list)
+    with open(RAIZ / "docs" / "resultados.csv", encoding="utf-8", newline="") as f:
+        for fila in csv.DictReader(f):
+            distancias[fila["escenario"]].append(float(fila["distancia_total_m"]))
+            tiempos[fila["escenario"]].append(float(fila["tiempo_s"]))
+
+    def promedio(valores):
+        return sum(valores) / len(valores) if valores else 0.0
+
+    colores = {"AS-IS": "#5b6470", "TO-BE A": "#2e7d32", "TO-BE B": "#d9822b"}
     escenarios = [
-        ("AS-IS", 17.31, 40.17, "#5b6470"),
-        ("TO-BE A", 13.23, 36.09, "#2e7d32"),
-        ("TO-BE B", 15.10, 37.96, "#d9822b"),
+        (nombre, promedio(distancias[nombre]), promedio(tiempos[nombre]), color)
+        for nombre, color in colores.items()
+        if distancias[nombre]
     ]
 
     ancho, alto = 1400, 900
@@ -417,12 +489,14 @@ def generar_comparacion():
             width=2,
         )
 
+    max_distancia = max(d for _, d, _, _ in escenarios) * 1.15
+    max_tiempo = max(t for _, _, t, _ in escenarios) * 1.15
     panel(
         60,
         "Distancia total promedio",
         [(n, d, c) for n, d, _, c in escenarios],
         "m",
-        20,
+        max_distancia,
         lambda c: c,
     )
     panel(
@@ -430,7 +504,7 @@ def generar_comparacion():
         "Tiempo promedio",
         [(n, t, c) for n, _, t, c in escenarios],
         "s",
-        45,
+        max_tiempo,
         lambda c: c,
     )
 

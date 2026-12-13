@@ -3,15 +3,18 @@
 ## Verificación interna
 
 La verificación comprueba que el programa haga lo que se diseñó. Se ejecutan
-**37 pruebas automáticas** con `node --test`. Incluyen:
+**41 pruebas automáticas** con `node --test`. Incluyen:
 
-- los dos casos obligatorios del plano: `ENT → L3 = 3.50 m` y
-  `ENT → B1 = 4.50 m`;
+- los dos casos calculados a mano para el plano nuevo: `ENT → L3 = 9,70 m` y
+  `ENT → PAN = 1,43 m`;
+- la validación geométrica de `tests/geometria.test.js`: ningún pasillo cruza
+  estantes, cajas, el muro ni los casilleros; cada parada tiene holgura; los
+  nodos están dentro del piso; los muebles no se superponen;
 - la ida y vuelta con la misma distancia;
 - el pago en el nodo más cercano;
 - una canasta vacía y una categoría repetida;
 - un estante con varias categorías y una categoría en varios estantes;
-- los tres archivos de distribución con las 11 categorías reales.
+- los tres archivos de distribución con las 11 categorías comerciales más `pan`.
 
 También se comprueba que `npm run build` compile el proyecto para producción.
 

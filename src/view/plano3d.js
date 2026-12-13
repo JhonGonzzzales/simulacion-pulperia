@@ -31,6 +31,10 @@ export function crearPlano3D(escena, plano, escenario) {
     );
   }
 
+  for (const obstaculo of plano.obstaculos ?? []) {
+    grupo.add(crearObstaculo(obstaculo));
+  }
+
   for (const caja of plano.cajas) {
     grupo.add(crearCaja(caja, plano));
   }
@@ -150,6 +154,37 @@ function textoDeEstante(id, categorias) {
   const nombres = categorias.map(nombreCategoria);
   if (nombres.length <= 2) return `${id} · ${nombres.join(' + ')}`;
   return `${id} · ${nombres.slice(0, 2).join(' + ')} +${nombres.length - 2}`;
+}
+
+// Mueble fijo que no vende productos (por ejemplo, los casilleros del
+// personal). Se dibuja gris oscuro para no confundirlo con un estante libre.
+function crearObstaculo(obstaculo) {
+  const grupo = new THREE.Group();
+  const alto = 1.8;
+
+  const malla = new THREE.Mesh(
+    new THREE.BoxGeometry(obstaculo.ancho, alto, obstaculo.prof),
+    new THREE.MeshStandardMaterial({ color: 0x555b63 })
+  );
+  malla.position.copy(
+    aPosicion3D({ x: obstaculo.cx, y: obstaculo.cy }, alto / 2)
+  );
+  grupo.add(malla);
+
+  const contorno = new THREE.LineSegments(
+    new THREE.EdgesGeometry(malla.geometry),
+    new THREE.LineBasicMaterial({ color: 0x2b2f34 })
+  );
+  contorno.position.copy(malla.position);
+  grupo.add(contorno);
+
+  const etiqueta = crearEtiqueta(obstaculo.id, 1.15, 0.28, '#d8d4cc');
+  etiqueta.position.copy(
+    aPosicion3D({ x: obstaculo.cx, y: obstaculo.cy }, alto + 0.3)
+  );
+  grupo.add(etiqueta);
+
+  return grupo;
 }
 
 // Caja o mostrador de pago, con una marca verde en cada nodo de pago.

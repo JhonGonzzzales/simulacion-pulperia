@@ -9,7 +9,7 @@ Qué decir de cada archivo, en lenguaje simple.
 > y, si cambio el dibujo, los resultados no cambian."
 
 **El modelo en una frase:**
-> "El local es un plano de 6 × 12 m con pasillos, estantes y dos cajas. El
+> "El local es un plano de 6 × 13,1 m en forma de L, con pasillos, 26 estantes y dos cajas. El
 > cliente entra, busca el estante más cercano que tenga alguna categoría de su
 > canasta, cubre todas las categorías de ese estante, paga en el nodo más
 > cercano y sale. Comparo la distribución real con dos reubicaciones usando las
@@ -21,8 +21,8 @@ Qué decir de cada archivo, en lenguaje simple.
 
 | Archivo | Qué decir |
 |---|---|
-| `data/plano_asis.json` | "Es la geometría del local: 31 nodos, 12 polilíneas de pasillo, 17 estantes o islas, el muro central, la entrada y las dos cajas. Está armado desde un croquis a mano, así que es aproximado." |
-| `data/asignacion_asis.json` | "Es la distribución real levantada en el local: cada estante con la lista de categorías que tiene. Un estante puede tener varias y Abarrotes ocupa 10 estantes." |
+| `data/plano_asis.json` | "Es la geometría del local: 45 nodos, 28 polilíneas de pasillo, 26 estantes o islas, el muro central, los casilleros, la entrada y las dos cajas. Está armado desde el croquis actualizado, así que es aproximado." |
+| `data/asignacion_asis.json` | "Es la distribución real confirmada: cada estante con la lista de categorías que tiene. Un estante puede tener varias y Abarrotes ocupa 10 estantes. L4, L5 y R5 quedan libres porque el autor no indicó su contenido." |
 | `data/asignacion_tobe_a.json` | "Alternativa A de prueba: las categorías más frecuentes cerca de la entrada, conservando el número de estantes por categoría." |
 | `data/asignacion_tobe_b.json` | "Alternativa B de prueba: las categorías que se compran juntas, próximas entre sí." |
 | `src/sim/grafo.js` | "Arma el grafo con los nodos y las polilíneas del plano, y calcula el camino más corto con Dijkstra. La distancia de cada arista es la longitud en metros; como todos los tramos son horizontales o verticales, coincide con la distancia Manhattan, pero ahora el camino no cruza muebles." |
@@ -38,7 +38,7 @@ Qué decir de cada archivo, en lenguaje simple.
 | `src/view/panel.js` | "Muestra los botones AS-IS / TO-BE A / TO-BE B, las métricas de las 30 réplicas y los datos de la compra que se está animando." |
 | `src/main.js` | "Es el director de orquesta: carga plano, canastas y asignación, arma el escenario, dibuja y encadena las compras." |
 | `scripts/comparar.js` | "Corre los tres escenarios con las mismas canastas y semillas, imprime la tabla y guarda los CSV de resultados, visitas y pagos." |
-| `tests/grafo.test.js`, `tests/ruta.test.js`, `tests/simulacion.test.js` | "Pruebas automáticas con `node --test`. Incluyen los dos casos obligatorios del plano (ENT→L3 = 3.50 m y ENT→B1 = 4.50 m), estantes con varias categorías y categorías en varios estantes." |
+| `tests/grafo.test.js`, `tests/geometria.test.js`, `tests/ruta.test.js`, `tests/simulacion.test.js` | "41 pruebas automáticas con `node --test`. Incluyen los casos calculados a mano (ENT→L3 = 9,70 m y ENT→PAN = 1,43 m), la validación de que ningún pasillo cruce muebles, estantes con varias categorías y categorías en varios estantes." |
 
 ## Informe en Word
 
@@ -65,10 +65,11 @@ Qué decir de cada archivo, en lenguaje simple.
 
 *¿Cómo sabes que el grafo está bien?*
 > "Porque hay dos distancias calculadas a mano que el programa debe reproducir:
-> de la entrada a la parada de L3 son 3.50 m y a la de B1 son 4.50 m. Están en
-> `tests/grafo.test.js` y se ejecutan en cada `npm test`. También se prueba que
-> el camino de ida y el de vuelta midan lo mismo y que todas las paradas sean
-> alcanzables."
+> de la entrada a la parada de L3 son 9,70 m y a la de PAN son 1,43 m. Están en
+> `tests/grafo.test.js` y se ejecutan en cada `npm test`. Además,
+> `tests/geometria.test.js` recorre cada tramo y falla si cruza un estante, una
+> caja, el muro o los casilleros. También se prueba que el camino de ida y el de
+> vuelta midan lo mismo y que todas las paradas sean alcanzables."
 
 *¿Por qué la vista 3D se ve desde la entrada?*
 > "Porque así la izquierda y la derecha coinciden con las de una persona que
@@ -77,7 +78,7 @@ Qué decir de cada archivo, en lenguaje simple.
 > se invierte al pasarlo a 3D para que x = 0 quede a la izquierda."
 
 *¿Se puede probar otra distribución sin editar archivos?*
-> "Sí. El botón Editar distribución abre un panel con los 17 estantes. Se arrastra
+> "Sí. El botón Editar distribución abre un panel con los 26 estantes. Se arrastra
 > una categoría a otro estante (o se toca origen y destino en móvil) y el sistema
 > recalcula la ruta, la distancia, el tiempo y el porcentaje de mejora en el
 > momento. También tiene Deshacer, Volver al AS-IS y Guardar propuesta en JSON."
@@ -95,9 +96,10 @@ Qué decir de cada archivo, en lenguaje simple.
 
 *¿Por qué el pago es el nodo más cercano y no una caja fija?*
 > "Porque el local tiene dos cajas y el cliente elige la que le queda a mano. Es
-> un supuesto, no una observación. La consecuencia es que P1 nunca se elige:
-> P1W y P2 siempre quedan más cerca de la última parada. Está declarado en el
-> informe y en `docs/decisiones.md`."
+> un supuesto, no una observación. En el plano corregido la mayoría paga en P1W
+> (72,1%) o P1 (26,7%), y P2 se usa poco (1,2%) porque el pasillo derecho está
+> bloqueado por la caja C2. Está declarado en el informe y en
+> `docs/decisiones.md`."
 
 *¿Qué pasa si dos categorías quedan en el mismo estante?*
 > "Se permite, porque en el local real pasa: L2 tiene bebidas, cigarrillos y
@@ -113,22 +115,22 @@ Qué decir de cada archivo, en lenguaje simple.
 > total, no se vería de dónde viene la mejora."
 
 *¿Por qué la mejora en tiempo es menor que la de distancia?*
-> "Porque el tiempo no es solo caminar. En el AS-IS, de 40.17 s por compra,
-> 17.31 s son recorrido y 22.86 s son el tiempo fijo de buscar y tomar los
-> productos (≈1.91 categorías × 12 s). Si la distancia baja 23.6%, el tiempo baja
-> 10.2%. Para bajar el tiempo de verdad hay que reducir también el tiempo de
+> "Porque el tiempo no es solo caminar. En el AS-IS, de 45,79 s por compra,
+> 21,42 s son recorrido y 24,37 s son el tiempo fijo de buscar y tomar los
+> productos (≈2,03 categorías × 12 s). Si la distancia baja 12,2%, el tiempo baja
+> 5,7%. Para bajar el tiempo de verdad hay que reducir también el tiempo de
 > búsqueda."
 
 *¿Cuál es la mejor alternativa?*
-> "Con los datos actuales, la TO-BE A: 13.23 m y 36.09 s contra 17.31 m y
-> 40.17 s del AS-IS, un 23.6% menos de distancia y un 10.2% menos de tiempo. La
-> TO-BE B también mejora, pero menos: 15.10 m y 37.96 s (12.7% y 5.5%)."
+> "Con los datos actuales, la TO-BE A: 18,81 m y 43,18 s contra 21,42 m y
+> 45,79 s del AS-IS, un 12,2% menos de distancia y un 5,7% menos de tiempo. La
+> TO-BE B también mejora, pero menos: 20,19 m y 44,56 s (5,7% y 2,7%)."
 
 *¿Cómo sabes que la mejora es por la distribución y no por el azar?*
 > "Porque los tres escenarios usan el mismo plano, las mismas canastas y las
 > mismas semillas. La única variable que cambia es el archivo de distribución.
-> Además, la diferencia entre AS-IS y TO-BE A (4.08 m) es casi cuatro veces la
-> desviación estándar entre réplicas (1.07 m en el AS-IS)."
+> Además, la diferencia entre AS-IS y TO-BE A (2,61 m) es más de tres veces la
+> desviación estándar entre réplicas (0,76 m en el AS-IS)."
 
 *¿Por qué no hay varios clientes caminando a la vez?*
 > "Porque el modelo simula compras independientes: no representa congestión ni
@@ -147,11 +149,12 @@ Qué decir de cada archivo, en lenguaje simple.
 > tabla. Con semilla, cualquiera repite los mismos números."
 
 *¿Estos números ya son los resultados del proyecto?*
-> "No del todo. La distribución AS-IS ya es la real del local. Pero las
-> canastas, la velocidad, el tiempo por categoría y las dos propuestas TO-BE
-> siguen siendo datos de prueba o supuestos. Sirven para verificar el método y
-> comparar las alternativas; los resultados definitivos salen cuando se carguen
-> las ventas reales y se midan los tiempos."
+> "No del todo. La distribución AS-IS ya es la real en 23 de los 26 estantes y la
+> rotación de 30 días también es real. Pero las canastas se calibraron con esa
+> rotación porque no hay ventas por ticket, y la velocidad, el tiempo por
+> categoría y las dos propuestas TO-BE siguen siendo supuestos. Sirven para
+> verificar el método y comparar las alternativas; los resultados definitivos
+> salen cuando se carguen las ventas por ticket y se midan los tiempos."
 
 *¿Por qué hay estantes que nunca se visitan?*
 > "Porque el modelo no distingue productos dentro de una categoría. Si Abarrotes
@@ -190,18 +193,20 @@ se usan en el informe.
 
 | Dato | Estado |
 |---|---|
-| Plano 6 × 12 m | Aproximado, desde croquis a mano |
-| Categorías | 11 reales (catálogo del negocio) |
-| Distribución AS-IS | Real (levantamiento del autor) |
+| Plano 6 × 13,1 m en L | Aproximado, desde el croquis actualizado |
+| Categorías | 11 comerciales + `pan` como punto de venta (catálogo real) |
+| Distribución AS-IS | Real en 23 estantes; L4, L5 y R5 libres |
+| Rotación de 30 días | Real (378 productos, 6.176 unidades) |
 | Distribuciones TO-BE | Propuestas de prueba (A y B) |
-| Canastas | 45 ventas de ejemplo (DATOS DE PRUEBA) |
-| Velocidad 1.0 m/s | Supuesto |
+| Canastas | 45 canastas calibradas con la rotación (SUPUESTO) |
+| Velocidad 1,0 m/s | Supuesto |
 | Tiempo 12 s por categoría | Supuesto |
 | Recorridos reales de validación | Pendientes (10 a 15) |
 
 **Pregunta probable:** *¿Qué falta para que el trabajo esté completo?*
-> "Cargar las ventas reales, medir la velocidad y el tiempo por categoría, y
-> medir 10 a 15 recorridos para validar. La distribución AS-IS ya está
-> levantada. El código ya está preparado: se cambian los archivos de `data/` y
-> se vuelve a correr `npm run comparar`. La lista completa está en
+> "Cargar las ventas **por ticket**, completar las categorías de L4, L5 y R5,
+> medir la velocidad y el tiempo por categoría, y medir 10 a 15 recorridos para
+> validar. La rotación y la distribución AS-IS ya están levantadas. El código ya
+> está preparado: se cambian los archivos de `data/` y se vuelve a correr
+> `npm run comparar`. La lista completa está en
 > `docs/informe/_pendientes.md`."

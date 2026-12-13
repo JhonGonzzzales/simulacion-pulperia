@@ -11,9 +11,9 @@ cigarrillos y mascotas.
 | Rubro | Abarrotes, bebidas, lácteos y helados, congelados, golosinas, snacks, cuidado personal, limpieza, hogar, cigarrillos y mascotas |
 | Personal en caja | 2 personas |
 | Tipo de clientes | Público general del barrio |
-| Tamaño del local | 6 × 12 m aproximados (croquis); falta medir con cinta |
+| Tamaño del local | 6 × 13,1 m aproximados, en forma de L (croquis actualizado); falta medir con cinta |
 | Horario de atención | [PENDIENTE: confirmar] |
-| Categorías en venta | 11 categorías definidas para el modelo |
+| Categorías en venta | 11 categorías comerciales definidas para el modelo, más el pan casero como punto de venta propio |
 
 ## Características relevantes para el modelo
 

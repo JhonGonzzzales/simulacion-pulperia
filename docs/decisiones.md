@@ -24,7 +24,8 @@ Se agrega una entrada por etapa, con fecha.
 ## Convención de coordenadas
 
 - `x` = ancho del local, de 0 a 6 m.
-- `y` = profundidad, de 0 (pared de la entrada) a 12 m (fondo).
+- `y` = profundidad, de 0 (pared de la entrada) a 13,1 m (fondo). El piso tiene
+  forma de L: el vestíbulo llega hasta `x = 2,58` e `y = 3,2`.
 - En Three.js la altura es el eje Y, así que la profundidad del modelo se dibuja
   sobre el eje **Z**. La conversión está en `src/view/local.js` (`aPosicion3D`).
 - La cámara mira el local **desde la entrada hacia el fondo**: la entrada queda
@@ -37,10 +38,10 @@ Se agrega una entrada por etapa, con fecha.
 
 | Dato | Valor usado | Dónde se cambia | Estado |
 |---|---|---|---|
-| Medidas del local | 6 × 12 m | `data/plano_asis.json` | APROXIMADO (croquis a mano) |
-| Posición de estantes, islas y cajas | ver plano | `data/plano_asis.json` | APROXIMADO (croquis a mano) |
-| Categorías del modelo | 11 categorías reales | `data/asignacion_*.json` | REAL (catálogo del negocio) |
-| Distribución AS-IS | 17 estantes, estante → lista | `data/asignacion_asis.json` | REAL (levantamiento del autor) |
+| Medidas del local | 6 × 13,1 m en L | `data/plano_asis.json` | APROXIMADO (croquis actualizado) |
+| Posición de estantes, islas y cajas | ver plano | `data/plano_asis.json` | APROXIMADO (croquis actualizado) |
+| Categorías del modelo | 11 comerciales + `pan` | `data/asignacion_*.json` | REAL (catálogo del negocio) |
+| Distribución AS-IS | 26 estantes; 23 con categoría y L4/L5/R5 libres | `data/asignacion_asis.json` | REAL en lo confirmado; L4/L5/R5 sin dato |
 | Distribuciones TO-BE | A y B | `data/asignacion_tobe_*.json` | DATOS DE PRUEBA |
 | Número de estantes por categoría | igual al AS-IS en los TO-BE | `data/asignacion_*.json` | SUPUESTO (para comparar solo la ubicación) |
 | Alto de estantería | 1.5 m | `src/sim/config.js` | SUPUESTO (solo visual) |
@@ -48,7 +49,7 @@ Se agrega una entrada por etapa, con fecha.
 | Tiempo fijo por categoría | 12 s | `src/sim/config.js` | SUPUESTO |
 | Regla de pago | nodo de pago más cercano | `src/sim/ruta.js` | SUPUESTO |
 | Estante usado por categoría | el más cercano; no distingue productos | `src/sim/ruta.js` | SUPUESTO / limitación |
-| Canastas de compra | 45 ventas de ejemplo con 11 categorías | `data/canastas.csv` | DATOS DE PRUEBA |
+| Canastas de compra | 45 canastas calibradas con la rotación de 30 días | `data/canastas.csv` | SUPUESTO (no hay tickets) |
 
 ---
 
@@ -339,4 +340,25 @@ y tiene Deshacer, Volver al AS-IS y Guardar propuesta. La captura quedó en
 posición, se minimizan/cierran y se adaptan a móvil sin superponerse. La captura
 de escritorio está en `docs/evidencias/etapa17_panel_ventana.png` y la de móvil
 en `docs/evidencias/etapa17_responsive.png`.
+
+## Etapa 18 — plano corregido, rotación real y canastas calibradas
+
+| Decisión | Por qué |
+|---|---|
+| Rehacer el plano con el croquis actualizado | El plano anterior era de 6 × 12 m y no tenía el vestíbulo en L, los 26 estantes ni los casilleros. El nuevo conserva el formato nodos/caminos para no cambiar la lógica. |
+| Autorizar los pasillos por el espacio libre | El autor pidió asignar los pasillos de forma coherente: cualquier piso libre es caminable salvo que esté ocupado por un estante, pared u obstáculo. Los pasillos van por el centro de cada corredor. |
+| Agregar `tests/geometria.test.js` | Un grafo puede ser alcanzable y a la vez cruzar una góndola. La prueba recorre cada tramo y falla si toca un mueble, si una parada no tiene holgura o si dos muebles se superponen. |
+| Completar la AS-IS solo con datos confirmados | Los IDs que coinciden con el levantamiento anterior conservan su contenido. Los estantes nuevos usan la asignación explícita del autor. L4, L5 y R5 quedan libres: no se inventan categorías. |
+| Partir la antigua I5 en I5A e I5B | El plano nuevo divide la misma góndola en dos mitades. La lista original era abarrotes + limpieza; la partición natural deja I5A abarrotes e I5B limpieza. |
+| Separar `pan` del resto de abarrotes en el modelo | El pan tiene su propio punto de venta en la entrada. Si quedara dentro de abarrotes, el estante del pan sería siempre el más cercano y el 95% de las compras de abarrotes iría allí. En la contabilidad sigue siendo abarrotes. |
+| Calibrar las canastas con la rotación real | No hay ventas por ticket, pero sí unidades vendidas por producto en 30 días. Se conservó el tamaño de las 45 canastas y se sorteó cada categoría con probabilidad proporcional a sus unidades. Es un SUPUESTO declarado. |
+| Usar la categoría de inventario para mapear productos | El inventario trae la columna `Categoria` para los 378 productos vendidos; 259 coinciden exacto y 119 se resolvieron con alias revisados a mano. El detalle queda en `data/productos_categoria.csv`. |
+| Rehacer TO-BE A con la rotación real | A acerca abarrotes (la categoría más frecuente después del pan) a L5/L4 y bebidas a I4/L3. Conserva el número de estantes por categoría del AS-IS para comparar solo la ubicación. |
+| Mantener TO-BE B aunque mejore menos | B agrupa por afinidad, pero deja abarrotes más lejos. Es un resultado válido: muestra que la afinidad no compensa la distancia cuando la categoría dominante se aleja. |
+| Prueba de sensibilidad sin pan | Como el pan pesa 67,6% de las unidades, se repitió la comparación sin él. A sigue mejorando 13,6% y B 6,6%: la conclusión no depende de una sola categoría. |
+
+**Resultado:** plano de 6 × 13,1 m en L, 26 estantes, 45 nodos y 28 polilíneas;
+AS-IS confirmada en 23 estantes; rotación real de 30 días; 45 canastas
+calibradas; AS-IS 21,42 m / 45,79 s; TO-BE A 18,81 m / 43,18 s (-12,2% / -5,7%);
+TO-BE B 20,19 m / 44,56 s (-5,7% / -2,7%).
 

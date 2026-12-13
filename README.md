@@ -9,7 +9,7 @@ recorrido de compra de los clientes de la Pulpería FDTEULP para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: etapas 1 a 17 completadas
+## Estado actual: etapas 1 a 18 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local.
 - **Etapa 2:** las zonas se leen de un JSON y se dibujan con etiqueta.
@@ -18,7 +18,8 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
 - **Etapa 5:** cliente animado en 3D siguiendo la ruta calculada.
 - **Etapa 6:** panel con métricas y botones de escenario.
 - **Etapa 7:** comparación de escenarios y exportación de `docs/resultados.csv`.
-- **Etapa 8:** plano real 6 × 12 m con grafo de pasillos y Dijkstra.
+- **Etapa 8:** plano real con grafo de pasillos y Dijkstra (corregido en la
+  etapa 18 a 6 × 13,1 m en L).
 - **Etapa 9:** asignación categoría → estante y ruta con distancias de compra,
   salida y total.
 - **Etapa 10:** vista 3D del plano nuevo, animación por nodos y panel con
@@ -40,20 +41,32 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   deshacer, volver al AS-IS y guardar la propuesta en JSON.
 - **Etapa 17:** panel y editor arrastrables, con minimizar/cerrar, posición
   recordada y diseño responsive para móvil.
+- **Etapa 18:** plano corregido con el croquis actualizado (**6 × 13,1 m** en
+  forma de L, **26 estantes**), grafo de pasillos nuevo, pruebas geométricas y
+  canastas calibradas con la **rotación real de 30 días**. El pan casero se
+  separa como categoría de recorrido porque tiene su propio punto de venta en
+  la entrada.
 
-La **distribución AS-IS ya es la del local**. Las **canastas**, la **velocidad**
-y el **tiempo por categoría** siguen siendo datos de prueba o supuestos, y la
-geometría viene de un croquis aproximado. Los TO-BE siguen marcados como
-`DATOS DE PRUEBA` hasta cargar las ventas reales.
+La **distribución AS-IS ya es la del local**, salvo L4, L5 y R5, que el autor
+todavía no asignó y se dejan libres. Las **canastas** se calibraron con las
+unidades vendidas en 30 días, pero **no hay ventas por ticket**: no se sabe qué
+productos se compraron juntos, así que la afinidad sigue siendo un supuesto. La
+**velocidad** y el **tiempo por categoría** también son supuestos. Los TO-BE
+siguen marcados como `DATOS DE PRUEBA`.
 
-## Etapas 8 a 14: modelo sobre el plano real
+## Etapas 8 a 18: modelo sobre el plano real
 
-El plano vive en `data/plano_asis.json` y trae el local de **6 × 12 m** con sus
-pasillos, estantes, muro central y dos cajas. El escenario ya no cambia el
-plano: cambia solo la **distribución** (`data/asignacion_*.json`).
+El plano vive en `data/plano_asis.json` y trae el local de **6 × 13,1 m** con
+forma de L: el vestíbulo llega hasta `y = 3,2` y el resto del local ocupa el
+rectángulo completo. Tiene **26 estantes**, muro central, casilleros y dos
+cajas. El escenario no cambia el plano: cambia solo la **distribución**
+(`data/asignacion_*.json`).
 
-- Grafo y camino más corto en `src/sim/grafo.js`, con los dos casos obligatorios
-  como tests: ENT→L3 = **3.50 m** y ENT→B1 = **4.50 m**.
+- Grafo y camino más corto en `src/sim/grafo.js`, con casos calculados a mano:
+  ENT→L3 = **9,70 m** y ENT→PAN = **1,43 m**.
+- `tests/geometria.test.js` comprueba que ningún pasillo cruce estantes, cajas,
+  el muro o los casilleros, que las paradas queden fuera de los muebles y que
+  las cajas y estantes no se superpongan.
 - Distribución en formato **estante → lista de categorías**. Un estante puede
   tener varias categorías (L2: bebidas, cigarrillos y snacks) y una categoría
   puede ocupar varios estantes (abarrotes está en 10).
@@ -71,36 +84,42 @@ plano: cambia solo la **distribución** (`data/asignacion_*.json`).
   este modelo. La sección 4 es un **borrador**; falta reemplazarla cuando se
   midan el local y las ventas reales.
 
-## Resultados actuales (AS-IS real + datos de prueba)
+## Resultados actuales (AS-IS real + canastas calibradas)
 
 Con las 30 réplicas del panel (semillas 1 a 30, 45 compras por réplica):
 
 | Escenario | Compra | Salida | Distancia | Desv. est. | Tiempo | Desv. est. | Mejora dist. | Mejora tiempo |
 |---|---|---|---|---|---|---|---|---|
-| AS-IS | 14.15 m | 3.16 m | 17.31 m | 1.07 m | 40.17 s | 2.09 s | — | — |
-| TO-BE A (rotación) | 9.89 m | 3.34 m | 13.23 m | 0.47 m | 36.09 s | 1.56 s | **23.6%** | **10.2%** |
-| TO-BE B (afinidad) | 11.94 m | 3.16 m | 15.10 m | 0.78 m | 37.96 s | 1.74 s | **12.7%** | **5.5%** |
+| AS-IS | 14.85 m | 6.57 m | 21.42 m | 0.76 m | 45.79 s | 1.92 s | — | — |
+| TO-BE A (rotación) | 12.24 m | 6.57 m | 18.81 m | 0.68 m | 43.18 s | 1.83 s | **12.2%** | **5.7%** |
+| TO-BE B (afinidad) | 13.62 m | 6.57 m | 20.19 m | 0.66 m | 44.56 s | 1.78 s | **5.7%** | **2.7%** |
 
-La AS-IS usa la distribución real; los TO-BE son propuestas de prueba. Las
-canastas, la velocidad y el tiempo por categoría siguen siendo datos de prueba o
-supuestos.
+La AS-IS usa la distribución real confirmada; los TO-BE son propuestas de
+prueba. Las canastas siguen la rotación real de 30 días, pero no son ventas por
+ticket; la velocidad y el tiempo por categoría siguen siendo supuestos.
 
-Visitas por estante en el AS-IS (sobre 1.350 compras): L2 464, I4 426, L3 349,
-T2 317, R4 306, I3 185, B1 126, T3 63 y R3 50. Varios estantes de abarrotes y
-bebidas quedan en 0 porque el cliente va al **estante más cercano** de cada
-categoría y el modelo no distingue productos dentro de una categoría. Pagos:
-P1 0, P1W 998 y P2 352; **P1 nunca se elige** porque siempre queda más lejos que
-los otros dos. Se deja como supuesto ("paga en el nodo más cercano") y está
-anotado en `docs/decisiones.md`.
+Visitas por estante en el AS-IS (sobre 1.350 compras): PAN 1.189 (88,1%),
+I4 610 (45,2%), L2 273 (20,2%), I5B 252 (18,7%), R3 105 (7,8%),
+GALLETAS 91 (6,7%), HELADOS 81 (6,0%), T3 36 (2,7%), SNACKS 36 (2,7%),
+T2 28 (2,1%), R4 25 (1,9%) y ELECTRO 16 (1,2%). Los demás estantes quedan en 0
+porque el cliente va al **estante más cercano** de cada categoría y el modelo no
+distingue productos dentro de una categoría. Pagos en el AS-IS: P1 360 (26,7%),
+P1W 974 (72,1%) y P2 16 (1,2%). Los tres escenarios dan casi los mismos pagos
+porque el último estante visitado queda en la misma zona.
 
 Los CSV completos están en `docs/resultados.csv`, `docs/visitas.csv`,
-`docs/visitas_categoria.csv` y `docs/pagos.csv`.
+`docs/visitas_categoria.csv` y `docs/pagos.csv`. La rotación real está en
+`docs/rotacion_categoria.csv` y el detalle producto → categoría en
+`data/productos_categoria.csv`.
 
-**Hallazgo:** en el AS-IS, caminar ocupa 17.31 s de los 40.17 s de una compra
-promedio (≈43%). El resto son los 12 s fijos por categoría (1.91 categorías en
-promedio). Por eso la mejora en tiempo (10.2%) es menor que la mejora en
-distancia (23.6%): reubicar categorías no reduce el tiempo de búsqueda del
-producto.
+**Hallazgo:** en el AS-IS, caminar ocupa 21,42 s de los 45,79 s de una compra
+promedio (≈47%). El resto son los 12 s fijos por categoría (2,03 categorías en
+promedio). Por eso la mejora en tiempo (5,7%) es menor que la mejora en
+distancia (12,2%): reubicar categorías no reduce el tiempo de búsqueda del
+producto. TO-BE A gana porque acerca **abarrotes** (la categoría más frecuente
+después del pan) de I4 a L5; TO-BE B gana menos porque, al agrupar por afinidad,
+deja abarrotes más lejos. Una prueba de sensibilidad sin pan mantiene el orden:
+A mejora 13,6% y B 6,6% en distancia.
 
 ## Cómo ejecutarlo
 
@@ -199,21 +218,27 @@ index.html    página que carga el programa
 | `src/sim/rng.js` | Generador de números aleatorios con semilla (mulberry32). |
 | `src/sim/canastas.js` | Convierte el texto de `canastas.csv` en una lista de canastas. |
 | `src/sim/metricas.js` | Promedio y desviación estándar muestral. |
-| `data/plano_asis.json` | Plano 6 × 12 m: nodos, pasillos, estantes con su `nodo_parada` y cajas con sus nodos de pago. |
-| `data/asignacion_asis.json` | **AS-IS real:** estante → categorías del levantamiento en el local. |
-| `data/asignacion_tobe_a.json` | **DATOS DE PRUEBA:** TO-BE A, categorías más frecuentes cerca de la entrada. |
+| `data/plano_asis.json` | Plano 6 × 13,1 m en L: 45 nodos, 28 polilíneas, 26 estantes con su `nodo_parada`, muro, casilleros y cajas con sus nodos de pago. |
+| `data/asignacion_asis.json` | **AS-IS real confirmado:** estante → categorías del levantamiento. L4, L5 y R5 quedan libres porque el autor no indicó su contenido. |
+| `data/asignacion_tobe_a.json` | **DATOS DE PRUEBA:** TO-BE A, categorías de mayor rotación cerca de la entrada. |
 | `data/asignacion_tobe_b.json` | **DATOS DE PRUEBA:** TO-BE B, categorías que se compran juntas, próximas. |
-| `data/canastas.csv` | Ventas de ejemplo con las 11 categorías (**DATOS DE PRUEBA**): una fila por categoría de cada venta. |
+| `data/canastas.csv` | 45 canastas (**SUPUESTO**) calibradas con la rotación real de 30 días; no son ventas por ticket. |
+| `data/productos_categoria.csv` | Los 378 productos vendidos, su categoría de negocio y su categoría de modelo (auditoría del cruce). |
+| `docs/rotacion_categoria.csv` | Unidades y monto vendidos por categoría en los últimos 30 días. |
+| `layout_asis.json` | Croquis fuente del local corregido: contorno, muro, estantes, cajas y puerta, antes de agregar nodos y pasillos. |
+| `asignacion_asis.json` | Asignación explícita del autor, con `null` donde todavía no confirmó el contenido. Se usa para completar la AS-IS sin inventar. |
+| `plano_asis.png` | Imagen del plano corregido (6 × 13,1 m) usada como referencia visual. |
 | `src/view/escena.js` | Escena, cámara, luces, renderer y bucle de dibujo. |
 | `src/view/local.js` | Dibuja el piso y la cuadrícula de 1 m del plano. |
 | `src/view/plano3d.js` | Dibuja pasillos, muro, estantes (con una o varias categorías), cajas, nodos de pago y entrada. |
 | `src/view/clientes.js` | Cliente 3D, camino por nodos, ruta dibujada y animación. |
-| `src/view/nombres.js` | Nombres con acentos para mostrar las 11 categorías. |
+| `src/view/nombres.js` | Nombres con acentos para mostrar las categorías (11 rubros + pan). |
 | `src/view/colores.js` | Colores de las categorías para el 3D y el editor. |
 | `src/view/editor.js` | Editor de distribución: arrastrar categorías, deshacer, volver al AS-IS y guardar JSON. |
 | `src/view/panel.js` | Panel HTML con botones de escenario, métricas y compra en curso. |
 | `src/main.js` | Une las piezas y arranca el dibujo. |
-| `tests/grafo.test.js` | Pruebas del grafo y Dijkstra, incluidos los 3.50 m y 4.50 m calculados a mano. |
+| `tests/grafo.test.js` | Pruebas del grafo y Dijkstra, incluidos los 9,70 m y 1,43 m calculados a mano. |
+| `tests/geometria.test.js` | Comprueba que los pasillos no crucen muebles, que las paradas tengan holgura y que cajas y estantes no se superpongan. |
 | `tests/ruta.test.js` | Pruebas de la ruta: estantes con varias categorías, categorías en varios estantes y los tres archivos reales. |
 | `tests/simulacion.test.js` | Pruebas de réplicas y resumen: repetibilidad, pagos, visitas por estante y por categoría. |
 | `tests/metricas.test.js` | Pruebas de promedio y desviación estándar. |
@@ -221,6 +246,8 @@ index.html    página que carga el programa
 | `scripts/replicas.js` | Réplicas del AS-IS y `docs/resultados_asis.csv`. |
 | `scripts/comparar.js` | Comparación de los tres escenarios y CSV de resultados, visitas y pagos. |
 | `scripts/lib/escenarios.js` | Carga compartida: plano, canastas, grafo y distribuciones. |
+| `analisis/rotacion.py` | Cruza ventas e inventario, deja `data/productos_categoria.csv` y `docs/rotacion_categoria.csv`. |
+| `analisis/canastas_rotacion.py` | Genera las 45 canastas de prueba con la frecuencia de la rotación real. |
 | `analisis/figuras.py` | Genera el diagrama de flujo, el plano AS-IS y el gráfico de comparación con Pillow. |
 | `analisis/actualizar_word.py` | Regenera el Word desde el borrador, conservando portada e índice. |
 | `Proyecto_Final_Borrador_actualizado.docx` | Informe final con secciones 1 a 5, referencias y anexos. |
@@ -238,15 +265,18 @@ cambia es la distribución de categorías, en `data/asignacion_*.json`:
 {
   "escenario": "TO-BE A: rotación",
   "estantes": {
-    "L3": ["abarrotes", "bebidas"],
-    "B1": ["abarrotes", "lacteos", "congelados"],
-    "L2": ["abarrotes", "bebidas", "snacks"]
+    "L5": ["abarrotes"],
+    "I4": ["abarrotes", "bebidas", "snacks"],
+    "T2": ["lacteos", "congelados"],
+    "PAN": ["pan"]
   }
 }
 ```
 
-- Cada clave es el `id` de un estante del plano (`L1`…`T3`, `I1A`…`B1`) y cada
-  valor es la **lista de categorías** que tiene ese estante.
+- Cada clave es el `id` de un estante del plano (`T1`…`T3`, `L1`…`L5`,
+  `R1`…`R5`, `I1A`…`I5B`, `CARNES`, `ELECTRO`, `SNACKS`, `GALLETAS`,
+  `HELADOS`, `PAN`) y cada valor es la **lista de categorías** que tiene ese
+  estante.
 - Un estante puede tener **varias categorías** y una categoría puede estar en
   **varios estantes**. Es lo que pasa en el local real.
 - La app rechaza estantes inexistentes, listas vacías y categorías repetidas
@@ -259,23 +289,30 @@ cambia es la distribución de categorías, en `data/asignacion_*.json`:
 
 Están listados en `docs/decisiones.md`:
 
-- Medidas y ubicación de estantes, islas y cajas: salen de un croquis a mano
-  (**no a escala**), no de una medición con cinta.
-- La distribución **AS-IS es real** (levantamiento del autor), pero quedan dudas
-  menores: si T2 incluye congelados y si los 2 productos de mascotas están
-  exactamente en T3.
-- Las distribuciones **TO-BE A y B son DATOS DE PRUEBA**: se armaron con una
-  frecuencia supuesta y con afinidades de las canastas de prueba, no con ventas
-  reales.
-- Velocidad de caminata: 1.0 m/s.
+- Medidas y ubicación de estantes, islas y cajas: salen del croquis actualizado,
+  que tampoco es una medición con cinta. El largo de 13,1 m es la escala que
+  resulta de fijar el ancho en 6 m.
+- La distribución **AS-IS es real** en los estantes que el autor confirmó. L4,
+  L5 y R5 están en el plano pero **sin categoría asignada**: se dejan libres y
+  no se les inventa contenido. Quedan dudas menores sobre T2 y mascotas.
+- El **pan casero** es abarrotes en la contabilidad, pero el modelo lo separa
+  como categoría `pan` porque tiene su propio punto de venta en la entrada. Si
+  se dejara dentro de abarrotes, todas las compras de abarrotes irían al
+  estante del pan.
+- Las distribuciones **TO-BE A y B son DATOS DE PRUEBA**. A usa la rotación real
+  de 30 días; B usa afinidades supuestas porque no hay ventas por ticket.
+- Las **canastas** se calibraron con las unidades vendidas en 30 días. Es un
+  **SUPUESTO**: no se sabe qué categorías se compraron juntas. La prueba de
+  sensibilidad sin pan mantiene el orden de los escenarios.
+- Velocidad de caminata: 1,0 m/s.
 - Tiempo fijo por categoría: 12 s.
 - El cliente paga en el nodo de pago más cercano y no se modelan filas ni cajas
   cerradas.
 - El cliente va al **estante más cercano** de cada categoría; no distingue
   productos dentro de una categoría ni recorre los demás estantes de abarrotes.
 
-`data/canastas.csv` está marcado como **DATOS DE PRUEBA** y debe reemplazarse
-por las ventas reales.
+`data/canastas.csv` está marcado como **SUPUESTO** y debe reemplazarse por las
+ventas por ticket cuando el sistema las entregue.
 
 ## Cómo se calcula el recorrido y el tiempo
 
@@ -294,10 +331,10 @@ distancia total     = compra + salida
 tiempo              = distancia total / velocidad + (n° categorías cubiertas × 12 s)
 ```
 
-Ejemplo con la distribución AS-IS y la canasta «Golosinas y galletas, Snacks»:
-el estante L3 tiene las dos categorías, así que el cliente hace **una sola
-parada** (3.50 m), paga en P1W y sale. Compra 4.10 m + salida 2.90 m =
-**7.00 m**, **31.00 s** (7 s de caminata + 2 × 12 s de búsqueda).
+Ejemplo con la distribución AS-IS y la canasta «Limpieza, Pan, Snacks»:
+el cliente va a PAN (1,43 m), luego a SNACKS y después a I5B; paga en P1 y sale.
+Compra 14,51 m + salida 6,74 m = **21,25 m**, **57,25 s** (21,25 s de caminata
++ 3 × 12 s de búsqueda). Se puede reproducir con `node scripts/recorrido_ejemplo.js`.
 
 ## La animación 3D
 
@@ -331,7 +368,7 @@ reajusta si cambia el tamaño de la ventana.
 
 ### Editor de distribución
 
-El botón **Editar distribución** abre una ventana a la derecha con los 17
+El botón **Editar distribución** abre una ventana a la derecha con los 26
 estantes y sus categorías.
 
 - En escritorio, se **arrastra** una categoría de un estante a otro.
@@ -364,7 +401,7 @@ animan en secuencia.
 ## Convención de coordenadas
 
 - `x` = ancho del local (0 a 6).
-- `y` = profundidad, desde la entrada hacia el fondo (0 a 12).
+- `y` = profundidad, desde la entrada hacia el fondo (0 a 13,1).
 
 En Three.js la altura es el eje Y, así que la profundidad del modelo se dibuja
 sobre el eje Z (`src/view/local.js`, función `aPosicion3D`). La cámara mira el
@@ -375,8 +412,11 @@ pantalla, `x = 6` a la derecha y la entrada queda adelante, abajo.
 
 ## Qué sigue
 
-1. **Datos reales de demanda:** cargar las ventas por ticket, medir la velocidad
-   y el tiempo por categoría, y validar con 10 a 15 recorridos observados.
-2. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
+1. **Datos reales de demanda:** cargar las ventas **por ticket** (ya se tiene la
+   rotación por producto), medir la velocidad y el tiempo por categoría, y
+   validar con 10 a 15 recorridos observados.
+2. **Completar el levantamiento:** categorías de L4, L5 y R5, medidas con cinta,
+   posición exacta de puerta y cajas, y observación de filas y nodos de pago.
+3. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
    tabla comparativa, boxplots e intervalos de confianza desde
    `docs/resultados.csv`.

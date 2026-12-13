@@ -12,12 +12,15 @@ quedó.
 
 ## 2. Categorías de alta rotación lejos de la entrada o de la caja
 
-Las categorías que más se venden (por ejemplo bebidas y snacks) deberían estar
-cerca del punto donde el cliente entra y donde paga. Si están al fondo, cada
-compra incluye un desplazamiento que se repite muchas veces al día.
+Las categorías que más se venden deberían estar cerca del punto donde el cliente
+entra y donde paga. Si están al fondo, cada compra incluye un desplazamiento que
+se repite muchas veces al día.
 
-[PENDIENTE: confirmar con las ventas reales cuáles son las categorías de mayor
-rotación.]
+La rotación de 30 días confirmó el problema: el pan casero concentra el 67,6% de
+las unidades vendidas y abarrotes el 14,5%, seguidos por bebidas (5,8%),
+congelados (3,8%), cuidado personal (2,9%), golosinas (2,2%) y limpieza (2,1%).
+El pan tiene su propio punto de venta en la entrada, pero el resto de abarrotes,
+que es la categoría con más espacio, está repartido hacia el fondo del local.
 
 ## 3. Categorías que se compran juntas, separadas en el local
 
@@ -27,7 +30,9 @@ obliga a cruzar el local en cada venta. Agruparlas reduciría el recorrido sin
 cambiar el tamaño del local.
 
 [PENDIENTE: calcular la frecuencia con que aparecen juntas cada par de
-categorías, a partir de las ventas reales.]
+categorías a partir de las ventas **por ticket**. Hoy solo se tiene la rotación
+por producto, que dice cuánto se vende de cada categoría, pero no qué se compró
+junto.]
 
 ## Problema descartado: la espera en caja
 

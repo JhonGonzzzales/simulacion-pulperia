@@ -178,9 +178,12 @@ test('la distribucion debe traer el objeto estantes', () => {
   assert.throws(() => crearEscenario(plano, {}), /objeto "estantes"/);
 });
 
-// Los tres archivos de distribucion deben cubrir las mismas 11 categorias
-// reales y producir rutas alcanzables para cada una.
+// Los tres archivos de distribucion deben cubrir las mismas categorias del
+// modelo y producir rutas alcanzables para cada una. Son 11 categorias
+// comerciales + "pan", que se separa solo para el recorrido porque tiene su
+// punto de venta propio en la entrada (contablemente sigue siendo abarrotes).
 const CATEGORIAS = [
+  'pan',
   'abarrotes',
   'bebidas',
   'lacteos',
@@ -205,7 +208,7 @@ const archivos = [
 ];
 
 for (const archivo of archivos) {
-  test(`plano real + ${archivo}: las 11 categorias tienen ruta`, () => {
+  test(`plano real + ${archivo}: las 12 categorias tienen ruta`, () => {
     const datos = JSON.parse(
       readFileSync(new URL(`../data/${archivo}`, import.meta.url), 'utf8')
     );
@@ -255,10 +258,28 @@ test('la distribucion AS-IS conserva los estantes reales del levantamiento', () 
     'cigarrillos',
     'snacks',
   ]);
-  // Congelados va con carnes frias y lacteos; mascotas con abarrotes.
+  // Congelados va con carnes y helados; mascotas con abarrotes.
   assert.ok(real.paradas.get('T2').categorias.includes('congelados'));
+  assert.ok(real.paradas.get('CARNES').categorias.includes('congelados'));
+  assert.ok(real.paradas.get('HELADOS').categorias.includes('congelados'));
   assert.ok(real.paradas.get('T3').categorias.includes('mascotas'));
+  // El pan casero se contabiliza en abarrotes, pero el recorrido lo separa
+  // porque tiene su punto de venta propio en la entrada.
+  assert.deepEqual(real.paradas.get('PAN').categorias, ['pan']);
+  // Hogar queda en ELECTRO (antes B1).
+  assert.deepEqual(real.paradas.get('ELECTRO').categorias, ['hogar']);
+  // I5 era un solo estante con abarrotes y limpieza; el plano nuevo lo parte
+  // en I5A (abarrotes) e I5B (limpieza).
+  assert.deepEqual(real.paradas.get('I5A').categorias, ['abarrotes']);
+  assert.deepEqual(real.paradas.get('I5B').categorias, ['limpieza']);
   // Una categoria en varios estantes: abarrotes ocupa 10 y bebidas 3.
   assert.equal(real.estantesPorCategoria.get('abarrotes').length, 10);
   assert.equal(real.estantesPorCategoria.get('bebidas').length, 3);
+  // El pan tiene un solo punto de venta.
+  assert.deepEqual(real.estantesPorCategoria.get('pan'), ['PAN']);
+  // L4, L5 y R5 existen en el plano pero el autor no indico su contenido:
+  // se dejan libres y no se les inventa una categoria.
+  for (const libre of ['L4', 'L5', 'R5']) {
+    assert.equal(real.paradas.has(libre), false, `${libre} deberia quedar libre`);
+  }
 });

@@ -44,7 +44,7 @@ export function crearGrafo(plano) {
 }
 
 // Dijkstra clasico: en cada paso toma el nodo pendiente de menor distancia
-// acumulada. Con 31 nodos alcanza y sobra; no hace falta cola de prioridad.
+// acumulada. Con 45 nodos alcanza y sobra; no hace falta cola de prioridad.
 // Devuelve { distancia, camino }:
 //   camino = ids desde el origen hasta el destino, por ejemplo
 //            ["ENT", "B_E", "S_I"].

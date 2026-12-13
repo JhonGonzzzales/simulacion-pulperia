@@ -1,0 +1,44 @@
+{
+  "_nota": "AS-IS provisional desde un croquis a mano mas preciso. Unidades: metros. Origen (0,0) = esquina inferior izquierda del vestibulo; x hacia la derecha, y hacia el fondo. N = +y, S = -y, E = +x, W = -x. Escala tomada asumiendo ancho del local = 6 m (largo resultante = 13.1 m). TODO es aproximado: corregir con medidas reales. Las categorias estan en data/asignacion_asis.json.",
+  "contorno_m": [[0, 0], [0, 13.1], [6.0, 13.1], [6.0, 3.2], [2.58, 3.2], [2.58, 0]],
+  "_nota_contorno": "Poligono del espacio transitable (forma de L). El borde y=0 del vestibulo es la entrada (abierto).",
+  "entrada": {"x": 1.5, "y": 0.0, "nota": "supuesto: centro del vestibulo; verificar"},
+  "puerta_vidrio": {"y": 1.17, "x_min": 0.0, "x_max": 2.58, "nota": "puerta de vidrio; se asume abierta y no bloquea el paso"},
+  "parametros_recorrido": {"celda_m": 0.1, "vecinos": 8, "distancia_parada_m": 0.4, "cortar_esquinas": false},
+  "muro_central": {"x_min": 2.3, "x_max": 3.97, "y_min": 9.97, "y_max": 10.01},
+  "estantes": [
+    {"id": "T1", "cx": 1.48, "cy": 12.87, "ancho_x": 1.66, "alto_y": 0.5, "acceso": ["S"], "zona": "fila superior"},
+    {"id": "T2", "cx": 3.14, "cy": 12.87, "ancho_x": 1.66, "alto_y": 0.5, "acceso": ["S"], "zona": "fila superior"},
+    {"id": "T3", "cx": 4.76, "cy": 12.87, "ancho_x": 1.57, "alto_y": 0.5, "acceso": ["S"], "zona": "fila superior"},
+    {"id": "I1A", "cx": 2.855, "cy": 11.43, "ancho_x": 0.55, "alto_y": 0.83, "acceso": ["W"], "zona": "isla superior, par pegado"},
+    {"id": "I1B", "cx": 3.38, "cy": 11.43, "ancho_x": 0.5, "alto_y": 0.83, "acceso": ["E"], "zona": "isla superior, par pegado"},
+    {"id": "I2", "cx": 3.135, "cy": 10.22, "ancho_x": 1.67, "alto_y": 0.42, "acceso": ["N"], "zona": "sobre el muro central"},
+    {"id": "I3", "cx": 3.135, "cy": 9.76, "ancho_x": 1.67, "alto_y": 0.42, "acceso": ["S"], "zona": "bajo el muro central"},
+    {"id": "I4", "cx": 2.45, "cy": 8.06, "ancho_x": 0.4, "alto_y": 1.42, "acceso": ["W", "E"], "zona": "estante vertical suelto"},
+    {"id": "CARNES", "cx": 2.51, "cy": 6.23, "ancho_x": 1.38, "alto_y": 0.52, "acceso": ["N"], "zona": "carnes congeladas"},
+    {"id": "ELECTRO", "cx": 4.57, "cy": 3.55, "ancho_x": 2.69, "alto_y": 0.46, "acceso": ["N"], "zona": "electrodomesticos"},
+    {"id": "SNACKS", "cx": 0.225, "cy": 2.95, "ancho_x": 0.41, "alto_y": 0.61, "acceso": ["E"], "zona": "vestibulo"},
+    {"id": "GALLETAS", "cx": 0.235, "cy": 2.06, "ancho_x": 0.45, "alto_y": 0.8, "acceso": ["E"], "zona": "vestibulo"},
+    {"id": "HELADOS", "cx": 2.305, "cy": 2.03, "ancho_x": 0.43, "alto_y": 0.86, "acceso": ["W"], "zona": "vestibulo"},
+    {"id": "PAN", "cx": 0.155, "cy": 0.54, "ancho_x": 0.31, "alto_y": 1.08, "acceso": ["E"], "zona": "entrada, pan casero"},
+    {"id": "L1", "cx": 0.3, "cy": 12.02, "ancho_x": 0.6, "alto_y": 1.2, "acceso": ["E"], "zona": "columna izquierda"},
+    {"id": "L2", "cx": 0.3, "cy": 10.695, "ancho_x": 0.6, "alto_y": 1.45, "acceso": ["E"], "zona": "columna izquierda"},
+    {"id": "L3", "cx": 0.3, "cy": 9.4, "ancho_x": 0.6, "alto_y": 1.14, "acceso": ["E"], "zona": "columna izquierda"},
+    {"id": "L4", "cx": 0.3, "cy": 8.125, "ancho_x": 0.6, "alto_y": 1.41, "acceso": ["E"], "zona": "columna izquierda"},
+    {"id": "L5", "cx": 0.3, "cy": 6.635, "ancho_x": 0.6, "alto_y": 1.57, "acceso": ["E"], "zona": "columna izquierda"},
+    {"id": "R1", "cx": 5.75, "cy": 12.035, "ancho_x": 0.5, "alto_y": 1.17, "acceso": ["W"], "zona": "columna derecha"},
+    {"id": "R2", "cx": 5.75, "cy": 10.71, "ancho_x": 0.5, "alto_y": 1.48, "acceso": ["W"], "zona": "columna derecha"},
+    {"id": "R3", "cx": 5.75, "cy": 9.295, "ancho_x": 0.5, "alto_y": 1.35, "acceso": ["W"], "zona": "columna derecha"},
+    {"id": "R4", "cx": 5.75, "cy": 7.955, "ancho_x": 0.5, "alto_y": 1.33, "acceso": ["W"], "zona": "columna derecha"},
+    {"id": "R5", "cx": 5.75, "cy": 6.58, "ancho_x": 0.5, "alto_y": 1.42, "acceso": ["W"], "zona": "columna derecha"},
+    {"id": "I5A", "cx": 4.045, "cy": 8.21, "ancho_x": 0.59, "alto_y": 1.16, "acceso": ["W", "E"], "zona": "estante vertical largo, mitad superior"},
+    {"id": "I5B", "cx": 4.045, "cy": 7.015, "ancho_x": 0.59, "alto_y": 1.23, "acceso": ["W", "E"], "zona": "estante vertical largo, mitad inferior"}
+  ],
+  "cajas": [
+    {"id": "C1", "cx": 2.485, "cy": 5.41, "ancho_x": 1.43, "alto_y": 0.92, "lados_pago": ["S", "W"]},
+    {"id": "C2", "cx": 5.02, "cy": 5.4, "ancho_x": 1.88, "alto_y": 0.9, "lados_pago": ["S"]}
+  ],
+  "obstaculos": [
+    {"id": "CASILLEROS", "cx": 0.27, "cy": 4.12, "ancho_x": 0.54, "alto_y": 1.11, "nota": "por confirmar: lockers para guardar cosas (no es estante de productos)"}
+  ]
+}

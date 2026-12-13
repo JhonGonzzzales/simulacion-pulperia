@@ -9,7 +9,7 @@ import {
   largoTramo,
 } from '../src/sim/grafo.js';
 
-// Plano real del local (6 x 12 m) con sus nodos y pasillos.
+// Plano real del local (6 x 13.1 m, en forma de L) con sus nodos y pasillos.
 const plano = JSON.parse(
   readFileSync(new URL('../data/plano_asis.json', import.meta.url), 'utf8')
 );
@@ -23,24 +23,27 @@ function casiIgual(obtenido, esperado) {
   );
 }
 
-test('ENT -> L3 son 3.50 m (caso obligatorio del plano)', () => {
-  // A mano: 1.6 (ENT->B_E) + 0.6 + 0.7 + 0.6 = 3.5
+test('ENT -> L3 son 9.70 m (caso del plano corregido)', () => {
+  // A mano, por el pasillo izquierdo:
+  // 0.35 (ENT->EV) + 0.55 (EV->E0) + 0.19 (E0->E1) + 1.49 (E1->E2)
+  // + 0.92 (E2->E3) + 1.70 (E3->E4) + 0.76 (E4->E5) + 1.43 (E5->E6)
+  // + 1.22 (E6->E7) + 1.09 (E7->E8) = 9.70
   const r = caminoMasCorto(plano, 'ENT', paradaDe(plano, 'L3'));
-  casiIgual(r.distancia, 3.5);
+  casiIgual(r.distancia, 9.7);
   assert.equal(r.camino[0], 'ENT');
   assert.equal(r.camino.at(-1), paradaDe(plano, 'L3'));
 });
 
-test('ENT -> B1 son 4.50 m (caso obligatorio del plano)', () => {
-  // A mano: 1.6 + 0.6 + 1.7 + 0.6 = 4.5
-  const r = caminoMasCorto(plano, 'ENT', paradaDe(plano, 'B1'));
-  casiIgual(r.distancia, 4.5);
-  assert.deepEqual(r.camino, ['ENT', 'B_E', 'P1', 'P2', 'N_B1']);
+test('ENT -> PAN son 1.43 m (caso del plano corregido)', () => {
+  // A mano: 0.35 + 0.55 + 0.19 + 0.34 = 1.43. El pan esta en la entrada.
+  const r = caminoMasCorto(plano, 'ENT', paradaDe(plano, 'PAN'));
+  casiIgual(r.distancia, 1.43);
+  assert.deepEqual(r.camino, ['ENT', 'EV', 'E0', 'E1', 'N_PAN']);
 });
 
 test('la distancia de ida y de vuelta es la misma', () => {
-  const ida = caminoMasCorto(plano, 'ENT', 'N_B1');
-  const vuelta = caminoMasCorto(plano, 'N_B1', 'ENT');
+  const ida = caminoMasCorto(plano, 'ENT', 'N_TC3');
+  const vuelta = caminoMasCorto(plano, 'N_TC3', 'ENT');
   casiIgual(vuelta.distancia, ida.distancia);
   assert.deepEqual([...vuelta.camino].reverse(), ida.camino);
 });

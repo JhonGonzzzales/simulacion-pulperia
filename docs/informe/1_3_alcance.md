@@ -3,12 +3,15 @@
 ## Qué incluye el modelo
 
 - El local se representa con un **plano en metros, visto desde arriba**, de
-  **6 m de ancho × 12 m de largo**. El plano está en `data/plano_asis.json` y
-  describe la geometría: nodos, pasillos, estantes, muro central y cajas.
-- Se modelan **11 categorías reales de productos** (abarrotes, bebidas, lácteos
-  y helados, congelados, golosinas y galletas, snacks, cuidado personal,
+  **6 m de ancho × 13,1 m de largo** y forma de **L**. El plano está en
+  `data/plano_asis.json` y describe la geometría: nodos, pasillos, 26 estantes,
+  muro central, casilleros y cajas.
+- Se modelan **11 categorías comerciales de productos** (abarrotes, bebidas,
+  lácteos y helados, congelados, golosinas y galletas, snacks, cuidado personal,
   limpieza del hogar, hogar y varios, cigarrillos y mascotas), no productos
-  individuales.
+  individuales. El **pan casero** se separa como categoría de recorrido porque
+  tiene su propio punto de venta en la entrada; en la contabilidad sigue siendo
+  abarrotes.
 - La distribución se guarda como **estante → lista de categorías**. Un estante
   puede tener varias categorías y una categoría puede ocupar varios estantes,
   como en el local real. Cada estante tiene un **nodo de parada** en el pasillo.
@@ -45,24 +48,28 @@
 
 ## Limitaciones declaradas
 
-- **Geometría aproximada:** el plano se armó a partir de un croquis a mano que
-  no está a escala. Las medidas y la posición de los estantes deben confirmarse
-  con cinta métrica antes de usar los números como resultado del local.
-- **Distribución AS-IS real, pero con dudas menores:** el levantamiento del autor
-  ubicó las categorías en los 17 estantes. Queda confirmar si T2 incluye los
+- **Geometría aproximada:** el plano se armó a partir del croquis actualizado,
+  que tampoco está medido con cinta. El largo de 13,1 m es la escala que resulta
+  de fijar el ancho en 6 m. Las medidas y la posición de los estantes deben
+  confirmarse antes de usar los números como resultado del local.
+- **Distribución AS-IS real, pero incompleta:** el levantamiento confirmó 23 de
+  los 26 estantes. L4, L5 y R5 están en el plano pero no tienen categoría
+  asignada; no se les inventa contenido. Queda confirmar si T2 incluye los
   congelados y si los 2 productos de mascotas están exactamente en T3.
 - **TO-BE de prueba:** las alternativas A y B son propuestas (**DATOS DE
-  PRUEBA**) armadas con una frecuencia supuesta y con afinidades de las canastas
-  de prueba, no con ventas reales.
-- **Canastas de prueba:** mientras no se obtengan las ventas reales, el archivo
-  de canastas es un ejemplo con las 11 categorías y está marcado como tal.
+  PRUEBA**). A usa la rotación real de 30 días; B usa afinidades supuestas porque
+  no hay ventas por ticket.
+- **Canastas calibradas, no reales:** no hay detalle por ticket, así que las 45
+  canastas se generaron con la rotación real y están marcadas como **SUPUESTO**.
+  No se sabe qué categorías se compraron juntas.
 - **Regla de pago:** el cliente paga en el nodo de pago más cercano de cualquier
-  caja. En el plano actual eso hace que `P1` nunca se elija, porque `P1W` y `P2`
-  siempre quedan más cerca de la última parada. Se deja como supuesto explícito.
+  caja. En el plano actual `P2` se usa poco porque el pasillo derecho está
+  bloqueado por la caja C2; `P1` y `P1W` concentran la mayoría de los pagos. Se
+  deja como supuesto explícito.
 - **Velocidad y tiempo por categoría:** 1.0 m/s y 12 s son supuestos hasta
   medirlos con cronómetro.
 - **Un cliente a la vez:** el modelo no representa filas, congestión ni la
   interacción entre varias personas dentro del local.
 
-[PENDIENTE: medir el local con cinta métrica y validar el modelo con 10 a 15
-recorridos observados.]
+[PENDIENTE: medir el local con cinta métrica, completar L4/L5/R5, cargar las
+ventas por ticket y validar el modelo con 10 a 15 recorridos observados.]

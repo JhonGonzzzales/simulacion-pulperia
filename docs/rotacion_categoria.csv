@@ -1,0 +1,14 @@
+categoria_negocio,categoria_modelo,unidades,porcentaje_unidades,vendido_bs,porcentaje_bs,productos
+abarrotes,pan,4175,67.6004,3340.00,7.6778,1
+abarrotes,abarrotes,897,14.5240,21625.70,49.7116,157
+bebidas,bebidas,357,5.7804,4747.60,10.9134,49
+cuidado_personal,cuidado_personal,179,2.8983,3635.00,8.3559,55
+lacteos,congelados,150,2.4288,1132.00,2.6022,17
+golosinas,golosinas,134,2.1697,2697.70,6.2013,24
+limpieza,limpieza,129,2.0887,3099.20,7.1242,39
+congelados,congelados,84,1.3601,1539.00,3.5377,12
+lacteos,lacteos,29,0.4696,737.00,1.6942,5
+snacks,snacks,24,0.3886,249.00,0.5724,6
+hogar,hogar,14,0.2267,539.80,1.2409,9
+mascotas,mascotas,2,0.0324,113.30,0.2604,2
+cigarrillos,cigarrillos,2,0.0324,47.00,0.1080,2

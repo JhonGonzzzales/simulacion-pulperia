@@ -3,6 +3,7 @@
 // embellecen para el panel y las etiquetas del 3D.
 
 const NOMBRES = {
+  pan: 'Pan casero',
   abarrotes: 'Abarrotes',
   bebidas: 'Bebidas',
   lacteos: 'Lácteos y helados',

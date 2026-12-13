@@ -2,6 +2,7 @@
 // La simulacion no los usa: son solo para la vista.
 
 const COLORES = {
+  pan: 0xd9a441,
   abarrotes: 0x4e8c4a,
   bebidas: 0x3d7bd9,
   lacteos: 0x58a6b8,
