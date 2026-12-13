@@ -13,8 +13,12 @@ import { nombreCategoria } from './view/nombres.js';
 import { parsearCanastas } from './sim/canastas.js';
 import { crearGrafo } from './sim/grafo.js';
 import { crearEscenario } from './sim/escenario.js';
-import { calcularRuta } from './sim/ruta.js';
 import { correrReplicas, resumirReplicas } from './sim/simulacion.js';
+import {
+  VELOCIDAD_CAMINATA,
+  NUM_REPLICAS,
+  SEMILLA_BASE,
+} from './sim/config.js';
 
 // Escenarios disponibles. Solo cambia el archivo de distribucion: el plano, el
 // codigo de simulacion y el de dibujo son los mismos para todos.
@@ -61,13 +65,32 @@ const estado = {
   generacion: 0, // cambia al cambiar de escenario, para cortar animaciones viejas
   baseAsis: resumenAsis, // metricas del AS-IS original, para calcular el % de mejora
   historial: [], // distribuciones anteriores para el boton Deshacer
+  reproduciendo: false, // la simulacion arranca en pausa
+  compraTerminada: false,
+  velocidad: 2, // multiplicador visual de la caminata (no cambia el modelo)
+  temporizador: null,
+  ruta: null,
+  replicas: [], // los 30 dias simulados con sus compras y canastas
+  replica: 0, // dia que se esta mirando
+  totalPorReplica: 0,
 };
 
 const panel = crearPanel(
   ESCENARIOS,
   (id) => cambiarEscenario(id),
-  () => alternarEditor()
+  () => alternarEditor(),
+  {
+    alReproducir: reproducir,
+    alPausar: pausar,
+    alAnterior: compraAnterior,
+    alSiguiente: compraSiguiente,
+    alElegirCompra: irACompra,
+    alElegirReplica: irAReplica,
+    alCambiarVelocidad: cambiarVelocidad,
+  }
 );
+panel.configurarReplicas(NUM_REPLICAS, SEMILLA_BASE);
+panel.configurarCompras(canastas.length);
 
 const editor = crearEditor({
   plano,
@@ -115,11 +138,20 @@ function aplicarDistribucion(
   estado.grupoPlano = crearPlano3D(escena, plano, escenario);
   estado.lineaRuta = null;
   estado.indiceCompra = 0;
+  estado.compraTerminada = false;
+  pausar({ actualizarPanel: false });
 
   panel.marcarActivo(id === 'custom' ? null : id);
 
   const replicas = correrReplicas(canastas, escenario, grafo);
   const resumen = resumirReplicas(replicas, escenario);
+
+  // La interfaz reproduce las mismas compras que resumio el modelo: cada
+  // replica trae sus 45 canastas y la ruta ya calculada.
+  estado.replicas = replicas;
+  estado.replica = 0;
+  estado.totalPorReplica = replicas[0]?.compras.length ?? 0;
+  panel.configurarCompras(estado.totalPorReplica);
 
   // El AS-IS original es la base contra la que se mide la mejora. Si el usuario
   // edita la distribucion, la base no se sobreescribe.
@@ -135,42 +167,256 @@ function aplicarDistribucion(
   panel.mostrarMetricas(resumen, nombre, mejora);
   editor.actualizar(estado.distribucion);
 
-  iniciarCompra(generacion);
+  iniciarCompra(generacion, 0);
 }
 
-// Anima UNA compra. Cuando termina, empieza la siguiente (no se muestran
-// varios clientes a la vez: el modelo simula compras independientes).
-function iniciarCompra(generacion) {
-  if (generacion !== estado.generacion) return;
+// Promedios de un dia simulado, para mostrarlos junto a la compra elegida.
+function resumenDia(dia) {
+  const compras = dia.compras;
+  if (compras.length === 0) {
+    return { distanciaPromedio: 0, tiempoPromedio: 0, compras: 0 };
+  }
+  let distancia = 0;
+  let tiempo = 0;
+  for (const compra of compras) {
+    distancia += compra.distanciaTotal;
+    tiempo += compra.tiempo;
+  }
+  return {
+    distanciaPromedio: distancia / compras.length,
+    tiempoPromedio: tiempo / compras.length,
+    compras: compras.length,
+  };
+}
 
-  const canasta = canastas[estado.indiceCompra % canastas.length];
-  const ruta = calcularRuta(canasta, estado.escenario, grafo);
-  const puntos = construirCamino(ruta.camino, plano);
+// Anima UNA compra de un dia simulado. La compra ya viene calculada por el
+// modelo: aca solo se dibuja. Cuando termina, se queda quieto hasta que el
+// usuario reproduce la siguiente o la elige en la linea de tiempo.
+function iniciarCompra(
+  generacion,
+  indice = estado.indiceCompra,
+  replica = estado.replica
+) {
+  if (generacion !== estado.generacion) return;
+  if (estado.replicas.length === 0) return;
+
+  if (estado.temporizador !== null) {
+    clearTimeout(estado.temporizador);
+    estado.temporizador = null;
+  }
+
+  const totalReplicas = estado.replicas.length;
+  estado.replica =
+    ((replica % totalReplicas) + totalReplicas) % totalReplicas;
+  const dia = estado.replicas[estado.replica];
+  const total = dia.compras.length;
+  if (total === 0) return;
+
+  estado.totalPorReplica = total;
+  estado.indiceCompra = ((indice % total) + total) % total;
+
+  const compra = dia.compras[estado.indiceCompra];
+  const canasta = compra.canasta ?? canastas[estado.indiceCompra];
+  const puntos = construirCamino(compra.camino, plano);
+
+  estado.ruta = compra;
+  estado.compraTerminada = false;
 
   if (estado.lineaRuta) escena.remove(estado.lineaRuta);
   estado.lineaRuta = dibujarRuta(escena, puntos);
 
   panel.mostrarCompra({
-    numero: (estado.indiceCompra % canastas.length) + 1,
-    total: canastas.length,
+    numero: estado.indiceCompra + 1,
+    total,
     nombres: canasta.map(nombreCategoria),
-    distancia: ruta.distanciaTotal,
-    compra: ruta.distanciaCompra,
-    salida: ruta.distanciaSalida,
-    pago: ruta.nodoPago,
-    tiempo: ruta.tiempo,
-    paradas: ruta.paradas.length,
-    categorias: ruta.orden.length,
+    distancia: compra.distanciaTotal,
+    compra: compra.distanciaCompra,
+    salida: compra.distanciaSalida,
+    pago: compra.nodoPago,
+    tiempo: compra.tiempo,
+    paradas: compra.paradas.length,
+    categorias: compra.orden.length,
+    recorrido: compra.paradas.map((parada) => ({
+      estante: parada.estante,
+      categorias: parada.cubiertas.map(nombreCategoria),
+    })),
+    replica: estado.replica,
+    totalReplicas,
+    semilla: dia.semilla,
+  });
+
+  panel.mostrarResumenReplica(resumenDia(dia));
+  panel.actualizarReproductor({
+    indice: estado.indiceCompra,
+    total,
+    reproduciendo: estado.reproduciendo,
+    terminada: false,
+    replica: estado.replica,
+    totalReplicas,
+    semilla: dia.semilla,
   });
 
   estado.animar = crearAnimador(cliente, puntos, {
-    pausas: ruta.indicesParadas,
+    velocidad: VELOCIDAD_CAMINATA * estado.velocidad,
+    pausas: compra.indicesParadas,
     alTerminar: () => {
-      estado.indiceCompra += 1;
-      setTimeout(() => iniciarCompra(generacion), 700);
+      estado.compraTerminada = true;
+      panel.actualizarReproductor({
+        indice: estado.indiceCompra,
+        total,
+        reproduciendo: estado.reproduciendo,
+        terminada: true,
+        replica: estado.replica,
+        totalReplicas,
+        semilla: dia.semilla,
+      });
+
+      if (!estado.reproduciendo) return;
+
+      estado.temporizador = setTimeout(() => {
+        estado.temporizador = null;
+        if (generacion === estado.generacion && estado.reproduciendo) {
+          siguienteCompra();
+        }
+      }, 900);
     },
   });
 }
+
+// Reproduce desde el punto donde esta o, si la compra ya termino, pasa a la
+// siguiente. La pausa solo detiene el dibujo: las metricas del modelo no cambian.
+function reproducir() {
+  if (!estado.escenario) return;
+
+  if (estado.compraTerminada) {
+    estado.reproduciendo = true;
+    siguienteCompra();
+    return;
+  }
+
+  estado.reproduciendo = true;
+  const dia = estado.replicas[estado.replica];
+  panel.actualizarReproductor({
+    indice: estado.indiceCompra,
+    total: estado.totalPorReplica,
+    reproduciendo: true,
+    terminada: false,
+    replica: estado.replica,
+    totalReplicas: estado.replicas.length,
+    semilla: dia?.semilla,
+  });
+}
+
+function pausar({ actualizarPanel = true } = {}) {
+  estado.reproduciendo = false;
+  if (estado.temporizador !== null) {
+    clearTimeout(estado.temporizador);
+    estado.temporizador = null;
+  }
+  if (actualizarPanel && estado.escenario) {
+    const dia = estado.replicas[estado.replica];
+    panel.actualizarReproductor({
+      indice: estado.indiceCompra,
+      total: estado.totalPorReplica || canastas.length,
+      reproduciendo: false,
+      terminada: estado.compraTerminada,
+      replica: estado.replica,
+      totalReplicas: estado.replicas.length,
+      semilla: dia?.semilla,
+    });
+  }
+}
+
+// Pasa a la compra siguiente. Al terminar un dia, sigue con el primero del
+// dia siguiente; asi la reproduccion continua como en un videojuego.
+function siguienteCompra() {
+  if (!estado.escenario || estado.replicas.length === 0) return;
+  if (estado.indiceCompra + 1 < estado.totalPorReplica) {
+    iniciarCompra(
+      estado.generacion,
+      estado.indiceCompra + 1,
+      estado.replica
+    );
+    return;
+  }
+  iniciarCompra(estado.generacion, 0, estado.replica + 1);
+}
+
+function anteriorCompra() {
+  if (!estado.escenario || estado.replicas.length === 0) return;
+  if (estado.indiceCompra > 0) {
+    iniciarCompra(
+      estado.generacion,
+      estado.indiceCompra - 1,
+      estado.replica
+    );
+    return;
+  }
+  iniciarCompra(
+    estado.generacion,
+    estado.totalPorReplica - 1,
+    estado.replica - 1
+  );
+}
+
+function compraSiguiente() {
+  siguienteCompra();
+}
+
+function compraAnterior() {
+  anteriorCompra();
+}
+
+// Salta a una compra de la linea de tiempo. Conserva el estado de reproduccion:
+// si estaba pausado, queda pausado; si estaba corriendo, arranca de nuevo.
+function irACompra(indice) {
+  if (!estado.escenario) return;
+  iniciarCompra(estado.generacion, indice, estado.replica);
+}
+
+// Cambia de dia. Queda en pausa para poder mirar los datos con calma.
+function irAReplica(indice) {
+  if (!estado.escenario) return;
+  pausar({ actualizarPanel: false });
+  iniciarCompra(estado.generacion, 0, indice);
+}
+
+function cambiarVelocidad(valor) {
+  estado.velocidad = valor;
+  if (!estado.escenario) return;
+  // La velocidad es solo visual; se reinicia la compra actual para aplicarla.
+  iniciarCompra(estado.generacion, estado.indiceCompra, estado.replica);
+}
+
+// Atajos de teclado, como en un reproductor de video: espacio pausa y las
+// flechas recorren las compras. Se ignoran cuando el foco esta en un control.
+window.addEventListener('keydown', (evento) => {
+  const activo = document.activeElement;
+  const enControl =
+    activo &&
+    ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(activo.tagName);
+  if (enControl) return;
+
+  if (evento.code === 'Space') {
+    evento.preventDefault();
+    if (estado.reproduciendo) pausar();
+    else reproducir();
+    return;
+  }
+
+  if (evento.key === 'ArrowRight') {
+    evento.preventDefault();
+    pausar({ actualizarPanel: false });
+    siguienteCompra();
+    return;
+  }
+
+  if (evento.key === 'ArrowLeft') {
+    evento.preventDefault();
+    pausar({ actualizarPanel: false });
+    anteriorCompra();
+  }
+});
 
 // Mueve UNA categoria de un estante a otro. No mueve muebles: conserva el
 // numero total de apariciones de la categoria y solo cambia su ubicacion.
@@ -258,7 +504,9 @@ function clonar(objeto) {
   return JSON.parse(JSON.stringify(objeto));
 }
 
-// El bucle de dibujo llama a la animacion de la compra en curso.
-iniciar((delta) => estado.animar(delta));
+// El bucle de dibujo solo avanza la animacion cuando el usuario reproduce.
+iniciar((delta) => {
+  if (estado.reproduciendo) estado.animar(delta);
+});
 
 aplicarDistribucion(datosAsis, { id: 'asis', nombre: 'AS-IS' });

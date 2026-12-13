@@ -25,7 +25,9 @@ export function correrReplicas(canastas, escenario, grafo, opciones = {}) {
 
     for (let j = 0; j < comprasPorReplica; j++) {
       const canasta = elegirAlAzar(rng, canastas);
-      compras.push(calcularRuta(canasta, escenario, grafo));
+      // Se guarda la canasta elegida junto con la ruta para que la interfaz
+      // pueda mostrar y repetir exactamente la compra que salio en cada dia.
+      compras.push({ ...calcularRuta(canasta, escenario, grafo), canasta });
     }
 
     replicas.push({ semilla, compras });

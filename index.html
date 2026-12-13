@@ -199,6 +199,139 @@
         color: #ffffff;
       }
 
+      /* Reproductor de compras: pausa, avance, retroceso y velocidad. */
+      .panel .reproductor {
+        margin: 0 0 12px;
+        padding: 9px 10px 10px;
+        border: 1px solid #333a44;
+        border-radius: 8px;
+        background: #1b2027;
+      }
+
+      .reproductor-cabecera {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: #9aa4b0;
+        font-size: 11px;
+      }
+
+      .estado-reproductor.reproduciendo {
+        color: #7ed957;
+        font-weight: 600;
+      }
+
+      .controles {
+        display: flex;
+        gap: 6px;
+        margin: 7px 0;
+      }
+
+      .controles button {
+        flex: 1;
+        padding: 5px 6px;
+        font-size: 15px;
+        line-height: 1.1;
+      }
+
+      .controles button.principal {
+        background: #2f6fb5;
+        border-color: #2f6fb5;
+        color: #ffffff;
+      }
+
+      .linea-tiempo {
+        width: 100%;
+        margin: 2px 0 6px;
+        accent-color: #2f6fb5;
+        cursor: pointer;
+      }
+
+      .panel .velocidad {
+        align-items: center;
+      }
+
+      .selector-velocidad,
+      .selector-replica {
+        padding: 2px 5px;
+        border: 1px solid #3a414b;
+        border-radius: 5px;
+        background: #232931;
+        color: #cfd6df;
+        font-size: 11px;
+        cursor: pointer;
+      }
+
+      .panel .replica {
+        align-items: center;
+        margin: 6px 0 2px;
+      }
+
+      .selector-replica {
+        max-width: 168px;
+      }
+
+      .selector-replica:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+
+      .replica-resumen {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: #7d8794;
+        font-size: 10px;
+        font-variant-numeric: tabular-nums;
+        margin-bottom: 2px;
+      }
+
+      .ayuda-teclado {
+        margin-top: 7px;
+        color: #6b7280;
+        font-size: 10px;
+        text-align: center;
+      }
+
+      .panel .ruta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        align-items: center;
+        margin: 4px 0 8px;
+      }
+
+      .nodo-ruta {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2px 7px;
+        border: 1px solid #3a414b;
+        border-radius: 8px;
+        background: #232931;
+        color: #e8e8e8;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .nodo-ruta small {
+        color: #9aa4b0;
+        font-size: 9px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+
+      .nodo-ruta.pago {
+        border-color: #ffc107;
+        color: #ffc107;
+      }
+
+      .flecha {
+        color: #6b7280;
+        font-size: 10px;
+      }
+
       /* Editor de distribucion: ventana a la derecha del plano. */
       .editor {
         position: fixed;
@@ -410,7 +543,7 @@
           left: 8px;
           right: 8px;
           width: auto;
-          max-height: 38vh;
+          max-height: 44vh;
           overflow: hidden;
         }
 

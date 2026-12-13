@@ -35,8 +35,8 @@ Qué decir de cada archivo, en lenguaje simple.
 | `src/sim/metricas.js` | "Promedio y desviación estándar muestral." |
 | `src/view/plano3d.js` | "Dibuja el piso, la red de pasillos, los estantes con su etiqueta (`id · categorías`), el muro, las cajas y la entrada. Un estante con varias categorías resume la lista en el cartel." |
 | `src/view/clientes.js` | "Dibuja el cliente, la ruta como línea amarilla y lo anima nodo a nodo por el camino que calculó `src/sim`. Hace una pausa en cada parada." |
-| `src/view/panel.js` | "Muestra los botones AS-IS / TO-BE A / TO-BE B, las métricas de las 30 réplicas y los datos de la compra que se está animando." |
-| `src/main.js` | "Es el director de orquesta: carga plano, canastas y asignación, arma el escenario, dibuja y encadena las compras." |
+| `src/view/panel.js` | "Es el reproductor: botones AS-IS / TO-BE A / TO-BE B, métricas de las 30 réplicas, selector de réplica, línea de tiempo de 45 compras, velocidad y datos de la compra elegida." |
+| `src/main.js` | "Es el director de orquesta: carga plano, canastas y asignación, arma el escenario, dibuja y maneja el reproductor. La simulación arranca en pausa y solo avanza cuando el usuario la reproduce." |
 | `scripts/comparar.js` | "Corre los tres escenarios con las mismas canastas y semillas, imprime la tabla y guarda los CSV de resultados, visitas y pagos." |
 | `tests/grafo.test.js`, `tests/geometria.test.js`, `tests/ruta.test.js`, `tests/simulacion.test.js` | "41 pruebas automáticas con `node --test`. Incluyen los casos calculados a mano (ENT→L3 = 9,70 m y ENT→PAN = 1,43 m), la validación de que ningún pasillo cruce muebles, estantes con varias categorías y categorías en varios estantes." |
 
@@ -88,6 +88,19 @@ Qué decir de cada archivo, en lenguaje simple.
 > o touch. La posición se guarda, se limita al tamaño de la pantalla y el panel
 > se puede minimizar o cerrar. En móvil, el panel queda arriba y el editor abajo,
 > cada uno con su propio scroll."
+
+*¿La simulación corre sola?*
+> "No. Arranca en pausa: el cliente espera en la entrada. El usuario elige la
+> réplica (día) y la compra en la línea de tiempo, y decide cuándo reproducirla.
+> Puede avanzar, retroceder, cambiar la velocidad visual (1× a 8×) o usar
+> `Espacio`, `←` y `→`. Así se pueden leer la canasta, la ruta y los tiempos sin
+> que la animación salte a la compra siguiente."
+
+*¿Qué significa cada réplica?*
+> "Es un día simulado de 45 compras con una semilla distinta, de la 1 a la 30.
+> La interfaz reproduce exactamente las mismas compras que el modelo promedia:
+> no inventa una compra aparte. El selector permite comparar un día bueno con
+> uno malo y ver el promedio de ese día junto al promedio general."
 
 *¿Por qué el cliente va a la parada más cercana y no a la más lejana primero?*
 > "Porque representa el comportamiento real: uno va tomando lo que le queda más

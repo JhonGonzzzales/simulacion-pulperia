@@ -362,3 +362,20 @@ AS-IS confirmada en 23 estantes; rotación real de 30 días; 45 canastas
 calibradas; AS-IS 21,42 m / 45,79 s; TO-BE A 18,81 m / 43,18 s (-12,2% / -5,7%);
 TO-BE B 20,19 m / 44,56 s (-5,7% / -2,7%).
 
+## Etapa 19 — reproductor interactivo (pausa, réplicas y línea de tiempo)
+
+| Decisión | Por qué |
+|---|---|
+| Arrancar **en pausa** | Antes la animación empezaba sola y pasaba de una compra a otra; el usuario no podía leer los datos. Ahora el cliente espera en la entrada hasta que se pulsa Reproducir. |
+| Reproducir las mismas compras que resume el modelo | `correrReplicas` guarda la canasta elegida junto con la ruta. La interfaz no inventa una compra distinta: muestra exactamente la que usa el promedio. |
+| Selector de réplica (día) | El usuario pidió "elegir yo la simulación". Cada réplica tiene su semilla y sus 45 compras; el selector permite comparar días. |
+| Línea de tiempo de 45 compras | Permite saltar a una compra concreta sin esperar a que terminen las anteriores. |
+| Velocidad visual 1×/2×/4×/8× | Acelera solo el dibujo. Los tiempos del informe siguen saliendo de `distancia / 1 m/s + 12 s por categoría`. |
+| Atajos `Espacio`, `←`, `→` | Hacen la navegación más parecida a un reproductor de video o a un videojuego. Se desactivan cuando el foco está en un control para no romper el editor. |
+| Continuar con el día siguiente al terminar una réplica | La reproducción no se detiene en la compra 45; sigue con la réplica siguiente, como una partida continua. |
+| Mostrar el promedio del día elegido | El promedio general puede ocultar días buenos y malos. Ver el promedio de la réplica ayuda a explicar la variabilidad. |
+
+**Resultado:** la aplicación arranca pausada, permite elegir réplica y compra,
+reproducir, avanzar, retroceder y cambiar la velocidad. El panel muestra la
+canasta, la ruta completa, los promedios del día y los datos de la compra.
+

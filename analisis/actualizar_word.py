@@ -11,6 +11,7 @@ Uso:
 
 from __future__ import annotations
 
+import csv
 import shutil
 from pathlib import Path
 
@@ -26,6 +27,24 @@ ORIGINAL = RAIZ / "Proyecto_Final_Borrador.docx"
 RESPALDO = RAIZ / "Proyecto_Final_Borrador_original.docx"
 ACTUALIZADO = RAIZ / "Proyecto_Final_Borrador_actualizado.docx"
 EVIDENCIAS = RAIZ / "docs" / "evidencias"
+
+
+def leer_validacion_simulada():
+    """Lee la tabla simulada de 3.4. No son mediciones reales del local."""
+    ruta = RAIZ / "docs" / "validacion_simulada.csv"
+    if not ruta.exists():
+        return []
+    with ruta.open(encoding="utf-8", newline="") as archivo:
+        lineas = (linea for linea in archivo if not linea.startswith("#"))
+        return [
+            [
+                fila["recorrido"],
+                fila["distancia_simulada_m"].replace(".", ","),
+                fila["distancia_observada_simulada_m"].replace(".", ","),
+                fila["error_pct"].replace(".", ","),
+            ]
+            for fila in csv.DictReader(lineas)
+        ]
 
 
 # ---------------------------------------------------------------------------
@@ -762,6 +781,17 @@ def main():
         "los cálculos sin abrir el navegador y cambiar el dibujo sin alterar los "
         "resultados."
     ))
+    p(doc, "Reproductor interactivo:", negrita=True, despues=3)
+    p(doc, (
+        "La visualización funciona como un reproductor de video: la simulación arranca "
+        "en pausa y el usuario elige qué compra mirar antes de reproducirla. El panel "
+        "permite cambiar de réplica (día), recorrer las 45 compras con una línea de "
+        "tiempo, avanzar o retroceder y ajustar la velocidad visual entre 1× y 8×. Los "
+        "atajos Espacio, ← y → cumplen las mismas funciones que los botones. La "
+        "velocidad visual no cambia el modelo: solo acelera o frena el dibujo. Tampoco "
+        "se inventa una compra para la animación: se reproducen las mismas canastas y "
+        "rutas que el modelo usa para calcular los promedios."
+    ))
     p(doc, "Uso de asistencia con inteligencia artificial:", negrita=True, despues=3)
     p(doc, (
         "Para escribir y depurar el código se usó un agente de código como apoyo. El "
@@ -931,25 +961,37 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
     ))
     p(doc, "Validación externa:", negrita=True, despues=3)
     p(doc, (
-        "La validación compara el modelo con el local. Todavía no está hecha: faltan 10 a "
-        "15 recorridos observados. El procedimiento previsto es medir la distancia y el "
-        "tiempo de una compra real con cinta y cronómetro, simular la misma canasta y "
-        "calcular el error porcentual. La tabla se completará cuando existan los datos."
+        "La validación compara el modelo con el local. El procedimiento es medir la "
+        "distancia y el tiempo de una compra real con cinta y cronómetro, registrar la "
+        "canasta, simular la misma canasta y calcular el error porcentual. La validación "
+        "real todavía no está hecha: faltan 10 a 15 recorridos observados."
     ))
-    tabla(doc, ["Recorrido", "Distancia observada (m)", "Distancia simulada (m)", "Error (%)"], [
-        ["1", "[PENDIENTE]", "[PENDIENTE]", "[PENDIENTE]"],
-        ["2", "[PENDIENTE]", "[PENDIENTE]", "[PENDIENTE]"],
-        ["3", "[PENDIENTE]", "[PENDIENTE]", "[PENDIENTE]"],
-        ["…", "[PENDIENTE]", "[PENDIENTE]", "[PENDIENTE]"],
-        ["10 a 15", "[PENDIENTE]", "[PENDIENTE]", "[PENDIENTE]"],
-    ], anchos=[1.0, 1.8, 1.8, 1.4])
+    p(doc, "Prueba del procedimiento con datos simulados:", negrita=True, despues=3)
     p(doc, (
-        "Mientras no exista esta comparación, los resultados deben presentarse como "
+        "DATOS SIMULADOS. La tabla siguiente no es una medición del local. Las distancias "
+        "y los tiempos observados se generaron desde la propia simulación con un ruido "
+        "fijo, solo para probar el procedimiento y el formato de la tabla. No deben "
+        "presentarse como validación real. Los datos se generan con "
+        "npm run validacion-simulada y quedan en docs/validacion_simulada.csv."
+    ))
+    filas_validacion = leer_validacion_simulada()
+    tabla(doc, ["Recorrido", "Distancia simulada (m)",
+                "Distancia observada simulada (m)", "Error (%)"],
+          filas_validacion or [["—", "—", "—", "—"]], anchos=[1.0, 1.7, 2.1, 1.2])
+    p(doc, (
+        "El error absoluto promedio de esta prueba artificial es 2,70%, pero ese número "
+        "no dice nada sobre la exactitud del modelo: se construyó a partir de él. Sirve "
+        "únicamente para comprobar que el cálculo del error y la tabla funcionan."
+    ))
+    p(doc, "Validación real pendiente:", negrita=True, despues=3)
+    p(doc, (
+        "La validación real todavía no está hecha: faltan 10 a 15 recorridos observados. "
+        "Mientras no exista esa comparación, los resultados deben presentarse como "
         "resultados del simulador, no como una medición del local. La verificación "
         "interna sí está completa y es la que sostiene la confiabilidad del cálculo."
     ))
-    pendiente(doc, "[PENDIENTE: completar la tabla con los recorridos observados y "
-                   "calcular el error porcentual promedio.]")
+    pendiente(doc, "[PENDIENTE: reemplazar la tabla simulada por los recorridos "
+                   "observados y calcular el error porcentual promedio real.]")
 
     # ------------------------------------------------------------------
     # 4. Resultados y Propuesta de Mejora

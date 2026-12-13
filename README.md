@@ -9,7 +9,7 @@ recorrido de compra de los clientes de la Pulpería FDTEULP para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: etapas 1 a 18 completadas
+## Estado actual: etapas 1 a 19 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local.
 - **Etapa 2:** las zonas se leen de un JSON y se dibujan con etiqueta.
@@ -46,6 +46,10 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   canastas calibradas con la **rotación real de 30 días**. El pan casero se
   separa como categoría de recorrido porque tiene su propio punto de venta en
   la entrada.
+- **Etapa 19:** reproductor interactivo tipo videojuego. La simulación arranca
+  **en pausa**; se elige la réplica (día), la compra en una línea de tiempo, se
+  reproduce, se avanza o se retrocede, con velocidad 1×/2×/4×/8× y atajos de
+  teclado.
 
 La **distribución AS-IS ya es la del local**, salvo L4, L5 y R5, que el autor
 todavía no asignó y se dejan libres. Las **canastas** se calibraron con las
@@ -54,7 +58,7 @@ productos se compraron juntos, así que la afinidad sigue siendo un supuesto. La
 **velocidad** y el **tiempo por categoría** también son supuestos. Los TO-BE
 siguen marcados como `DATOS DE PRUEBA`.
 
-## Etapas 8 a 18: modelo sobre el plano real
+## Etapas 8 a 19: modelo sobre el plano real
 
 El plano vive en `data/plano_asis.json` y trae el local de **6 × 13,1 m** con
 forma de L: el vestíbulo llega hasta `y = 3,2` y el resto del local ocupa el
@@ -164,6 +168,17 @@ Esto guarda `docs/resultados.csv` (una fila por réplica y escenario),
 `docs/visitas.csv` (visitas por estante), `docs/visitas_categoria.csv` (visitas
 por categoría) y `docs/pagos.csv` (compras por nodo de pago).
 
+Para generar la tabla de validación **simulada** de la sección 3.4:
+
+```bash
+npm run validacion-simulada
+```
+
+Esto guarda `docs/validacion_simulada.csv`. La tabla está marcada como **DATOS
+SIMULADOS**: las distancias observadas se generan desde el propio modelo con
+ruido fijo, solo para probar el procedimiento. No sustituye la validación real
+con cinta y cronómetro.
+
 Para comprobar que compila para producción (opcional):
 
 ```bash
@@ -225,18 +240,19 @@ index.html    página que carga el programa
 | `data/canastas.csv` | 45 canastas (**SUPUESTO**) calibradas con la rotación real de 30 días; no son ventas por ticket. |
 | `data/productos_categoria.csv` | Los 378 productos vendidos, su categoría de negocio y su categoría de modelo (auditoría del cruce). |
 | `docs/rotacion_categoria.csv` | Unidades y monto vendidos por categoría en los últimos 30 días. |
+| `docs/validacion_simulada.csv` | **DATOS SIMULADOS** de 12 recorridos para probar la tabla de validación 3.4; no son mediciones reales. |
 | `layout_asis.json` | Croquis fuente del local corregido: contorno, muro, estantes, cajas y puerta, antes de agregar nodos y pasillos. |
 | `asignacion_asis.json` | Asignación explícita del autor, con `null` donde todavía no confirmó el contenido. Se usa para completar la AS-IS sin inventar. |
 | `plano_asis.png` | Imagen del plano corregido (6 × 13,1 m) usada como referencia visual. |
 | `src/view/escena.js` | Escena, cámara, luces, renderer y bucle de dibujo. |
 | `src/view/local.js` | Dibuja el piso y la cuadrícula de 1 m del plano. |
 | `src/view/plano3d.js` | Dibuja pasillos, muro, estantes (con una o varias categorías), cajas, nodos de pago y entrada. |
-| `src/view/clientes.js` | Cliente 3D, camino por nodos, ruta dibujada y animación. |
+| `src/view/clientes.js` | Cliente 3D, camino por nodos, ruta dibujada y animación con velocidad visual. |
 | `src/view/nombres.js` | Nombres con acentos para mostrar las categorías (11 rubros + pan). |
 | `src/view/colores.js` | Colores de las categorías para el 3D y el editor. |
 | `src/view/editor.js` | Editor de distribución: arrastrar categorías, deshacer, volver al AS-IS y guardar JSON. |
-| `src/view/panel.js` | Panel HTML con botones de escenario, métricas y compra en curso. |
-| `src/main.js` | Une las piezas y arranca el dibujo. |
+| `src/view/panel.js` | Reproductor HTML: escenarios, métricas, réplica, línea de tiempo, velocidad y datos de la compra elegida. |
+| `src/main.js` | Une las piezas, maneja el reproductor (pausa, réplica, compra, velocidad y atajos) y arranca el dibujo. |
 | `tests/grafo.test.js` | Pruebas del grafo y Dijkstra, incluidos los 9,70 m y 1,43 m calculados a mano. |
 | `tests/geometria.test.js` | Comprueba que los pasillos no crucen muebles, que las paradas tengan holgura y que cajas y estantes no se superpongan. |
 | `tests/ruta.test.js` | Pruebas de la ruta: estantes con varias categorías, categorías en varios estantes y los tres archivos reales. |
@@ -245,6 +261,7 @@ index.html    página que carga el programa
 | `scripts/recorrido_ejemplo.js` | Recorrido de una canasta por terminal, con nodos y distancias. |
 | `scripts/replicas.js` | Réplicas del AS-IS y `docs/resultados_asis.csv`. |
 | `scripts/comparar.js` | Comparación de los tres escenarios y CSV de resultados, visitas y pagos. |
+| `scripts/validacion_simulada.js` | Genera `docs/validacion_simulada.csv`: tabla de 3.4 con **DATOS SIMULADOS**, solo para probar el procedimiento. |
 | `scripts/lib/escenarios.js` | Carga compartida: plano, canastas, grafo y distribuciones. |
 | `analisis/rotacion.py` | Cruza ventas e inventario, deja `data/productos_categoria.csv` y `docs/rotacion_categoria.csv`. |
 | `analisis/canastas_rotacion.py` | Genera las 45 canastas de prueba con la frecuencia de la rotación real. |
@@ -336,18 +353,32 @@ el cliente va a PAN (1,43 m), luego a SNACKS y después a I5B; paga en P1 y sale
 Compra 14,51 m + salida 6,74 m = **21,25 m**, **57,25 s** (21,25 s de caminata
 + 3 × 12 s de búsqueda). Se puede reproducir con `node scripts/recorrido_ejemplo.js`.
 
-## La animación 3D
+## La animación 3D: reproductor tipo videojuego
 
-Al abrir la página se animan **las compras una por vez**: cada una usa una
-canasta distinta del archivo, y al terminar entra la siguiente. El cliente
-recorre la ruta que calculó `src/sim`, dibujada como línea amarilla sobre el
-piso.
+Al abrir la página la simulación queda **en pausa**. El cliente está en la
+entrada y el panel muestra la primera compra de la primera réplica. La
+animación no avanza sola: el usuario decide qué compra mirar y cuándo
+reproducirla, para poder leer los datos con calma.
 
-- Camina a la velocidad del modelo (1 m/s) **de nodo en nodo**, por los
-  pasillos del plano; no hay tramos en diagonal ni cruces de estantes.
-- Hace una pausa corta en cada parada. Si un estante cubre dos categorías, hay
-  una sola pausa visual, pero el tiempo del modelo suma 12 s por cada categoría.
-- La línea amarilla es la ruta exacta del grafo (`ruta.camino`).
+- **Réplica (día):** selector entre las 30 réplicas del modelo. Cada una tiene
+  su semilla, sus 45 compras y su propio promedio del día.
+- **Línea de tiempo:** recorre las 45 compras de la réplica elegida.
+- **Controles:** `⏮` compra anterior, `▶`/`⏸` reproducir o pausar, `⏭` compra
+  siguiente. Al terminar una compra, si está reproduciendo, sigue con la
+  siguiente; al terminar el día pasa al primero del día siguiente.
+- **Velocidad visual:** 1×, 2×, 4× u 8×. No cambia el modelo ni los tiempos del
+  informe; solo acelera el dibujo.
+- **Atajos:** `Espacio` reproduce o pausa; `←` y `→` cambian de compra. Se
+  ignoran cuando el foco está en un control del panel.
+- **Datos de la compra:** canasta, ruta parada por parada, estantes visitados,
+  categorías cubiertas, distancia de compra, salida, total, tiempo y pago.
+
+El cliente recorre la ruta que calculó `src/sim`, dibujada como línea amarilla
+sobre el piso. Camina **de nodo en nodo** por los pasillos, a la velocidad del
+modelo (1 m/s) multiplicada por la velocidad visual elegida. Hace una pausa
+corta en cada parada: si un estante cubre dos categorías hay una sola pausa
+visual, pero el tiempo del modelo suma 12 s por cada categoría. La línea
+amarilla es la ruta exacta del grafo (`ruta.camino`).
 
 ### Panel de información
 
@@ -358,8 +389,11 @@ Arriba a la izquierda:
 - **Métricas del escenario:** distancia y tiempo promedio con su desviación
   estándar, compra/salida promedio y % de mejora contra el AS-IS, calculadas
   con 30 réplicas.
-- **Compra en curso:** número, canasta, estantes visitados, categorías
-  cubiertas, compra, salida, total, tiempo y nodo de pago.
+- **Promedio del día elegido:** distancia y tiempo promedio de esa réplica, para
+  compararlo con el promedio general.
+- **Compra elegida:** número, réplica y semilla, canasta, ruta parada por
+  parada, estantes visitados, categorías cubiertas, compra, salida, total,
+  tiempo y nodo de pago.
 
 El panel se puede **arrastrar** desde su cabecera con mouse o touch. Los botones
 `−` y `×` lo minimizan o cierran; si se cierra, queda un botón **Panel** en la

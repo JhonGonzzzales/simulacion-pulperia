@@ -145,3 +145,25 @@ Pendientes que no dependen del código:
 - Velocidad y tiempo por categoría medidos con cronómetro.
 - 10 a 15 recorridos observados para la validación 3.4.
 - Fotografías del local.
+
+## Actualización de la etapa 19 (reproductor interactivo)
+
+La aplicación ya no anima las compras sola. Arranca **en pausa** y el panel
+funciona como un reproductor: selector de réplica (día), línea de tiempo de 45
+compras, botones anterior/reproducir/siguiente, velocidad visual 1×/2×/4×/8× y
+atajos `Espacio`, `←` y `→`.
+
+- La compra que se anima es la misma que el modelo promedió: `correrReplicas`
+  guarda la canasta elegida junto con la ruta.
+- El panel muestra el promedio del día elegido y los datos completos de la
+  compra: canasta, ruta parada por parada, distancia de compra, salida, total,
+  tiempo y pago.
+- La velocidad visual no cambia los tiempos del informe.
+
+También se agregó una **tabla de validación simulada** de 12 recorridos en la
+sección 3.4, generada con `npm run validacion-simulada`. Está marcada como
+**DATOS SIMULADOS** y no reemplaza la validación real: solo prueba el
+procedimiento y el formato de la tabla.
+
+Siguen pendientes los mismos datos del local (tickets, L4/L5/R5, cinta métrica,
+cronómetro, recorridos observados y fotografías).

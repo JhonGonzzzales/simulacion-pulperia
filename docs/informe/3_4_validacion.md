@@ -20,25 +20,50 @@ También se comprueba que `npm run build` compile el proyecto para producción.
 
 ## Validación externa
 
-La validación compara el modelo con el local. **Todavía no está hecha**: faltan
-10 a 15 recorridos observados. El procedimiento previsto es:
+La validación externa compara el modelo con el local. El procedimiento es:
 
 1. Medir la distancia y el tiempo de una compra real con cinta y cronómetro.
 2. Registrar la canasta de esa compra (categorías que llevó).
 3. Simular la misma canasta con el modelo.
 4. Calcular el error porcentual entre la distancia simulada y la observada.
 
-| Recorrido | Distancia observada (m) | Distancia simulada (m) | Error (%) |
-|---|---:|---:|---:|
-| 1 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| 2 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| 3 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| … | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
-| 10 a 15 | [PENDIENTE] | [PENDIENTE] | [PENDIENTE] |
+### Prueba del procedimiento con datos simulados
 
-Mientras no exista esta comparación, los resultados deben presentarse como
-resultados del simulador, no como una medición del local. La verificación
+> **DATOS SIMULADOS.** La tabla siguiente **no es una medición del local**. Las
+> distancias y los tiempos "observados" se generaron desde la propia simulación
+> con un ruido fijo, solo para probar el procedimiento y el formato de la tabla.
+> No deben presentarse como validación real ni usarse para afirmar que el modelo
+> coincide con el local.
+>
+> Los datos se generan con `npm run validacion-simulada` y quedan en
+> `docs/validacion_simulada.csv`.
+
+| Recorrido | Distancia simulada (m) | Distancia observada simulada (m) | Error (%) |
+|---:|---:|---:|---:|
+| 1 | 21,25 | 21,89 | −2,91 |
+| 2 | 21,94 | 21,28 | 3,09 |
+| 3 | 34,18 | 35,89 | −4,76 |
+| 4 | 24,22 | 23,98 | 1,01 |
+| 5 | 26,12 | 26,64 | −1,96 |
+| 6 | 20,12 | 19,32 | 4,17 |
+| 7 | 20,80 | 21,63 | −3,85 |
+| 8 | 26,12 | 26,38 | −0,99 |
+| 9 | 20,81 | 20,39 | 2,04 |
+| 10 | 20,80 | 22,05 | −5,66 |
+| 11 | 25,63 | 25,63 | 0,00 |
+| 12 | 20,80 | 21,22 | −1,96 |
+
+El error absoluto promedio de esta prueba artificial es **2,70%**, pero ese
+número no dice nada sobre la exactitud del modelo: se construyó a partir de él.
+Sirve únicamente para comprobar que el cálculo del error y la tabla funcionan.
+
+### Validación real pendiente
+
+La validación real **todavía no está hecha**: faltan 10 a 15 recorridos
+observados. La tabla definitiva se completará con las mediciones de cinta y
+cronómetro. Mientras no exista esa comparación, los resultados deben presentarse
+como resultados del simulador, no como una medición del local. La verificación
 interna sí está completa y es la que sostiene la confiabilidad del cálculo.
 
-[PENDIENTE: completar la tabla con los recorridos observados y calcular el error
-porcentual promedio.]
+[PENDIENTE: reemplazar la tabla simulada por los recorridos observados y
+calcular el error porcentual promedio real.]

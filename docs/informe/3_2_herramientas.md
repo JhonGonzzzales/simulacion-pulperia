@@ -45,6 +45,20 @@ El programa está dividido en dos carpetas:
 Esta separación permite dos cosas: verificar los cálculos sin abrir el navegador
 y cambiar el dibujo sin alterar los resultados.
 
+## Reproductor interactivo
+
+La visualización funciona como un reproductor de video: la simulación arranca
+**en pausa** y el usuario elige qué compra mirar antes de reproducirla. El panel
+permite cambiar de réplica (día), recorrer las 45 compras con una línea de
+tiempo, avanzar o retroceder, y ajustar la velocidad visual entre 1× y 8×. Los
+atajos `Espacio`, `←` y `→` cumplen las mismas funciones que los botones.
+
+La velocidad visual **no cambia el modelo**: solo acelera o frena el dibujo. Los
+tiempos del informe siguen calculándose con la distancia recorrida, la velocidad
+de caminata de 1 m/s y 12 s por categoría. Tampoco se inventa una compra para la
+animación: se reproducen las mismas canastas y rutas que el modelo usa para
+calcular los promedios.
+
 ## Uso de asistencia con inteligencia artificial
 
 Para escribir y depurar el código se usó un agente de código como apoyo. El
