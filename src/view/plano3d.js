@@ -1,18 +1,22 @@
 import * as THREE from 'three';
 import { ALTO_ESTANTE } from '../sim/config.js';
 import { aPosicion3D } from './local.js';
-import { nombreCategoria } from './nombres.js';
+import { nombreCategoriaCorto } from './nombres.js';
 import { colorCategoria, COLOR_LIBRE } from './colores.js';
 
 const ALTO_MURO = 1.9;
+const COLOR_ESTRUCTURA = 0x8d8578;
+const COLOR_ESTRUCTURA_CLARA = 0xb8b0a2;
+const COLOR_BASE = 0x5f5a52;
 
 // Dibuja el plano del local y la asignacion del escenario:
-//   - red de pasillos (las lineas del croquis) y nodos
-//   - muro central, estantes, islas y cajas
+//   - red de pasillos y nodos
+//   - muro central, estantes con productos, islas y cajas
 //   - entrada
-// Los estantes sin categoria se dibujan grises y con su id.
+// Los estantes sin categoria se dibujan vacios y con su id.
 //
 // Devuelve un grupo para poder borrarlo entero al cambiar de escenario.
+// En userData deja las etiquetas y el grupo de nodos para poder ocultarlos.
 export function crearPlano3D(escena, plano, escenario) {
   const grupo = new THREE.Group();
 
@@ -21,7 +25,8 @@ export function crearPlano3D(escena, plano, escenario) {
     categoriasPorEstante.set(parada.estante, parada.categorias);
   }
 
-  grupo.add(crearPasillos(plano));
+  const pasillos = crearPasillos(plano);
+  grupo.add(pasillos);
   grupo.add(crearMuro(plano.muro_central));
 
   for (let i = 0; i < plano.estantes.length; i++) {
@@ -41,18 +46,27 @@ export function crearPlano3D(escena, plano, escenario) {
 
   grupo.add(crearEntrada(plano.entrada));
 
+  // Las etiquetas se guardan para poder ocultarlas sin recorrer la escena.
+  const etiquetas = [];
+  grupo.traverse((objeto) => {
+    if (objeto.isSprite) etiquetas.push(objeto);
+  });
+  grupo.userData.etiquetas = etiquetas;
+  grupo.userData.nodos = pasillos.userData.nodos;
+
   escena.add(grupo);
   return grupo;
 }
 
-// Red de pasillos y nodos, dibujada apenas arriba del piso. Sirve para ver
-// que el cliente solo camina por los pasillos y para ubicar las paradas.
+// Red de pasillos y nodos, dibujada apenas arriba del piso. Los nodos tienen
+// un pin para que se vean desde la vista aerea, no solo un punto plano.
 function crearPasillos(plano) {
   const grupo = new THREE.Group();
+
   const materialLinea = new THREE.LineBasicMaterial({
-    color: 0x8a93a0,
+    color: 0x748094,
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.5,
   });
 
   for (const camino of plano.caminos) {
@@ -66,16 +80,48 @@ function crearPasillos(plano) {
     grupo.add(linea);
   }
 
-  const materialNodo = new THREE.MeshStandardMaterial({ color: 0x6b7280 });
+  const nodos = new THREE.Group();
+  nodos.name = 'nodos';
+  const materialNodo = new THREE.MeshStandardMaterial({
+    color: 0x4f6d7a,
+    emissive: 0x10242c,
+    emissiveIntensity: 0.6,
+  });
+  const materialAnillo = new THREE.MeshBasicMaterial({
+    color: 0x7fb3c8,
+    transparent: true,
+    opacity: 0.55,
+    side: THREE.DoubleSide,
+  });
+
   for (const [x, y] of Object.values(plano.nodos)) {
-    const nodo = new THREE.Mesh(
-      new THREE.SphereGeometry(0.045, 8, 8),
+    const posicion = aPosicion3D({ x, y }, 0);
+
+    const anillo = new THREE.Mesh(
+      new THREE.RingGeometry(0.115, 0.175, 18),
+      materialAnillo
+    );
+    anillo.rotation.x = -Math.PI / 2;
+    anillo.position.set(posicion.x, 0.012, posicion.z);
+    nodos.add(anillo);
+
+    const poste = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.014, 0.014, 0.23, 6),
       materialNodo
     );
-    nodo.position.copy(aPosicion3D({ x, y }, 0.05));
-    grupo.add(nodo);
+    poste.position.set(posicion.x, 0.115, posicion.z);
+    nodos.add(poste);
+
+    const esfera = new THREE.Mesh(
+      new THREE.SphereGeometry(0.075, 10, 10),
+      materialNodo
+    );
+    esfera.position.set(posicion.x, 0.25, posicion.z);
+    nodos.add(esfera);
   }
 
+  grupo.add(nodos);
+  grupo.userData.nodos = nodos;
   return grupo;
 }
 
@@ -96,62 +142,150 @@ function crearMuro(muro) {
   return malla;
 }
 
-// Estante individual. orient "V" = largo sobre el eje y (profundidad);
-// "H" = largo sobre el eje x (ancho).
-// Un estante puede tener varias categorias: se dibuja con el color de la
-// primera y la etiqueta resume la lista. El indice alterna la altura de la
-// etiqueta para que dos estantes vecinos (por ejemplo I1A e I1B) no se tapen.
+// Estante con estructura de madera y productos. orient "V" = largo sobre el
+// eje y (profundidad); "H" = largo sobre el eje x (ancho).
+// Un estante puede tener varias categorias: los productos se reparten por
+// zonas y la etiqueta resume la lista.
 function crearEstante(estante, categorias, indice) {
   const vertical = estante.orient === 'V';
   const anchoX = vertical ? estante.prof : estante.largo;
   const anchoZ = vertical ? estante.largo : estante.prof;
-  const color =
-    categorias.length > 0 ? colorCategoria(categorias[0]) : COLOR_LIBRE;
+  const centro = aPosicion3D({ x: estante.cx, y: estante.cy }, 0);
 
   const grupo = new THREE.Group();
+  grupo.position.copy(centro);
 
-  const malla = new THREE.Mesh(
-    new THREE.BoxGeometry(anchoX, ALTO_ESTANTE, anchoZ),
-    new THREE.MeshStandardMaterial({ color })
-  );
-  malla.position.copy(
-    aPosicion3D({ x: estante.cx, y: estante.cy }, ALTO_ESTANTE / 2)
-  );
-  grupo.add(malla);
+  // Zocalo y estructura.
+  grupo.add(caja(anchoX + 0.02, 0.1, anchoZ + 0.02, COLOR_BASE, 0.05));
 
-  const contorno = new THREE.LineSegments(
-    new THREE.EdgesGeometry(malla.geometry),
-    new THREE.LineBasicMaterial({ color: 0x333333 })
-  );
-  contorno.position.copy(malla.position);
-  grupo.add(contorno);
+  const niveles = [0.14, 0.52, 0.9, 1.28];
+  for (const altura of niveles) {
+    grupo.add(
+      caja(anchoX, 0.035, anchoZ, COLOR_ESTRUCTURA_CLARA, altura)
+    );
+  }
+
+  for (const lado of [-1, 1]) {
+    const panel = caja(
+      0.05,
+      ALTO_ESTANTE,
+      anchoZ,
+      COLOR_ESTRUCTURA,
+      ALTO_ESTANTE / 2
+    );
+    panel.position.x = lado * (anchoX / 2 - 0.025);
+    grupo.add(panel);
+  }
+
+  // Productos: cada categoria ocupa una zona a lo largo del estante. La
+  // posicion y el tamano usan una funcion determinista para que no cambien
+  // entre cuadros ni entre escenarios.
+  if (categorias.length > 0) {
+    const zonas = categorias;
+    const largoZona = (vertical ? anchoZ : anchoX) / zonas.length;
+
+    for (let nivel = 0; nivel < niveles.length - 1; nivel++) {
+      const base = niveles[nivel] + 0.035;
+      const altoNivel = niveles[nivel + 1] - base;
+
+      for (let z = 0; z < zonas.length; z++) {
+        const categoria = zonas[z];
+        const centroZona =
+          -(vertical ? anchoZ : anchoX) / 2 + largoZona * (z + 0.5);
+        const cantidad = 4;
+
+        for (let k = 0; k < cantidad; k++) {
+          const ruido = aleatorio(indice * 97 + nivel * 31 + z * 13 + k);
+          const desvio = (ruido - 0.5) * largoZona * 0.42;
+          const alto = Math.min(
+            altoNivel - 0.04,
+            0.09 + aleatorio(indice * 53 + k * 7 + nivel) * 0.13
+          );
+          const color = variarColor(colorCategoria(categoria), ruido);
+
+          let producto;
+          if (vertical) {
+            producto = caja(
+              estante.prof * 0.52,
+              alto,
+              0.09 + ruido * 0.07,
+              color,
+              base + alto / 2
+            );
+            producto.position.z = centroZona + desvio;
+          } else {
+            producto = caja(
+              0.09 + ruido * 0.07,
+              alto,
+              estante.prof * 0.52,
+              color,
+              base + alto / 2
+            );
+            producto.position.x = centroZona + desvio;
+          }
+          grupo.add(producto);
+        }
+      }
+    }
+
+    // Banda blanca de precio en el frente de cada nivel.
+    for (const altura of niveles.slice(0, -1)) {
+      grupo.add(
+        caja(anchoX * 0.94, 0.035, 0.012, 0xf3eee4, altura + 0.05)
+      );
+    }
+  }
 
   const texto = textoDeEstante(estante.id, categorias);
-  const anchoEtiqueta = Math.min(2.9, Math.max(1.5, 0.55 + texto.length * 0.04));
+  const anchoEtiqueta = Math.min(
+    1.75,
+    Math.max(0.9, 0.5 + texto.length * 0.035)
+  );
   const etiqueta = crearEtiqueta(
     texto,
     anchoEtiqueta,
-    0.375,
+    anchoEtiqueta / 4,
     categorias.length > 0 ? '#ffffff' : '#d8d4cc'
   );
-  etiqueta.position.copy(
-    aPosicion3D(
-      { x: estante.cx, y: estante.cy },
-      ALTO_ESTANTE + 0.35 + (indice % 2) * 0.5
-    )
+  etiqueta.position.set(
+    0,
+    ALTO_ESTANTE + 0.24 + (indice % 3) * 0.46,
+    0
   );
   grupo.add(etiqueta);
 
   return grupo;
 }
 
+function caja(ancho, alto, profundo, color, altura) {
+  const malla = new THREE.Mesh(
+    new THREE.BoxGeometry(ancho, alto, profundo),
+    new THREE.MeshStandardMaterial({ color })
+  );
+  malla.position.y = altura;
+  return malla;
+}
+
+// Numero pseudoaleatorio determinista en [0, 1). No usa Math.random para que
+// el dibujo sea igual en cada carga y no cambie al cambiar de escenario.
+function aleatorio(semilla) {
+  const x = Math.sin(semilla * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function variarColor(color, factor) {
+  const resultado = new THREE.Color(color);
+  resultado.offsetHSL(0, 0, (factor - 0.5) * 0.16);
+  return resultado;
+}
+
 // Texto corto para el cartel del estante. Con tres o mas categorias se muestran
 // las dos primeras y "+N" para que la etiqueta no tape los estantes vecinos.
 // La lista completa se ve en el panel y en los archivos de datos.
 function textoDeEstante(id, categorias) {
-  if (categorias.length === 0) return `${id} (libre)`;
+  if (categorias.length === 0) return id;
 
-  const nombres = categorias.map(nombreCategoria);
+  const nombres = categorias.map(nombreCategoriaCorto);
   if (nombres.length <= 2) return `${id} · ${nombres.join(' + ')}`;
   return `${id} · ${nombres.slice(0, 2).join(' + ')} +${nombres.length - 2}`;
 }
@@ -161,14 +295,10 @@ function textoDeEstante(id, categorias) {
 function crearObstaculo(obstaculo) {
   const grupo = new THREE.Group();
   const alto = 1.8;
+  const centro = aPosicion3D({ x: obstaculo.cx, y: obstaculo.cy }, 0);
+  grupo.position.copy(centro);
 
-  const malla = new THREE.Mesh(
-    new THREE.BoxGeometry(obstaculo.ancho, alto, obstaculo.prof),
-    new THREE.MeshStandardMaterial({ color: 0x555b63 })
-  );
-  malla.position.copy(
-    aPosicion3D({ x: obstaculo.cx, y: obstaculo.cy }, alto / 2)
-  );
+  const malla = caja(obstaculo.ancho, alto, obstaculo.prof, 0x555b63, alto / 2);
   grupo.add(malla);
 
   const contorno = new THREE.LineSegments(
@@ -179,60 +309,97 @@ function crearObstaculo(obstaculo) {
   grupo.add(contorno);
 
   const etiqueta = crearEtiqueta(obstaculo.id, 1.15, 0.28, '#d8d4cc');
-  etiqueta.position.copy(
-    aPosicion3D({ x: obstaculo.cx, y: obstaculo.cy }, alto + 0.3)
-  );
+  etiqueta.position.set(0, alto + 0.3, 0);
   grupo.add(etiqueta);
 
   return grupo;
 }
 
 // Caja o mostrador de pago, con una marca verde en cada nodo de pago.
-function crearCaja(caja, plano) {
+function crearCaja(cajaDatos, plano) {
   const grupo = new THREE.Group();
+  const centro = aPosicion3D({ x: cajaDatos.cx, y: cajaDatos.cy }, 0);
+  grupo.position.copy(centro);
 
-  const malla = new THREE.Mesh(
-    new THREE.BoxGeometry(caja.ancho, 1.0, caja.prof),
-    new THREE.MeshStandardMaterial({ color: 0x8d6e63 })
+  grupo.add(
+    caja(cajaDatos.ancho, 0.92, cajaDatos.prof, 0x9c7b5a, 0.46)
   );
-  malla.position.copy(aPosicion3D({ x: caja.cx, y: caja.cy }, 0.5));
-  grupo.add(malla);
+  grupo.add(
+    caja(cajaDatos.ancho + 0.06, 0.06, cajaDatos.prof + 0.06, 0x6d4c41, 0.95)
+  );
 
-  const etiqueta = crearEtiqueta(caja.id, 0.6, 0.15);
-  etiqueta.position.copy(aPosicion3D({ x: caja.cx, y: caja.cy }, 1.3));
+  // Caja registradora y pantalla.
+  const registradora = caja(0.3, 0.22, 0.22, 0x30363b, 1.09);
+  registradora.position.x = 0.18;
+  grupo.add(registradora);
+
+  const pantalla = caja(0.24, 0.14, 0.025, 0x5bc0de, 1.24);
+  pantalla.position.set(0.18, 1.24, 0.12);
+  grupo.add(pantalla);
+
+  const etiqueta = crearEtiqueta(cajaDatos.id, 0.6, 0.15);
+  etiqueta.position.set(0, 1.42, 0);
   grupo.add(etiqueta);
 
-  for (const nodo of caja.nodos_pago) {
+  for (const nodo of cajaDatos.nodos_pago) {
     const [x, y] = plano.nodos[nodo];
+    const posicionMundo = aPosicion3D({ x, y }, 0.03);
+    const local = posicionMundo.clone().sub(centro);
+
     const disco = new THREE.Mesh(
-      new THREE.CircleGeometry(0.11, 16),
+      new THREE.CircleGeometry(0.13, 20),
       new THREE.MeshStandardMaterial({ color: 0x2e7d32 })
     );
     disco.rotation.x = -Math.PI / 2;
-    disco.position.copy(aPosicion3D({ x, y }, 0.03));
+    disco.position.copy(local);
     grupo.add(disco);
 
+    const anillo = new THREE.Mesh(
+      new THREE.RingGeometry(0.14, 0.19, 20),
+      new THREE.MeshBasicMaterial({
+        color: 0x7ed957,
+        transparent: true,
+        opacity: 0.8,
+        side: THREE.DoubleSide,
+      })
+    );
+    anillo.rotation.x = -Math.PI / 2;
+    anillo.position.set(local.x, 0.035, local.z);
+    grupo.add(anillo);
+
     const marca = crearEtiqueta(nodo, 0.55, 0.14);
-    marca.position.copy(aPosicion3D({ x, y }, 0.32));
+    marca.position.set(local.x, 0.34, local.z);
     grupo.add(marca);
   }
 
   return grupo;
 }
 
-// Franja verde de la puerta y su cartel.
+// Franja verde de la puerta, felpudo y marco simple.
 function crearEntrada(entrada) {
   const grupo = new THREE.Group();
+  const centro = aPosicion3D({ x: entrada.x, y: entrada.y }, 0);
+  grupo.position.copy(centro);
 
-  const franja = new THREE.Mesh(
-    new THREE.BoxGeometry(entrada.ancho_aprox_m ?? 1.2, 0.02, 0.3),
-    new THREE.MeshStandardMaterial({ color: 0x2e7d32 })
-  );
-  franja.position.copy(aPosicion3D({ x: entrada.x, y: entrada.y }, 0.01));
+  const ancho = entrada.ancho_aprox_m ?? 1.2;
+  const felpudo = caja(ancho, 0.012, 0.55, 0x2f4a36, 0.01);
+  felpudo.position.z = 0.12;
+  grupo.add(felpudo);
+
+  const franja = caja(ancho, 0.018, 0.12, 0x7ed957, 0.02);
+  franja.position.z = -0.22;
   grupo.add(franja);
 
+  // Marco de puerta: dos postes y un dintel.
+  for (const lado of [-1, 1]) {
+    const poste = caja(0.06, 1.9, 0.06, 0x4a4f55, 0.95);
+    poste.position.x = lado * (ancho / 2 + 0.04);
+    grupo.add(poste);
+  }
+  grupo.add(caja(ancho + 0.18, 0.06, 0.06, 0x4a4f55, 1.93));
+
   const etiqueta = crearEtiqueta('Entrada', 0.9, 0.22, '#7ed957');
-  etiqueta.position.copy(aPosicion3D({ x: entrada.x, y: entrada.y }, 0.6));
+  etiqueta.position.set(0, 0.6, 0);
   grupo.add(etiqueta);
 
   return grupo;
@@ -246,13 +413,22 @@ function crearEtiqueta(texto, ancho = 1.6, alto = 0.4, colorTexto = '#ffffff') {
   lienzo.height = 128;
 
   const ctx = lienzo.getContext('2d');
-  ctx.fillStyle = 'rgba(20, 20, 20, 0.85)';
-  ctx.fillRect(0, 0, lienzo.width, lienzo.height);
+  ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+
+  // Fondo redondeado semitransparente, no una caja negra opaca.
+  ctx.beginPath();
+  ctx.roundRect(3, 3, lienzo.width - 6, lienzo.height - 6, 20);
+  ctx.fillStyle = 'rgba(18, 22, 28, 0.82)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
   ctx.fillStyle = colorTexto;
-  ctx.font = 'bold 44px system-ui, sans-serif';
+  ctx.font = 'bold 52px system-ui, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(texto, lienzo.width / 2, lienzo.height / 2, lienzo.width - 30);
+  ctx.fillText(texto, lienzo.width / 2, lienzo.height / 2 + 2, lienzo.width - 34);
 
   const textura = new THREE.CanvasTexture(lienzo);
   textura.colorSpace = THREE.SRGBColorSpace;

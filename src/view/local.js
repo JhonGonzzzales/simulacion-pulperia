@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import logoUrl from '../../img/logo.png';
 
 // El modelo de simulacion trabaja en un plano (x, y) en metros.
 // En Three.js la altura es el eje Y, asi que la profundidad del local
@@ -30,6 +31,54 @@ export function crearLocal(escena, plano) {
     escena.add(crearPisoRectangular(ancho, largo));
     escena.add(crearCuadriculaRectangular(ancho, largo));
   }
+
+  // Pared del fondo con el letrero de la pulperia. Ayuda a que la escena se
+  // lea como un local y no como cajas flotando sobre una cuadricula.
+  escena.add(crearParedFondo(ancho, largo));
+}
+
+function crearParedFondo(ancho, largo) {
+  const grupo = new THREE.Group();
+
+  const pared = new THREE.Mesh(
+    new THREE.BoxGeometry(ancho, 2.7, 0.08),
+    new THREE.MeshStandardMaterial({ color: 0xe7dfd1 })
+  );
+  pared.position.set(ancho / 2, 1.35, largo - 0.04);
+  grupo.add(pared);
+
+  const zocalo = new THREE.Mesh(
+    new THREE.BoxGeometry(ancho, 0.16, 0.03),
+    new THREE.MeshStandardMaterial({ color: 0x8d8578 })
+  );
+  zocalo.position.set(ancho / 2, 0.08, largo - 0.085);
+  grupo.add(zocalo);
+
+  // Tarjeta blanca y logo. La textura se carga desde el archivo del proyecto
+  // para que Vite la incluya tambien en la version de produccion.
+  const tarjeta = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.15, 0.82),
+    new THREE.MeshBasicMaterial({ color: 0xffffff })
+  );
+  tarjeta.position.set(ancho / 2, 2.18, largo - 0.095);
+  tarjeta.rotation.y = Math.PI;
+  grupo.add(tarjeta);
+
+  const textura = new THREE.TextureLoader().load(logoUrl);
+  textura.colorSpace = THREE.SRGBColorSpace;
+  const logo = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.95, 0.6),
+    new THREE.MeshBasicMaterial({
+      map: textura,
+      transparent: true,
+      side: THREE.DoubleSide,
+    })
+  );
+  logo.position.set(ancho / 2, 2.18, largo - 0.1);
+  logo.rotation.y = Math.PI;
+  grupo.add(logo);
+
+  return grupo;
 }
 
 // Convierte un punto del modelo (x, y) a coordenadas del plano 2D que luego se

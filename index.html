@@ -25,7 +25,7 @@
         position: fixed;
         top: 14px;
         left: 14px;
-        width: 290px;
+        width: 320px;
         max-height: calc(100vh - 28px);
         display: flex;
         flex-direction: column;
@@ -63,6 +63,31 @@
         letter-spacing: 0.3px;
       }
 
+      .panel-marca {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+      }
+
+      .panel-logo {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 auto;
+        padding: 3px;
+        border-radius: 8px;
+        background: #ffffff;
+        object-fit: contain;
+      }
+
+      .panel-subtitulo {
+        display: block;
+        margin-top: 1px;
+        color: #9aa4b0;
+        font-size: 10px;
+        letter-spacing: 0.4px;
+      }
+
       .panel-acciones {
         display: flex;
         gap: 3px;
@@ -86,6 +111,13 @@
       .panel-acciones button:hover {
         color: #ffffff;
         border-color: #5b9bd5;
+      }
+
+      .panel-acciones .panel-guia {
+        width: auto;
+        padding: 0 8px;
+        font-size: 11px;
+        font-weight: 600;
       }
 
       .panel-cuerpo {
@@ -291,6 +323,181 @@
         color: #6b7280;
         font-size: 10px;
         text-align: center;
+      }
+
+      /* Explicacion del escenario: problema, criterio y solucion. */
+      .explicacion {
+        margin: 0 0 12px;
+        padding: 9px 10px;
+        border-left: 3px solid #5b9bd5;
+        border-radius: 0 8px 8px 0;
+        background: #1b2027;
+      }
+
+      .explicacion-titulo {
+        margin-bottom: 3px;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .explicacion p {
+        margin: 0;
+        color: #c3cad3;
+        font-size: 11.5px;
+        line-height: 1.45;
+      }
+
+      .explicacion-criterio {
+        margin-top: 6px;
+        padding-top: 6px;
+        border-top: 1px dashed #333a44;
+        color: #9aa4b0;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      /* Tarjeta de impacto: el ahorro se entiende antes que la tabla. */
+      .impacto {
+        margin-bottom: 10px;
+        padding: 9px 10px;
+        border: 1px solid #4a4f55;
+        border-radius: 8px;
+        background: #1b2027;
+      }
+
+      .impacto.mejora {
+        border-color: #2f6fb5;
+        background: #182634;
+      }
+
+      .impacto-cabecera {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        color: #9aa4b0;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .impacto.mejora .impacto-cabecera span:last-child {
+        color: #7ed957;
+        font-weight: 700;
+      }
+
+      .impacto p {
+        margin: 7px 0 0;
+        color: #d6dbe2;
+        font-size: 11.5px;
+        line-height: 1.45;
+      }
+
+      .barra {
+        height: 6px;
+        margin-top: 7px;
+        border-radius: 999px;
+        background: #2a313a;
+        overflow: hidden;
+      }
+
+      .barra span {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, #2f6fb5, #7ed957);
+      }
+
+      /* Leyenda del plano: simbolos y colores de categoria. */
+      .leyenda {
+        margin: 12px 0;
+        padding-top: 8px;
+        border-top: 1px solid #333a44;
+      }
+
+      .leyenda summary {
+        color: #9aa4b0;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+      }
+
+      .leyenda-simbolos {
+        display: grid;
+        gap: 4px;
+        margin: 8px 0;
+        padding: 0;
+        list-style: none;
+        color: #c3cad3;
+        font-size: 11px;
+      }
+
+      .leyenda-simbolos li {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .muestra {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        flex: 0 0 auto;
+        border-radius: 4px;
+      }
+
+      .muestra.recorrido {
+        height: 4px;
+        border-radius: 2px;
+        background: #ffc107;
+      }
+
+      .muestra.nodo {
+        width: 9px;
+        height: 9px;
+        margin: 0 2.5px;
+        border-radius: 50%;
+        background: #7fb3c8;
+      }
+
+      .muestra.pago {
+        width: 9px;
+        height: 9px;
+        margin: 0 2.5px;
+        border-radius: 50%;
+        background: #2e7d32;
+      }
+
+      .muestra.estante {
+        background: linear-gradient(90deg, #4e8c4a, #3d7bd9);
+      }
+
+      .muestra.libre {
+        background: #b3aea5;
+      }
+
+      .leyenda-titulo {
+        margin-bottom: 5px;
+        color: #7d8794;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+
+      .leyenda-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .leyenda-chip {
+        padding: 2px 7px;
+        border-radius: 999px;
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 600;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
       }
 
       .panel .ruta {
@@ -537,6 +744,245 @@
         filter: brightness(1.12);
       }
 
+      /* Controles flotantes de la vista 3D. */
+      .vista-controles {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 5px;
+        max-width: 300px;
+        z-index: 14;
+      }
+
+      .vista-controles button {
+        padding: 6px 9px;
+        border: 1px solid #3a414b;
+        border-radius: 7px;
+        background: rgba(22, 26, 31, 0.9);
+        color: #cfd6df;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+      }
+
+      .vista-controles button:hover {
+        color: #ffffff;
+        border-color: #5b9bd5;
+      }
+
+      .vista-controles button.activo {
+        border-color: #2f6fb5;
+        background: #2f6fb5;
+        color: #ffffff;
+      }
+
+      /* Pantalla de bienvenida: problema, criterio y solucion. */
+      .bienvenida {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(10, 13, 17, 0.74);
+        backdrop-filter: blur(4px);
+      }
+
+      .bienvenida.visible {
+        display: flex;
+      }
+
+      .bienvenida-tarjeta {
+        position: relative;
+        width: min(740px, 100%);
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        padding: 24px 26px;
+        border: 1px solid #333a44;
+        border-radius: 16px;
+        background: linear-gradient(165deg, #202730, #161a20);
+        color: #e8e8e8;
+        box-shadow: 0 22px 70px rgba(0, 0, 0, 0.7);
+      }
+
+      .bienvenida-cerrar {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        border: none;
+        background: transparent;
+        color: #9aa4b0;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .bienvenida-cerrar:hover {
+        color: #ffffff;
+      }
+
+      .bienvenida-marca {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-right: 26px;
+      }
+
+      .bienvenida-logo {
+        width: 68px;
+        height: 68px;
+        flex: 0 0 auto;
+        padding: 4px;
+        border-radius: 12px;
+        background: #ffffff;
+        object-fit: contain;
+      }
+
+      .bienvenida-eyebrow {
+        color: #7fb3c8;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .bienvenida-tarjeta h2 {
+        margin: 3px 0 5px;
+        color: #ffffff;
+        font-size: 23px;
+        line-height: 1.2;
+      }
+
+      .bienvenida-intro {
+        margin: 0;
+        color: #c3cad3;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .bienvenida-pasos {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 18px 0;
+      }
+
+      .bienvenida-paso {
+        padding: 12px;
+        border: 1px solid #333a44;
+        border-top: 3px solid #5b9bd5;
+        border-radius: 10px;
+        background: #1a1f26;
+      }
+
+      .bienvenida-paso.problema {
+        border-top-color: #d9822b;
+      }
+
+      .bienvenida-paso.criterio {
+        border-top-color: #5b9bd5;
+      }
+
+      .bienvenida-paso.solucion {
+        border-top-color: #7ed957;
+      }
+
+      .bienvenida-numero {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        margin-bottom: 6px;
+        border-radius: 50%;
+        background: #2f6fb5;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .bienvenida-paso h3 {
+        margin: 0 0 4px;
+        color: #ffffff;
+        font-size: 13px;
+      }
+
+      .bienvenida-paso p {
+        margin: 0;
+        color: #b9c1cb;
+        font-size: 11.5px;
+        line-height: 1.45;
+      }
+
+      .bienvenida-como {
+        padding: 12px 14px;
+        border: 1px solid #333a44;
+        border-radius: 10px;
+        background: #1a1f26;
+      }
+
+      .bienvenida-como h3 {
+        margin: 0 0 6px;
+        color: #ffffff;
+        font-size: 13px;
+      }
+
+      .bienvenida-como ol {
+        margin: 0 0 8px;
+        padding-left: 18px;
+        color: #c3cad3;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .bienvenida-nota {
+        margin: 0;
+        padding-top: 8px;
+        border-top: 1px dashed #333a44;
+        color: #8f99a5;
+        font-size: 11px;
+      }
+
+      .bienvenida-acciones {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .bienvenida-boton {
+        padding: 9px 14px;
+        border: 1px solid #3a414b;
+        border-radius: 8px;
+        background: #232931;
+        color: #cfd6df;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .bienvenida-boton:hover {
+        color: #ffffff;
+        border-color: #5b9bd5;
+      }
+
+      .bienvenida-boton.primario {
+        border-color: #2f6fb5;
+        background: #2f6fb5;
+        color: #ffffff;
+      }
+
+      .bienvenida-boton.texto {
+        border-color: transparent;
+        background: transparent;
+        color: #9aa4b0;
+      }
+
       @media (max-width: 720px) {
         .panel {
           top: 8px;
@@ -559,6 +1005,29 @@
           bottom: 8px;
           width: auto;
           max-height: 52vh;
+        }
+
+        .vista-controles {
+          right: 8px;
+          bottom: 8px;
+          max-width: calc(100% - 16px);
+        }
+
+        .bienvenida {
+          padding: 10px;
+        }
+
+        .bienvenida-tarjeta {
+          padding: 18px 16px;
+          max-height: calc(100vh - 20px);
+        }
+
+        .bienvenida-pasos {
+          grid-template-columns: 1fr;
+        }
+
+        .bienvenida-tarjeta h2 {
+          font-size: 19px;
         }
       }
     </style>

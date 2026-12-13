@@ -167,3 +167,15 @@ procedimiento y el formato de la tabla.
 
 Siguen pendientes los mismos datos del local (tickets, L4/L5/R5, cinta métrica,
 cronómetro, recorridos observados y fotografías).
+
+## Actualización de la etapa 20 (interfaz explicativa)
+
+La aplicación ahora abre con una **guía** que explica el problema, el criterio y
+la solución, y se puede reabrir con el botón **Guía**. El panel muestra una
+explicación del escenario, el ahorro estimado antes de la tabla, una leyenda de
+símbolos y colores, y controles para acercar, alejar, volver a la vista general
+y ocultar nodos o etiquetas. El 3D incorpora el logo de la pulpería y nodos más
+grandes.
+
+Estos cambios son solo de presentación: **no modifican el modelo ni los
+resultados**. Las capturas de la interfaz se guardan en `docs/evidencias/`.

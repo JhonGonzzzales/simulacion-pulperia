@@ -9,7 +9,7 @@ recorrido de compra de los clientes de la Pulpería FDTEULP para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: etapas 1 a 19 completadas
+## Estado actual: etapas 1 a 20 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local.
 - **Etapa 2:** las zonas se leen de un JSON y se dibujan con etiqueta.
@@ -50,6 +50,11 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   **en pausa**; se elige la réplica (día), la compra en una línea de tiempo, se
   reproduce, se avanza o se retrocede, con velocidad 1×/2×/4×/8× y atajos de
   teclado.
+- **Etapa 20:** interfaz explicativa y más legible. Pantalla de bienvenida con
+  **problema, criterio y solución**, guía reabrible, explicación e impacto del
+  ahorro en el panel, leyenda de colores, controles de cámara, logo de la
+  pulpería en el panel y en la pared del local, nodos más grandes y etiquetas
+  más cortas para que el plano se entienda sin leer el informe.
 
 La **distribución AS-IS ya es la del local**, salvo L4, L5 y R5, que el autor
 todavía no asignó y se dejan libres. Las **canastas** se calibraron con las
@@ -58,7 +63,7 @@ productos se compraron juntos, así que la afinidad sigue siendo un supuesto. La
 **velocidad** y el **tiempo por categoría** también son supuestos. Los TO-BE
 siguen marcados como `DATOS DE PRUEBA`.
 
-## Etapas 8 a 19: modelo sobre el plano real
+## Etapas 8 a 20: modelo sobre el plano real
 
 El plano vive en `data/plano_asis.json` y trae el local de **6 × 13,1 m** con
 forma de L: el vestíbulo llega hasta `y = 3,2` y el resto del local ocupa el
@@ -135,8 +140,12 @@ npm run dev
 ```
 
 Abrir en el navegador la dirección que muestra la terminal
-(normalmente http://localhost:5173). Con el mouse se puede girar la vista y
-acercar con la rueda.
+(normalmente http://localhost:5173). Al entrar aparece una **guía** con el
+problema, el criterio de medición y la solución propuesta; se puede cerrar y
+volver a abrir con el botón **Guía** del panel. Con el mouse se puede girar la
+vista y acercar con la rueda; los botones de la esquina inferior derecha
+permiten acercar, alejar, volver a la vista general y mostrar u ocultar nodos y
+etiquetas.
 
 Para ejecutar las pruebas de la lógica (no necesitan navegador):
 
@@ -245,14 +254,16 @@ index.html    página que carga el programa
 | `asignacion_asis.json` | Asignación explícita del autor, con `null` donde todavía no confirmó el contenido. Se usa para completar la AS-IS sin inventar. |
 | `plano_asis.png` | Imagen del plano corregido (6 × 13,1 m) usada como referencia visual. |
 | `src/view/escena.js` | Escena, cámara, luces, renderer y bucle de dibujo. |
-| `src/view/local.js` | Dibuja el piso y la cuadrícula de 1 m del plano. |
-| `src/view/plano3d.js` | Dibuja pasillos, muro, estantes (con una o varias categorías), cajas, nodos de pago y entrada. |
+| `src/view/local.js` | Dibuja el piso, la cuadrícula de 1 m y la pared del fondo con el logo de la pulpería. |
+| `src/view/plano3d.js` | Dibuja pasillos, muro, estantes (con una o varias categorías), cajas, nodos de pago, entrada y etiquetas cortas. |
 | `src/view/clientes.js` | Cliente 3D, camino por nodos, ruta dibujada y animación con velocidad visual. |
-| `src/view/nombres.js` | Nombres con acentos para mostrar las categorías (11 rubros + pan). |
+| `src/view/nombres.js` | Nombres completos y nombres cortos para mostrar las categorías (11 rubros + pan). |
 | `src/view/colores.js` | Colores de las categorías para el 3D y el editor. |
+| `src/view/bienvenida.js` | Pantalla de bienvenida y guía: problema, criterio, solución y cómo leer la simulación. |
+| `src/view/vista.js` | Controles flotantes para acercar, alejar, volver a la vista general y ocultar nodos o etiquetas. |
 | `src/view/editor.js` | Editor de distribución: arrastrar categorías, deshacer, volver al AS-IS y guardar JSON. |
-| `src/view/panel.js` | Reproductor HTML: escenarios, métricas, réplica, línea de tiempo, velocidad y datos de la compra elegida. |
-| `src/main.js` | Une las piezas, maneja el reproductor (pausa, réplica, compra, velocidad y atajos) y arranca el dibujo. |
+| `src/view/panel.js` | Reproductor HTML: escenarios, explicación, impacto del ahorro, métricas, réplica, línea de tiempo, velocidad, leyenda y datos de la compra elegida. |
+| `src/main.js` | Une las piezas, maneja la guía, el reproductor (pausa, réplica, compra, velocidad y atajos), la visibilidad de nodos y el dibujo. |
 | `tests/grafo.test.js` | Pruebas del grafo y Dijkstra, incluidos los 9,70 m y 1,43 m calculados a mano. |
 | `tests/geometria.test.js` | Comprueba que los pasillos no crucen muebles, que las paradas tengan holgura y que cajas y estantes no se superpongan. |
 | `tests/ruta.test.js` | Pruebas de la ruta: estantes con varias categorías, categorías en varios estantes y los tres archivos reales. |

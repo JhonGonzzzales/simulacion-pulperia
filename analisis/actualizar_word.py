@@ -792,6 +792,17 @@ def main():
         "se inventa una compra para la animación: se reproducen las mismas canastas y "
         "rutas que el modelo usa para calcular los promedios."
     ))
+    p(doc, "Interfaz explicativa:", negrita=True, despues=3)
+    p(doc, (
+        "Para que la herramienta se entienda sin leer el informe, al abrir aparece una "
+        "guía con el problema, el criterio de medición y la solución propuesta. La guía "
+        "se puede cerrar y volver a abrir con el botón Guía del panel. El panel explica "
+        "el escenario elegido, muestra primero el ahorro estimado y después los "
+        "promedios, e incluye una leyenda con el significado de la línea de recorrido, "
+        "los nodos, los pagos y los colores de cada categoría. El 3D incorpora el logo "
+        "de la pulpería y controles para acercar, alejar, volver a la vista general y "
+        "ocultar nodos o etiquetas."
+    ))
     p(doc, "Uso de asistencia con inteligencia artificial:", negrita=True, despues=3)
     p(doc, (
         "Para escribir y depurar el código se usó un agente de código como apoyo. El "

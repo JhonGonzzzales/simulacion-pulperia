@@ -7,6 +7,20 @@
 // que la animacion salte sola a la siguiente compra.
 
 import { hacerArrastrable } from './ventana.js';
+import { colorCategoriaCss } from './colores.js';
+import { nombreCategoria } from './nombres.js';
+import logoUrl from '../../img/logo.png';
+
+const formatearNumero = (valor, decimales = 2) =>
+  valor.toFixed(decimales).replace('.', ',');
+
+function formatearDuracion(segundos) {
+  const total = Math.max(0, Math.round(segundos));
+  if (total < 60) return `${total} s`;
+  const minutos = Math.floor(total / 60);
+  const resto = total % 60;
+  return `${minutos} min ${resto} s`;
+}
 
 export function crearPanel(
   escenarios,
@@ -22,20 +36,29 @@ export function crearPanel(
     alElegirCompra = () => {},
     alElegirReplica = () => {},
     alCambiarVelocidad = () => {},
+    alAbrirGuia = () => {},
   } = controles;
 
   const panel = document.createElement('div');
   panel.className = 'panel';
   panel.innerHTML = `
     <div class="panel-cabecera">
-      <h1>Simulación de recorridos</h1>
+      <div class="panel-marca">
+        <img src="${logoUrl}" alt="Pulpería FDTEULP" class="panel-logo" />
+        <div>
+          <h1>Simulación de recorridos</h1>
+          <span class="panel-subtitulo">Pulpería FDTEULP</span>
+        </div>
+      </div>
       <div class="panel-acciones">
+        <button type="button" class="panel-guia" title="Abrir la guía: problema, criterio y solución">Guía</button>
         <button type="button" class="panel-minimizar" title="Minimizar">−</button>
         <button type="button" class="panel-cerrar" title="Cerrar">×</button>
       </div>
     </div>
     <div class="panel-cuerpo">
       <div class="botones"></div>
+      <div class="explicacion"></div>
       <div class="reproductor">
         <div class="reproductor-cabecera">
           <span class="estado-reproductor">Pausado</span>
@@ -66,6 +89,17 @@ export function crearPanel(
       </div>
       <div class="metricas"></div>
       <div class="compra"></div>
+      <details class="leyenda">
+        <summary>Cómo leer el plano</summary>
+        <ul class="leyenda-simbolos">
+          <li><span class="muestra recorrido"></span> Línea amarilla: recorrido del cliente.</li>
+          <li><span class="muestra nodo"></span> Pin gris: nodo de pasillo.</li>
+          <li><span class="muestra pago"></span> Verde: nodo de pago.</li>
+          <li><span class="muestra estante"></span> Color del estante: categoría.</li>
+          <li><span class="muestra libre"></span> Gris: estante libre.</li>
+        </ul>
+        <div class="leyenda-categorias"></div>
+      </details>
       <button type="button" class="boton-editar">Editar distribución</button>
     </div>
   `;
@@ -87,6 +121,9 @@ export function crearPanel(
   const selectorVelocidad = panel.querySelector('.selector-velocidad');
   const selectorReplica = panel.querySelector('.selector-replica');
   const cajaResumenReplica = panel.querySelector('.replica-resumen');
+  const cajaExplicacion = panel.querySelector('.explicacion');
+  const cajaLeyendaCategorias = panel.querySelector('.leyenda-categorias');
+  const botonGuia = panel.querySelector('.panel-guia');
 
   const reabrir = document.createElement('button');
   reabrir.type = 'button';
@@ -105,6 +142,7 @@ export function crearPanel(
   }
 
   botonEditar.addEventListener('click', () => alEditar());
+  botonGuia.addEventListener('click', () => alAbrirGuia());
 
   botonAnterior.addEventListener('click', () => alAnterior());
   botonSiguiente.addEventListener('click', () => alSiguiente());
@@ -223,29 +261,78 @@ export function crearPanel(
       botonReproducir.classList.toggle('activo', reproduciendo);
     },
 
+    // Explicacion corta del escenario: que se esta viendo y por que importa.
+    mostrarExplicacion({ titulo, texto, criterio }) {
+      cajaExplicacion.innerHTML = `
+        <div class="explicacion-titulo">${titulo}</div>
+        <p>${texto}</p>
+        ${criterio ? `<div class="explicacion-criterio"><strong>Criterio:</strong> ${criterio}</div>` : ''}
+      `;
+    },
+
+    // Colores de las categorias, para que el 3D se pueda leer sin adivinar.
+    mostrarLeyenda(categorias) {
+      const chips = [...categorias]
+        .sort((a, b) => nombreCategoria(a).localeCompare(nombreCategoria(b), 'es'))
+        .map(
+          (categoria) =>
+            `<span class="leyenda-chip" style="background:${colorCategoriaCss(categoria)}">${nombreCategoria(categoria)}</span>`
+        )
+        .join('');
+      cajaLeyendaCategorias.innerHTML = `
+        <div class="leyenda-titulo">Colores de categorías</div>
+        <div class="leyenda-chips">${chips}</div>
+      `;
+    },
+
     // Promedios del dia elegido, para compararlos con el promedio general.
     mostrarResumenReplica({ distanciaPromedio, tiempoPromedio, compras }) {
       cajaResumenReplica.innerHTML = `
-        <span>Día: ${distanciaPromedio.toFixed(2)} m · ${tiempoPromedio.toFixed(2)} s</span>
+        <span>Día: ${formatearNumero(distanciaPromedio)} m · ${formatearNumero(tiempoPromedio)} s</span>
         <span>${compras} compras</span>
       `;
     },
 
     // Metricas del escenario: promedios de las replicas.
-    // mejoraPorcentaje es null para el AS-IS (es la base de comparacion).
-    mostrarMetricas(resumen, nombreEscenario, mejoraPorcentaje) {
+    // base es el resumen AS-IS contra el que se mide el ahorro.
+    mostrarMetricas(resumen, nombreEscenario, mejoraPorcentaje, base = null) {
       const mejora =
-        mejoraPorcentaje === null ? '—' : `${mejoraPorcentaje.toFixed(1)}%`;
+        mejoraPorcentaje === null ? '—' : `${formatearNumero(mejoraPorcentaje, 1)}%`;
+      const distanciaBase = base?.distanciaPromedio ?? resumen.distanciaPromedio;
+      const proporcion = Math.max(
+        2,
+        Math.min(100, (resumen.distanciaPromedio / distanciaBase) * 100)
+      );
+      const ahorroDistancia = base
+        ? base.distanciaPromedio - resumen.distanciaPromedio
+        : 0;
+      const ahorroTiempo = base
+        ? base.tiempoPromedio - resumen.tiempoPromedio
+        : 0;
+      const esBase = !base || Math.abs(ahorroDistancia) < 0.005;
+      const verbo = ahorroDistancia >= 0 ? 'Ahorra' : 'Aumenta';
+
+      const impacto = esBase
+        ? '<strong>Punto de partida.</strong> Este es el local actual: la base contra la que se comparan las propuestas.'
+        : `<strong>${verbo} ${formatearNumero(Math.abs(ahorroDistancia))} m y ${formatearNumero(Math.abs(ahorroTiempo))} s por compra.</strong> En una réplica de 45 compras son ${formatearNumero(Math.abs(ahorroDistancia) * 45, 1)} m y ${formatearDuracion(Math.abs(ahorroTiempo) * 45)}.`;
 
       cajaMetricas.innerHTML = `
+        <div class="impacto ${esBase ? 'base' : 'mejora'}">
+          <div class="impacto-cabecera">
+            <span>${esBase ? 'AS-IS · base de comparación' : 'Ahorro frente al AS-IS'}</span>
+            <span>${mejora}</span>
+          </div>
+          <div class="barra"><span style="width:${proporcion}%"></span></div>
+          <p>${impacto}</p>
+        </div>
         <div class="fila"><span>Escenario</span><span class="valor">${nombreEscenario}</span></div>
-        <div class="fila"><span>Distancia promedio</span><span class="valor">${resumen.distanciaPromedio.toFixed(2)} m</span></div>
-        <div class="fila"><span>Desv. estándar</span><span class="valor">${resumen.distanciaDesviacion.toFixed(2)} m</span></div>
-        <div class="fila"><span>Compra / salida</span><span class="valor">${resumen.compraPromedio.toFixed(2)} / ${resumen.salidaPromedio.toFixed(2)} m</span></div>
-        <div class="fila"><span>Tiempo promedio</span><span class="valor">${resumen.tiempoPromedio.toFixed(2)} s</span></div>
-        <div class="fila"><span>Desv. estándar</span><span class="valor">${resumen.tiempoDesviacion.toFixed(2)} s</span></div>
+        <div class="fila"><span>Distancia promedio</span><span class="valor">${formatearNumero(resumen.distanciaPromedio)} m</span></div>
+        <div class="fila"><span>Desv. estándar</span><span class="valor">${formatearNumero(resumen.distanciaDesviacion)} m</span></div>
+        <div class="fila"><span>Compra / salida</span><span class="valor">${formatearNumero(resumen.compraPromedio)} / ${formatearNumero(resumen.salidaPromedio)} m</span></div>
+        <div class="fila"><span>Tiempo promedio</span><span class="valor">${formatearNumero(resumen.tiempoPromedio)} s</span></div>
+        <div class="fila"><span>Desv. estándar</span><span class="valor">${formatearNumero(resumen.tiempoDesviacion)} s</span></div>
         <div class="fila"><span>Mejora vs AS-IS</span><span class="valor">${mejora}</span></div>
-        <div class="nota">${resumen.totalCompras} compras simuladas</div>
+        <div class="nota">${resumen.totalCompras} compras simuladas · 30 réplicas × 45 compras</div>
       `;
     },
 
@@ -293,10 +380,10 @@ export function crearPanel(
         </div>
         <div class="fila"><span>Estantes visitados</span><span class="valor">${paradas}</span></div>
         <div class="fila"><span>Categorías cubiertas</span><span class="valor">${categorias}</span></div>
-        <div class="fila"><span>Compra</span><span class="valor">${compra.toFixed(2)} m</span></div>
-        <div class="fila"><span>Salida</span><span class="valor">${salida.toFixed(2)} m</span></div>
-        <div class="fila"><span>Total</span><span class="valor">${distancia.toFixed(2)} m</span></div>
-        <div class="fila"><span>Tiempo</span><span class="valor">${tiempo.toFixed(2)} s</span></div>
+        <div class="fila"><span>Compra</span><span class="valor">${formatearNumero(compra)} m</span></div>
+        <div class="fila"><span>Salida</span><span class="valor">${formatearNumero(salida)} m</span></div>
+        <div class="fila"><span>Total</span><span class="valor">${formatearNumero(distancia)} m</span></div>
+        <div class="fila"><span>Tiempo</span><span class="valor">${formatearNumero(tiempo)} s</span></div>
         <div class="fila"><span>Paga en</span><span class="valor">${pago}</span></div>
       `;
     },

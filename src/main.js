@@ -9,6 +9,8 @@ import {
 } from './view/clientes.js';
 import { crearPanel } from './view/panel.js';
 import { crearEditor } from './view/editor.js';
+import { crearBienvenida } from './view/bienvenida.js';
+import { crearControlesVista } from './view/vista.js';
 import { nombreCategoria } from './view/nombres.js';
 import { parsearCanastas } from './sim/canastas.js';
 import { crearGrafo } from './sim/grafo.js';
@@ -28,6 +30,32 @@ const ESCENARIOS = [
   { id: 'tobb', nombre: 'TO-BE B', archivo: '/data/asignacion_tobe_b.json' },
 ];
 
+// Texto corto por escenario. La idea es que el panel explique el problema y el
+// criterio antes de mostrar numeros, no solo una tabla de resultados.
+const EXPLICACIONES = {
+  asis: {
+    titulo: 'AS-IS · el local como está hoy',
+    texto:
+      'Esta es la distribución actual. Sirve de punto de partida: todo lo que se propone después se compara contra este recorrido.',
+    criterio:
+      'El cliente camina por los pasillos hasta el estante pendiente más cercano y después hasta la caja. No se mide en línea recta.',
+  },
+  toba: {
+    titulo: 'TO-BE A · rotación primero',
+    texto:
+      'Mueve las categorías que más se venden cerca de la entrada y de la caja, sin comprar muebles nuevos. Es la propuesta con mayor ahorro.',
+    criterio:
+      'Misma cantidad de estantes por categoría que el AS-IS. Solo cambia la ubicación de los productos.',
+  },
+  tobb: {
+    titulo: 'TO-BE B · afinidad primero',
+    texto:
+      'Agrupa categorías que suelen comprarse juntas, aunque alguna quede más lejos. La afinidad es un SUPUESTO del modelo.',
+    criterio:
+      'Prioriza que los productos relacionados estén cerca entre sí; por eso el ahorro es menor que en TO-BE A.',
+  },
+};
+
 // Datos de entrada: el plano (nodos, estantes, cajas) y las canastas.
 const plano = await (await fetch('/data/plano_asis.json')).json();
 const textoCanastas = await (await fetch('/data/canastas.csv')).text();
@@ -46,7 +74,10 @@ const resumenAsis = resumirReplicas(
 
 // Escena 3D: local y cliente (el cliente se reutiliza en todas las compras).
 const contenedor = document.querySelector('#app');
-const { escena, iniciar } = crearEscena(contenedor, plano);
+const { escena, camara, controles, iniciar, vistaGeneral } = crearEscena(
+  contenedor,
+  plano
+);
 crearLocal(escena, plano);
 
 const cliente = crearCliente();
@@ -73,6 +104,8 @@ const estado = {
   replicas: [], // los 30 dias simulados con sus compras y canastas
   replica: 0, // dia que se esta mirando
   totalPorReplica: 0,
+  nodosVisibles: true,
+  etiquetasVisibles: true,
 };
 
 const panel = crearPanel(
@@ -87,10 +120,27 @@ const panel = crearPanel(
     alElegirCompra: irACompra,
     alElegirReplica: irAReplica,
     alCambiarVelocidad: cambiarVelocidad,
+    alAbrirGuia: () => bienvenida.abrir(),
   }
 );
 panel.configurarReplicas(NUM_REPLICAS, SEMILLA_BASE);
 panel.configurarCompras(canastas.length);
+
+// Guia de bienvenida: problema, criterio y solucion en una sola pantalla.
+// Se puede volver a abrir con el boton "?" del panel.
+const bienvenida = crearBienvenida({ alElegirEscenario: cambiarEscenario });
+const sinGuia = new URLSearchParams(location.search).get('guia') === '0';
+if (!sinGuia) bienvenida.abrir({ forzar: false });
+
+// Controles de camara y visibilidad. No cambian el modelo: solo ayudan a leer
+// el plano (acercar, alejar, mostrar u ocultar nodos y etiquetas).
+crearControlesVista({
+  camara,
+  controles,
+  vistaGeneral,
+  alAlternarNodos: alternarNodos,
+  alAlternarEtiquetas: alternarEtiquetas,
+});
 
 const editor = crearEditor({
   plano,
@@ -142,6 +192,15 @@ function aplicarDistribucion(
   pausar({ actualizarPanel: false });
 
   panel.marcarActivo(id === 'custom' ? null : id);
+  panel.mostrarExplicacion(
+    EXPLICACIONES[id] ?? {
+      titulo: `${nombre}`,
+      texto:
+        'Distribución personalizada: cambiaste categorías de estante. El recorrido se recalcula con la misma lógica que los escenarios.',
+      criterio:
+        'Mismas canastas, mismas semillas y mismo plano: solo cambió qué hay en cada estante.',
+    }
+  );
 
   const replicas = correrReplicas(canastas, escenario, grafo);
   const resumen = resumirReplicas(replicas, escenario);
@@ -164,10 +223,37 @@ function aplicarDistribucion(
         100
       : null;
 
-  panel.mostrarMetricas(resumen, nombre, mejora);
+  panel.mostrarLeyenda(escenario.categorias);
+  panel.mostrarMetricas(
+    resumen,
+    nombre,
+    mejora,
+    id === 'asis' ? null : estado.baseAsis
+  );
   editor.actualizar(estado.distribucion);
+  actualizarVisibilidad();
 
   iniciarCompra(generacion, 0);
+}
+
+// Muestra u oculta nodos y etiquetas sin volver a construir la escena.
+function actualizarVisibilidad() {
+  const grupo = estado.grupoPlano;
+  if (!grupo) return;
+  if (grupo.userData.nodos) grupo.userData.nodos.visible = estado.nodosVisibles;
+  for (const etiqueta of grupo.userData.etiquetas ?? []) {
+    etiqueta.visible = estado.etiquetasVisibles;
+  }
+}
+
+function alternarNodos(visible) {
+  estado.nodosVisibles = visible;
+  actualizarVisibilidad();
+}
+
+function alternarEtiquetas(visible) {
+  estado.etiquetasVisibles = visible;
+  actualizarVisibilidad();
 }
 
 // Promedios de un dia simulado, para mostrarlos junto a la compra elegida.

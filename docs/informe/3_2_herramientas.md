@@ -59,6 +59,22 @@ de caminata de 1 m/s y 12 s por categoría. Tampoco se inventa una compra para l
 animación: se reproducen las mismas canastas y rutas que el modelo usa para
 calcular los promedios.
 
+## Interfaz explicativa
+
+Para que la herramienta se entienda sin leer el informe, al abrir aparece una
+guía con tres ideas: **el problema** (las categorías más vendidas no siempre
+están cerca de la entrada o la caja), **el criterio** (el cliente camina solo
+por los pasillos y la distancia se mide sobre el grafo, no en línea recta) y
+**la solución** (mover categorías de mayor rotación sin comprar muebles). La
+guía se puede cerrar y volver a abrir con el botón **Guía** del panel.
+
+El panel explica el escenario elegido y muestra primero el ahorro estimado; los
+promedios y desviaciones quedan debajo. Incluye una leyenda con el significado
+de la línea de recorrido, los nodos, los pagos y los colores de cada categoría.
+El 3D incorpora el logo de la pulpería en la pared del fondo y en el panel, y
+controles para acercar, alejar, volver a la vista general y ocultar nodos o
+etiquetas.
+
 ## Uso de asistencia con inteligencia artificial
 
 Para escribir y depurar el código se usó un agente de código como apoyo. El

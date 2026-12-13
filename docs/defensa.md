@@ -33,10 +33,12 @@ Qué decir de cada archivo, en lenguaje simple.
 | `src/sim/rng.js` | "Generador con semilla (mulberry32). Con la misma semilla da los mismos números, así los resultados se pueden repetir." |
 | `src/sim/canastas.js` | "Lee el CSV de ventas y lo convierte en una lista de canastas, agrupando por `venta_id`. Ignora las líneas que empiezan con #." |
 | `src/sim/metricas.js` | "Promedio y desviación estándar muestral." |
-| `src/view/plano3d.js` | "Dibuja el piso, la red de pasillos, los estantes con su etiqueta (`id · categorías`), el muro, las cajas y la entrada. Un estante con varias categorías resume la lista en el cartel." |
+| `src/view/plano3d.js` | "Dibuja el piso, la red de pasillos, los nodos, los estantes con etiqueta corta, el muro, las cajas, la entrada y el logo de la pared. Un estante con varias categorías resume la lista en el cartel." |
 | `src/view/clientes.js` | "Dibuja el cliente, la ruta como línea amarilla y lo anima nodo a nodo por el camino que calculó `src/sim`. Hace una pausa en cada parada." |
-| `src/view/panel.js` | "Es el reproductor: botones AS-IS / TO-BE A / TO-BE B, métricas de las 30 réplicas, selector de réplica, línea de tiempo de 45 compras, velocidad y datos de la compra elegida." |
-| `src/main.js` | "Es el director de orquesta: carga plano, canastas y asignación, arma el escenario, dibuja y maneja el reproductor. La simulación arranca en pausa y solo avanza cuando el usuario la reproduce." |
+| `src/view/bienvenida.js` | "Es la guía inicial: explica el problema, el criterio y la solución en una sola pantalla. Se reabre con el botón Guía." |
+| `src/view/vista.js` | "Son los controles de la cámara: acercar, alejar, volver a la vista general y ocultar nodos o etiquetas." |
+| `src/view/panel.js` | "Es el reproductor y la explicación: botones AS-IS / TO-BE A / TO-BE B, texto del escenario, tarjeta de ahorro, métricas de las 30 réplicas, selector de réplica, línea de tiempo, velocidad, leyenda y datos de la compra elegida." |
+| `src/main.js` | "Es el director de orquesta: carga plano, canastas y asignación, arma el escenario, dibuja, abre la guía y maneja el reproductor. La simulación arranca en pausa hasta que el usuario la reproduce." |
 | `scripts/comparar.js` | "Corre los tres escenarios con las mismas canastas y semillas, imprime la tabla y guarda los CSV de resultados, visitas y pagos." |
 | `tests/grafo.test.js`, `tests/geometria.test.js`, `tests/ruta.test.js`, `tests/simulacion.test.js` | "41 pruebas automáticas con `node --test`. Incluyen los casos calculados a mano (ENT→L3 = 9,70 m y ENT→PAN = 1,43 m), la validación de que ningún pasillo cruce muebles, estantes con varias categorías y categorías en varios estantes." |
 
@@ -101,6 +103,13 @@ Qué decir de cada archivo, en lenguaje simple.
 > La interfaz reproduce exactamente las mismas compras que el modelo promedia:
 > no inventa una compra aparte. El selector permite comparar un día bueno con
 > uno malo y ver el promedio de ese día junto al promedio general."
+
+*¿Cómo se entiende la aplicación sin leer el informe?*
+> "Al abrir aparece una guía con tres pasos: el problema, el criterio y la
+> solución. El panel explica en texto qué significa el escenario elegido y
+> muestra primero cuántos metros y segundos se ahorran. Debajo están los
+> promedios. La leyenda aclara qué es la línea amarilla, los nodos, los pagos y
+> cada color de categoría. La guía se puede volver a abrir con el botón Guía."
 
 *¿Por qué el cliente va a la parada más cercana y no a la más lejana primero?*
 > "Porque representa el comportamiento real: uno va tomando lo que le queda más

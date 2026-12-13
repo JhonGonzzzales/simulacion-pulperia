@@ -11,16 +11,22 @@ export function crearEscena(contenedor, plano) {
   escena.background = new THREE.Color(0x1b1f24);
 
   const camara = new THREE.PerspectiveCamera(
-    50,
+    52,
     contenedor.clientWidth / contenedor.clientHeight,
     0.1,
-    100
+    120
   );
   // Vista aerea en perspectiva: mira el local desde la entrada hacia el fondo.
   // Asi la izquierda/derecha coincide con la de una persona que entra al local
-  // y los estantes del fondo no tapan los de adelante. El objetivo se corre un
-  // poco a la derecha para que el panel de informacion no tape la vista.
-  camara.position.set(ancho / 2 + 1.5, 11, -6);
+  // y los estantes del fondo no tapan los de adelante. La camara esta mas alta
+  // y mas atras que antes para que el local entre completo y los nodos se
+  // distingan; el objetivo se corre un poco a la derecha para compensar el
+  // panel de informacion. El boton "Vista general" recupera este encuadre.
+  const posicionGeneral = new THREE.Vector3(ancho / 2 + 1.8, 11.8, -6.4);
+  const objetivoGeneral = new THREE.Vector3(ancho / 2 + 1.1, 0, 6.7);
+  camara.position.copy(posicionGeneral);
+  camara.zoom = 1.18;
+  camara.updateProjectionMatrix();
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(window.devicePixelRatio);
@@ -30,7 +36,12 @@ export function crearEscena(contenedor, plano) {
   // Permite girar y acercar la camara con el mouse (util para revisar el
   // modelo durante la defensa). Viene incluido en Three.js.
   const controles = new OrbitControls(camara, renderer.domElement);
-  controles.target.set(ancho / 2 + 1.5, 0, largo / 2 + 0.5);
+  controles.target.copy(objetivoGeneral);
+  controles.enableDamping = true;
+  controles.dampingFactor = 0.08;
+  controles.minDistance = 3.5;
+  controles.maxDistance = Math.max(24, largo * 2);
+  controles.maxPolarAngle = Math.PI / 2.05;
   controles.update();
 
   // Luz general (para que nada quede completamente negro) y una luz
@@ -63,5 +74,12 @@ export function crearEscena(contenedor, plano) {
     });
   }
 
-  return { escena, camara, renderer, iniciar };
+  return {
+    escena,
+    camara,
+    controles,
+    renderer,
+    iniciar,
+    vistaGeneral: { posicion: posicionGeneral, objetivo: objetivoGeneral, zoom: 1.18 },
+  };
 }

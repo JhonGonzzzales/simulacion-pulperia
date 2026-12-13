@@ -379,3 +379,22 @@ TO-BE B 20,19 m / 44,56 s (-5,7% / -2,7%).
 reproducir, avanzar, retroceder y cambiar la velocidad. El panel muestra la
 canasta, la ruta completa, los promedios del día y los datos de la compra.
 
+## Etapa 20 — interfaz explicativa, logo y plano más legible
+
+| Decisión | Por qué |
+|---|---|
+| Abrir con una guía de **problema → criterio → solución** | El usuario pidió que se entienda a la primera, sin leer el informe. La guía resume por qué se mide, cómo se mide y qué propone el modelo. |
+| Dejar la guía reabrible con un botón **Guía** | Si se cierra, la explicación no se pierde. El botón está siempre en la cabecera del panel. |
+| Explicar cada escenario en el panel | El AS-IS, TO-BE A y TO-BE B tienen un texto corto con su criterio. Así los números no aparecen sin contexto. |
+| Mostrar primero el **ahorro** y después la tabla | Una tarjeta con metros, segundos y equivalencia por réplica explica el impacto antes de las medias y desviaciones. |
+| Agregar leyenda de símbolos y colores | El plano tiene recorrido, nodos, pagos y categorías. La leyenda evita adivinar qué significa cada color. |
+| Usar nombres cortos en los carteles del 3D | Los nombres completos (por ejemplo "Golosinas y galletas") medían hasta 2,9 m y tapaban los estantes vecinos. Los cortos y el reparto en tres alturas reducen el solapamiento. |
+| Aumentar el tamaño de los nodos | En la vista general los pines eran casi invisibles. Ahora tienen anillo, poste y esfera más grandes. |
+| Agregar controles de cámara y visibilidad | Acercar, alejar, volver a la vista general y ocultar nodos o etiquetas permiten mirar el plano con calma durante la defensa. |
+| Poner el logo en el panel y en la pared del fondo | El local se lee como una pulpería y no como cajas sobre una cuadrícula. El logo del panel también identifica el proyecto. |
+| Guardar el encuadre general | La cámara queda más alta y atrás para que el local entre completo; el usuario puede acercarse sin perder la referencia del plano. |
+
+**Resultado:** la aplicación se entiende sin leer el informe: guía inicial,
+explicación por escenario, impacto del ahorro, leyenda, logo, nodos visibles y
+controles de vista. El modelo y los resultados no cambian.
+
