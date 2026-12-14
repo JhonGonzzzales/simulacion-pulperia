@@ -202,10 +202,26 @@
 > total y pesan más que el ahorro que se logra en abarrotes."
 
 **27. ¿Por qué TO-BE B sí mejora?**
-> "Porque mantiene las bebidas en L5 y acerca cuidado personal a I5B, junto a
-> limpieza. Esas dos categorías aparecen juntas en varias compras y el cliente
-> resuelve ambas en un solo estante. La ganancia viene del tramo de compra; la
-> salida casi no cambia."
+> "Casi toda la ganancia viene de **cuidado personal**, no de las bebidas. Al
+> compartir estante con limpieza, sobre todo en I5B, 23 de los 219 tickets que
+> incluyen cuidado personal ahorran 2,49 m en promedio. Los 11 que también
+> llevan limpieza pasan de dos paradas a una: por ejemplo, limpieza + cuidado
+> personal baja de 23,07 a 20,13 m. Bebidas se queda en L5, así que los 22
+> tickets de solo bebidas no cambian: 15,78 m. La ganancia neta es 0,24 m por
+> ticket, y la salida casi no cambia porque las cajas no se mueven."
+
+**27b. Si preguntan: ¿agrupar bebidas con snacks y golosinas no ayuda?**
+> "Casi nada, y es importante decirlo. Bebidas sigue en L5, que está a 7,39 m de
+> la entrada, y snacks y golosinas ya tienen estantes más cercanos: GALLETAS a
+> 2,77 m y SNACKS a 3,72 m. Por eso una compra de bebidas + golosinas mide
+> 16,16 m en AS-IS y también 16,16 m en TO-BE B. La agrupación no estorba, pero
+> la mejora de B no viene de ahí."
+
+**27c. ¿Y por qué TO-BE B no empeora como A?**
+> "Porque no toca la ubicación de bebidas. TO-BE A mueve bebidas fuera de L5 y
+> los tickets de solo bebidas pasan de 15,78 a 20,12 m. B conserva L5 para
+> bebidas y su cambio principal es reubicar cuidado personal; el resto de los
+> movimientos es neutro o casi neutro."
 
 **28. ¿Qué recomiendas al dueño?**
 > "No hacer una reubicación completa. Si quiere probar, mover solo cuidado
