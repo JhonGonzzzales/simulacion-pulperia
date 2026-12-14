@@ -56,16 +56,16 @@ const EXPLICACIONES = {
   toba: {
     titulo: 'TO-BE A · rotación primero',
     texto:
-      'Mueve las categorías que más se venden cerca de la entrada y de la caja, sin comprar muebles nuevos. Es la propuesta con mayor ahorro.',
+      'Mueve las categorías de mayor rotación en unidades cerca de la entrada, sin comprar muebles nuevos. Con las ventas reales por ticket, aleja bebidas de L5 y no reduce el promedio.',
     criterio:
       'Misma cantidad de estantes por categoría que el AS-IS. Solo cambia la ubicación de los productos.',
   },
   tobb: {
     titulo: 'TO-BE B · afinidad primero',
     texto:
-      'Agrupa categorías que suelen comprarse juntas, aunque alguna quede más lejos. La afinidad es un SUPUESTO del modelo.',
+      'Agrupa categorías que suelen comprarse juntas y mantiene bebidas en L5. Con las ventas reales por ticket es la que más reduce la distancia promedio, aunque la mejora es pequeña.',
     criterio:
-      'Prioriza que los productos relacionados estén cerca entre sí; por eso el ahorro es menor que en TO-BE A.',
+      'Misma cantidad de estantes por categoría que el AS-IS. Prioriza que los productos relacionados estén cerca entre sí.',
   },
 };
 
@@ -85,14 +85,14 @@ const resumenAsis = resumirReplicas(
   escenarioAsis
 );
 
-// TO-BE A tambien se carga al inicio para comparar la MISMA canasta de ejemplo
+// TO-BE B tambien se carga al inicio para comparar la MISMA canasta de ejemplo
 // en las dos distribuciones, sin esperar a que el usuario cambie de escenario.
-const datosTobeA = await (await fetch('/data/asignacion_tobe_a.json')).json();
-const escenarioTobeA = crearEscenario(plano, datosTobeA);
+// Es la propuesta con mejor promedio usando las ventas reales por ticket.
+const datosTobeB = await (await fetch('/data/asignacion_tobe_b.json')).json();
+const escenarioTobeB = crearEscenario(plano, datosTobeB);
 
-// Canastas de ejemplo para el modo simple. El autor las toma como compras
-// tipicas reales; no son el detalle de un ticket observado. Se usan para
-// mostrar el efecto de la ubicacion con pocos numeros.
+// Canastas de ejemplo para el modo simple. Se usan para mostrar el efecto de
+// la ubicacion con pocos numeros; no representan el promedio de las ventas.
 const EJEMPLOS = [
   {
     id: 'basico',
@@ -109,7 +109,7 @@ const EJEMPLOS = [
 const ejemplos = EJEMPLOS.map((ejemplo) => ({
   ...ejemplo,
   asis: calcularRuta(ejemplo.categorias, escenarioAsis, grafo),
-  toba: calcularRuta(ejemplo.categorias, escenarioTobeA, grafo),
+  tobb: calcularRuta(ejemplo.categorias, escenarioTobeB, grafo),
 }));
 
 // Escena 3D: local y cliente (el cliente se reutiliza en todas las compras).
@@ -151,7 +151,7 @@ const estado = {
   seleccionEdicion: null, // { desde, categoria } pendiente de destino
   demo: null, // recorrido de ejemplo (no es una compra de las replicas)
   ejemplo: 0, // canasta de ejemplo elegida en el modo simple
-  ejemplos, // canastas de ejemplo ya calculadas para AS-IS y TO-BE A
+  ejemplos, // canastas de ejemplo ya calculadas para AS-IS y TO-BE B
 };
 
 const panel = crearPanel(
@@ -306,7 +306,7 @@ function aplicarDistribucion(
   const resumen = resumirReplicas(replicas, escenario);
 
   // La interfaz reproduce las mismas compras que resumio el modelo: cada
-  // replica trae sus 45 canastas y la ruta ya calculada.
+  // replica trae sus 219 compras reales y la ruta ya calculada.
   estado.replicas = replicas;
   estado.replica = 0;
   estado.totalPorReplica = replicas[0]?.compras.length ?? 0;
@@ -518,7 +518,7 @@ function animarCompra(compra, canasta, meta) {
 
 // Recorrido de ejemplo: no sale de las replicas. Se calcula con la canasta
 // elegida sobre la distribucion que se esta mostrando, para comparar la MISMA
-// compra entre AS-IS y TO-BE A.
+// compra entre AS-IS y TO-BE B.
 function iniciarDemo(ejemplo, { reproducir = false } = {}) {
   if (!estado.escenario || !ejemplo) return;
 

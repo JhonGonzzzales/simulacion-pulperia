@@ -2,15 +2,15 @@
 # Las distancias y tiempos observados se generaron desde la simulacion con ruido fijo.
 # Solo sirven para probar el procedimiento de la seccion 3.4. Reemplazar por mediciones reales.
 recorrido,canasta,paradas,distancia_simulada_m,distancia_observada_simulada_m,tiempo_simulado_s,tiempo_observado_simulado_s,error_pct
-1,"limpieza + pan + snacks",3,21.25,21.89,57.25,59.54,-2.91
-2,"congelados + hogar + pan",3,21.94,21.28,57.94,56.78,3.09
-3,"cigarrillos + mascotas + pan",3,34.18,35.89,70.18,68.07,-4.76
-4,"bebidas + pan",2,16.46,16.30,40.46,41.67,1.01
-5,"abarrotes + bebidas + pan",3,20.80,21.22,56.80,57.37,-1.96
-6,"abarrotes",1,20.12,19.32,32.12,33.73,4.17
-7,"abarrotes + pan",2,20.80,21.63,44.80,44.35,-3.85
-8,"abarrotes + bebidas + pan",3,20.80,21.01,56.80,57.94,-0.99
-9,"limpieza + pan",2,20.81,20.39,44.81,44.81,2.04
-10,"abarrotes + pan",2,20.80,22.05,44.80,43.01,-5.66
-11,"cuidado_personal + pan",2,22.12,22.12,46.12,47.50,0.00
-12,"abarrotes + pan",2,20.80,21.22,44.80,45.25,-1.96
+1,"abarrotes + bebidas + cuidado_personal + golosinas + limpieza",5,27.79,28.62,87.79,91.30,-2.91
+2,"pan",1,13.60,13.19,25.60,25.09,3.09
+3,"bebidas",1,15.78,16.57,27.78,26.95,-4.76
+4,"abarrotes",1,20.12,19.92,32.12,33.08,1.01
+5,"abarrotes + bebidas + congelados + cuidado_personal + golosinas + limpieza",6,29.47,30.06,101.47,102.48,-1.96
+6,"abarrotes + bebidas + congelados + cuidado_personal + hogar + limpieza + snacks",7,33.71,32.36,117.71,123.60,4.17
+7,"bebidas",1,15.78,16.41,27.78,27.50,-3.85
+8,"pan",1,13.60,13.74,25.60,26.11,-0.99
+9,"pan",1,13.60,13.33,25.60,25.60,2.04
+10,"pan",1,13.60,14.42,25.60,24.58,-5.66
+11,"pan",1,13.60,13.60,25.60,26.37,0.00
+12,"pan",1,13.60,13.87,25.60,25.86,-1.96

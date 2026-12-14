@@ -76,7 +76,7 @@ export function crearPanel(
         <div class="comparador-ahorro"></div>
         <div class="comparador-acciones">
           <button type="button" data-accion="ver-asis">Ver en AS-IS</button>
-          <button type="button" data-accion="ver-toba" class="principal">Ver en TO-BE A</button>
+          <button type="button" data-accion="ver-tobb" class="principal">Ver en TO-BE B</button>
         </div>
         <p class="comparador-nota">
           Misma canasta y mismas reglas de recorrido. Solo cambia dónde está
@@ -132,6 +132,7 @@ export function crearPanel(
     </div>
   `;
 
+  let comprasPorReplica = 45;
   const contenedorBotones = panel.querySelector('.botones');
   const cajaMetricas = panel.querySelector('.metricas');
   const cajaCompra = panel.querySelector('.compra');
@@ -146,7 +147,7 @@ export function crearPanel(
   const cajaComparadorFilas = panel.querySelector('.comparador-filas');
   const cajaComparadorAhorro = panel.querySelector('.comparador-ahorro');
   const botonVerAsis = panel.querySelector('[data-accion="ver-asis"]');
-  const botonVerToba = panel.querySelector('[data-accion="ver-toba"]');
+  const botonVerTobb = panel.querySelector('[data-accion="ver-tobb"]');
 
   const estadoReproductor = panel.querySelector('.estado-reproductor');
   const indiceCompra = panel.querySelector('.indice-compra');
@@ -217,7 +218,7 @@ export function crearPanel(
   });
 
   botonVerAsis.addEventListener('click', () => alVerEjemplo('asis'));
-  botonVerToba.addEventListener('click', () => alVerEjemplo('toba'));
+  botonVerTobb.addEventListener('click', () => alVerEjemplo('tobb'));
 
   botonAnterior.addEventListener('click', () => alAnterior());
   botonSiguiente.addEventListener('click', () => alSiguiente());
@@ -290,7 +291,7 @@ export function crearPanel(
       aplicarModo(nuevo, { avisar: false });
     },
 
-    // Comparacion de la MISMA canasta en AS-IS y TO-BE A. No depende del
+    // Comparacion de la MISMA canasta en AS-IS y TO-BE B. No depende del
     // escenario que se este mostrando: es una referencia fija para entender el
     // efecto de la ubicacion sin cambiar de compra.
     mostrarComparacion({ ejemplos = [], seleccionado = 0 } = {}) {
@@ -314,9 +315,9 @@ export function crearPanel(
 
       const ejemplo = ejemplos[indice];
       const asis = ejemplo.asis;
-      const toba = ejemplo.toba;
-      const ahorroDistancia = asis.distanciaTotal - toba.distanciaTotal;
-      const ahorroTiempo = asis.tiempo - toba.tiempo;
+      const tobb = ejemplo.tobb;
+      const ahorroDistancia = asis.distanciaTotal - tobb.distanciaTotal;
+      const ahorroTiempo = asis.tiempo - tobb.tiempo;
 
       cajaComparadorCanasta.innerHTML = ejemplo.categorias
         .map((categoria) => nombreCategoria(categoria))
@@ -329,9 +330,9 @@ export function crearPanel(
           <span>${formatearNumero(asis.tiempo)} s</span>
         </div>
         <div class="comparador-fila tobe">
-          <span class="comparador-etiqueta">TO-BE A</span>
-          <span>${formatearNumero(toba.distanciaTotal)} m</span>
-          <span>${formatearNumero(toba.tiempo)} s</span>
+          <span class="comparador-etiqueta">TO-BE B</span>
+          <span>${formatearNumero(tobb.distanciaTotal)} m</span>
+          <span>${formatearNumero(tobb.tiempo)} s</span>
         </div>
       `;
 
@@ -354,7 +355,7 @@ export function crearPanel(
       aviso.classList.toggle('visible', Boolean(texto));
     },
 
-    // En un recorrido de ejemplo no hay 45 compras ni replica: se ocultan la
+    // En un recorrido de ejemplo no hay compras de replica: se ocultan la
     // linea de tiempo y el selector de dia para no confundir.
     marcarDemo(activo) {
       panel.classList.toggle('demo', Boolean(activo));
@@ -384,6 +385,7 @@ export function crearPanel(
 
     // Prepara la linea de tiempo con el numero de compras de cada replica.
     configurarCompras(total) {
+      comprasPorReplica = total;
       lineaTiempo.max = String(Math.max(1, total));
       lineaTiempo.value = '1';
       indiceCompra.textContent = `Compra 1 / ${total}`;
@@ -480,7 +482,7 @@ export function crearPanel(
 
       const impacto = esBase
         ? '<strong>Punto de partida.</strong> Este es el local actual: la base contra la que se comparan las propuestas.'
-        : `<strong>${verbo} ${formatearNumero(Math.abs(ahorroDistancia))} m y ${formatearNumero(Math.abs(ahorroTiempo))} s por compra.</strong> En una réplica de 45 compras son ${formatearNumero(Math.abs(ahorroDistancia) * 45, 1)} m y ${formatearDuracion(Math.abs(ahorroTiempo) * 45)}.`;
+        : `<strong>${verbo} ${formatearNumero(Math.abs(ahorroDistancia))} m y ${formatearNumero(Math.abs(ahorroTiempo))} s por compra.</strong> En una réplica de ${comprasPorReplica} compras son ${formatearNumero(Math.abs(ahorroDistancia) * comprasPorReplica, 1)} m y ${formatearDuracion(Math.abs(ahorroTiempo) * comprasPorReplica)}.`;
 
       cajaMetricas.innerHTML = `
         <div class="impacto ${esBase ? 'base' : 'mejora'}">
@@ -498,7 +500,7 @@ export function crearPanel(
         <div class="fila"><span>Tiempo promedio</span><span class="valor">${formatearNumero(resumen.tiempoPromedio)} s</span></div>
         <div class="fila"><span>Desv. estándar</span><span class="valor">${formatearNumero(resumen.tiempoDesviacion)} s</span></div>
         <div class="fila"><span>Mejora vs AS-IS</span><span class="valor">${mejora}</span></div>
-        <div class="nota">${resumen.totalCompras} compras simuladas · 30 réplicas × 45 compras</div>
+        <div class="nota">${resumen.totalCompras} compras simuladas · 30 réplicas × ${comprasPorReplica} compras</div>
       `;
     },
 

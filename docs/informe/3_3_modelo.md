@@ -88,14 +88,12 @@ En cada réplica se eligen al azar tantas canastas como ventas tenga el archivo,
 con reposición (una venta puede salir más de una vez). Así se generan "días"
 distintos a partir de la misma información.
 
-Por indicación del autor, las canastas se **asumen como reales**. El sistema de
-ventas no entrega el detalle por ticket, así que `data/canastas.csv` contiene
-**45 canastas** calibradas con la rotación de 30 días: se conservó el tamaño de
-las canastas anteriores (13 de una categoría, 23 de dos y 9 de tres) y cada
-categoría se sorteó con probabilidad proporcional a sus unidades vendidas. La
-semilla es 20261212 y el script que las genera es
-`analisis/canastas_rotacion.py`. El archivo declara ese origen; cuando exista el
-detalle de tickets se puede reemplazar sin cambiar el código.
+Las canastas actuales son **219 ventas reales por ticket** del reporte del 1 al
+14 de diciembre de 2026. Cada fecha-hora distinta es una venta y las filas
+repetidas de un mismo cliente en esa venta se agrupan en una sola canasta; no se
+guardan nombres de clientes. `data/canastas.csv` contiene una fila por categoría
+de cada ticket y lo genera `analisis/canastas_ventas.py`. El 85,8% de los tickets
+tiene una sola categoría y el promedio es 1,40 categorías por ticket.
 
 ## Regla de recorrido
 
@@ -149,7 +147,7 @@ porque el estudio se concentra en el recorrido.
 ## Réplicas y reproducibilidad
 
 Como las canastas se eligen al azar, una sola corrida no alcanza. El experimento
-se repite **30 veces** con semillas distintas (1 a 30) y 45 compras por réplica.
+se repite **30 veces** con semillas distintas (1 a 30) y 219 compras por réplica.
 Se reporta:
 
 - el promedio por compra de cada réplica,
@@ -172,8 +170,8 @@ personas que corran el programa obtienen exactamente la misma tabla.
 | Velocidad de caminata | 1,0 m/s | Real aproximado (indicado por el autor) |
 | Tiempo por categoría | 12 s | Real aproximado (acepta 12 a 15 s) |
 | Número de réplicas | 30 | Decisión de diseño |
-| Compras por réplica | 45 (igual al número de canastas del archivo) | Decisión de diseño |
-| Canastas | 45 canastas calibradas con la rotación de 30 días | Asumidas reales por el autor; origen declarado |
+| Compras por réplica | 219 (igual al número de canastas del archivo) | Decisión de diseño |
+| Canastas | 219 ventas reales por ticket del 1 al 14 de diciembre de 2026 | Real |
 
 Los parámetros de tiempo se cambian en `src/sim/config.js`; la geometría en
 `data/plano_asis.json`; la distribución en `data/asignacion_*.json`. La lógica
@@ -216,3 +214,4 @@ Los resultados que produce este modelo se presentan en el capítulo 4.
 ![Plano AS-IS con la distribución real](../evidencias/etapa13_plano_asis.png)
 
 *Figura 2. Plano AS-IS corregido (6 × 13,1 m en L) con la distribución real confirmada de los 26 estantes.*
+

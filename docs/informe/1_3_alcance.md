@@ -56,12 +56,12 @@
   con lácteos y congelados.
 - **Pan casero:** se vende en bolsas de 5 o 10 panes (o múltiplos). El modelo
   solo cuenta la categoría `pan`, no la cantidad de panes ni de bolsas.
-- **TO-BE como propuestas:** las alternativas A y B son propuestas. A usa la
-  rotación de 30 días; B usa afinidades porque no hay detalle de tickets.
-- **Canastas asumidas como reales:** por indicación del autor, las 45 canastas
-  se toman como reales. Se calibraron con la rotación de 30 días porque el
-  sistema no entrega el detalle por ticket; su origen queda declarado en
-  `data/canastas.csv`.
+- **TO-BE como propuestas:** las alternativas A y B son propuestas. A ordena
+  por rotación en unidades; B agrupa categorías afines.
+- **Canastas reales por ticket:** las 219 canastas salen del reporte de ventas
+  por ticket del 1 al 14 de diciembre de 2026. Cada fecha-hora es una venta y
+  las filas repetidas del cliente se agrupan en una sola canasta; no se guardan
+  nombres de clientes. El 85,8% de los tickets tiene una sola categoría.
 - **Regla de pago:** el cliente paga en el nodo de pago más cercano de cualquier
   caja, regla aceptada para el modelo. En el plano actual `P2` se usa poco porque
   el pasillo derecho está bloqueado por la caja C2; `P1` y `P1W` concentran la

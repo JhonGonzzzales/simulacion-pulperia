@@ -54,7 +54,7 @@ aproximados:
 | Tiempo fijo por categoría | 12 s | `src/sim/config.js` | REAL APROXIMADO (autor acepta 12 a 15 s) |
 | Regla de pago | nodo de pago más cercano | `src/sim/ruta.js` | ACEPTADA para el modelo |
 | Estante usado por categoría | el más cercano; no distingue productos | `src/sim/ruta.js` | Limitación declarada |
-| Canastas de compra | 45 canastas calibradas con la rotación de 30 días | `data/canastas.csv` | ASUMIDAS REALES por el autor; origen declarado |
+| Canastas de compra | 219 ventas reales por ticket del 1 al 14 de diciembre de 2026 | `data/canastas.csv` | REAL; cada fecha-hora es una venta; filas repetidas del cliente agrupadas |
 
 ---
 
@@ -492,4 +492,35 @@ bolsas de pan; frente con caja y exhibidores), fechada el 14 de diciembre de
 mascotas en R1), editor con reglas de frío actualizadas y documentación que trata
 los valores aproximados como reales aproximados. Queda pendiente la validación
 externa con recorridos observados.
+
+## Etapa 26 — fecha de fotos y preparación de Cloudflare
+
+| Decisión | Por qué |
+|---|---|
+| Fechar las fotos del Anexo C | El autor indicó poner el 14 de diciembre de 2026. |
+| Agregar `.nvmrc` y `wrangler.jsonc` | El proyecto se publica como Worker de Cloudflare con assets estáticos en `./dist`; Node 22 fija la compilación. |
+
+## Etapa 27 — plantilla de validación observada
+
+| Decisión | Por qué |
+|---|---|
+| Crear `docs/recorridos_observados.csv` | Deja listas las columnas para los 10 a 15 recorridos reales de la sección 3.4 sin inventar mediciones. |
+
+## Etapa 28 — ventas reales por ticket y nuevo mejor escenario
+
+| Decisión | Por qué |
+|---|---|
+| Usar el reporte real del 1 al 14 de diciembre | El autor entregó 589 filas de productos. Cada fecha-hora distinta es una venta (219 tickets) y las filas repetidas de un mismo cliente en esa venta se agrupan en una canasta. No se guardan nombres de clientes. |
+| Mapear 5 productos nuevos | `SUPREMA 5 K.` → abarrotes; `ALCOHOL BERMEJO 1 L` → bebidas; `ELITE ALOE 8U`, `PERLITA INSTITUCIONAL 500 SERV` y `OLA MAXIMUS LIMPIA BAÑOS 800ML RECARGA` → limpieza. Se documentan en `analisis/canastas_ventas.py`. |
+| Reemplazar las 45 canastas calibradas por 219 tickets reales | Las canastas calibradas tenían 1,91 categorías por compra; las ventas reales tienen 1,40 y 85,8% de tickets de una sola categoría (140 son solo pan). Usar los tickets reales evita inflar el efecto de las canastas grandes. |
+| Comparar el modo simple contra TO-BE B | Con los tickets reales TO-BE B es la única propuesta que mejora el promedio; TO-BE A empeora porque aleja bebidas de L5. El modo simple debe mostrar la mejor alternativa. |
+| Documentar que TO-BE A no se recomienda | Mueve bebidas de L5 a L2/L3/I4; las compras de solo bebidas (18,4% de los tickets) pasan de 15,78 m a 20,12 m y el ahorro de abarrotes no lo compensa. |
+| Recomendar cautela con TO-BE B | Su mejora es 0,24 m / 0,24 s por compra, menor que la desviación estándar entre réplicas (0,42 m). Conviene probar solo el acercamiento de cuidado personal a I5B y repetir con más semanas de ventas. |
+| Mantener los scripts anteriores | `analisis/canastas_rotacion.py` queda como historial; el generador actual es `analisis/canastas_ventas.py`. |
+
+**Resultado:** AS-IS 16,34 m / 33,13 s; TO-BE A 16,61 m / 33,40 s (−1,6% /
+−0,8%); TO-BE B 16,10 m / 32,89 s (+1,5% / +0,7%). El modo simple compara
+AS-IS contra TO-BE B con ejemplos de 29,92 → 25,08 m y 27,41 → 24,40 m. Las
+capturas actuales están en `docs/evidencias/etapa28_modo_simple.png`,
+`docs/evidencias/etapa28_tobe_b.png` y `docs/evidencias/etapa28_edicion_3d.png`.
 

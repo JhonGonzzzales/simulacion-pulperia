@@ -49,9 +49,9 @@ y cambiar el dibujo sin alterar los resultados.
 
 La visualización funciona como un reproductor de video: la simulación arranca
 **en pausa** y el usuario elige qué compra mirar antes de reproducirla. El panel
-permite cambiar de réplica (día), recorrer las 45 compras con una línea de
-tiempo, avanzar o retroceder, y ajustar la velocidad visual entre 1× y 8×. Los
-atajos `Espacio`, `←` y `→` cumplen las mismas funciones que los botones.
+permite cambiar de réplica (día), recorrer las **219 compras reales** con una
+línea de tiempo, avanzar o retroceder, y ajustar la velocidad visual entre 1× y
+8×. Los atajos `Espacio`, `←` y `→` cumplen las mismas funciones que los botones.
 
 La velocidad visual **no cambia el modelo**: solo acelera o frena el dibujo. Los
 tiempos del informe siguen calculándose con la distancia recorrida, la velocidad
@@ -80,17 +80,16 @@ etiquetas.
 Para que la herramienta se entienda a la primera, la aplicación abre en **modo
 simple**. En lugar de mostrar todas las métricas, compara una **misma canasta
 de ejemplo** en dos distribuciones: el local actual (AS-IS) y la propuesta
-TO-BE A. El panel indica los metros, los segundos y el ahorro de esa compra, y
-permite dibujar el recorrido en el 3D con **Ver en AS-IS** o **Ver en TO-BE A**.
-Las canastas de ejemplo (pan + abarrotes + cuidado personal: 29,92 → 23,40 m; y
-abarrotes + limpieza + cuidado personal: 27,41 → 23,07 m) son compras típicas
-asumidas por el autor para explicar el efecto de la ubicación; no son el detalle
-de un ticket observado.
+**TO-BE B**. El panel indica los metros, los segundos y el ahorro de esa compra,
+y permite dibujar el recorrido en el 3D con **Ver en AS-IS** o **Ver en TO-BE B**.
+Las canastas de ejemplo (pan + abarrotes + cuidado personal: 29,92 → 25,08 m; y
+abarrotes + limpieza + cuidado personal: 27,41 → 24,40 m) son ilustrativas y no
+representan el promedio real de las ventas.
 
 El botón **Modo simple / Modo técnico** cambia a la vista completa: réplica
-(día), línea de tiempo de 45 compras, velocidad visual, promedios con desviación
-estándar, visitas y datos de la compra. La preferencia se guarda en el
-navegador. En ambos modos la simulación arranca **en pausa** y los resultados
+(día), línea de tiempo de 219 compras, velocidad visual, promedios con
+desviación estándar, visitas y datos de la compra. La preferencia se guarda en
+el navegador. En ambos modos la simulación arranca **en pausa** y los resultados
 del modelo no cambian.
 
 ## Edición dentro del plano 3D

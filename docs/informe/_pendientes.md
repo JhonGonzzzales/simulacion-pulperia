@@ -11,7 +11,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 2 | Ubicación exacta de la puerta y de las cajas | 2.1, 3.3 | **Real aproximado:** tomado del croquis actualizado |
 | 3 | Lista definitiva de categorías | 1.3, 3.1 | **Hecho:** 11 categorías comerciales + pan como punto de venta |
 | 4 | Posición actual de cada categoría (croquis) | 3.1, 3.3 | **Hecho:** 26 estantes confirmados; T2 es refri pequeño y mascotas está en R1 |
-| 5 | Ventas reales (categorías por venta) | 3.1, 4 | **Asumidas reales** por el autor: 45 canastas calibradas con la rotación de 30 días; si el sistema entrega tickets, reemplazar |
+| 5 | Ventas reales (categorías por venta) | 3.1, 4 | **Hecho:** reporte por ticket del 1 al 14 de diciembre (219 tickets, 306 filas de categorías); script `analisis/canastas_ventas.py`; conviene repetir con más semanas |
 | 6 | Ventas por día y clientes por hora | 1.1, 2.1 | Falta |
 | 7 | Velocidad de caminata | 3.3 | **Real aproximado:** 1,0 m/s indicado por el autor; se puede refinar con cronómetro |
 | 8 | Tiempo de tomar un producto | 3.3 | **Real aproximado:** 12 s por categoría (el autor acepta 12 a 15 s) |
@@ -47,7 +47,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 3.2 | `3_2_herramientas.md` | **Reemplaza la versión SimPy del Word** |
 | 3.3 | `3_3_modelo.md` | Reescrita con 45 nodos, 28 pasillos, distribución multestante y pan separado |
 | 3.4 | `3_4_validacion.md` y Word | 54 pruebas y validación geométrica; validación externa pendiente |
-| 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real (26 estantes) y valores reales aproximados** |
+| 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real, 219 ventas reales por ticket y valores reales aproximados** |
 | 5.1–5.2 | `5_conclusiones.md` y Word | Conclusiones y recomendaciones preliminares |
 | Referencias | `referencias.md` y Word | Fuentes verificables; falta ajustar al formato de la carrera |
 | Anexos | `anexos.md` y Word | Datos, figuras y fotografías del local fechadas el 14/12/2026 |
@@ -263,3 +263,25 @@ productos normales por ser mueble solo de frío. La AS-IS sigue siendo válida
 porque los lácteos están solo en T2. Los resultados numéricos no cambiaron; las
 visitas de mascotas pasan de T3 a R1. Queda como único pendiente de fondo la
 validación externa con 10 a 15 recorridos observados.
+
+## Actualización de la etapa 28 (ventas reales por ticket)
+
+El autor entregó el reporte de ventas del **1 al 14 de diciembre de 2026**
+(`reportes_2026-12-01_a_2026-12-14.csv`). Cada fecha-hora distinta es una venta y
+las filas repetidas de un mismo cliente en esa venta se agrupan en una sola
+canasta. El script `analisis/canastas_ventas.py` generó `data/canastas.csv` con
+**219 tickets** y 306 filas de categorías; no se guardan nombres de clientes. Se
+mapearon 5 productos nuevos del reporte a categorías del modelo.
+
+Resultado: el 85,8% de los tickets tiene una sola categoría (140 son solo pan) y
+el promedio es 1,40 categorías por ticket. Los resultados cambiaron:
+
+- AS-IS: 16,34 m / 33,13 s.
+- TO-BE A: 16,61 m / 33,40 s (−1,6% / −0,8%, empeora).
+- TO-BE B: 16,10 m / 32,89 s (+1,5% / +0,7%, mejor).
+
+El modo simple ahora compara AS-IS contra TO-BE B, la mejor propuesta con estos
+datos, y las canastas de ejemplo se recalcularon con B. Se actualizaron CSV,
+validación simulada, figuras, README, informe y Word. Sigue pendiente la
+validación con 10 a 15 recorridos observados y, si es posible, repetir el cálculo
+con un periodo de ventas más largo.

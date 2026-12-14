@@ -1,10 +1,11 @@
 # 4. Resultados y propuesta de mejora
 
 > **BORRADOR.** La distribución AS-IS es la del local en los **26 estantes**
-> confirmados (incluidos L1, L2, L4, L5, R5 y mascotas en R1). Las canastas, la
+> confirmados (incluidos L1, L2, L4, L5, R5 y mascotas en R1). Las canastas son
+> las **219 ventas reales por ticket** del 1 al 14 de diciembre de 2026. La
 > velocidad (1,0 m/s) y el tiempo por categoría (12 s) se toman como reales
-> aproximados por indicación del autor; los TO-BE son propuestas. Falta la
-> validación con recorridos observados.
+> aproximados; los TO-BE son propuestas. Falta la validación con recorridos
+> observados.
 
 ## Condiciones de la corrida
 
@@ -12,29 +13,36 @@
   Dijkstra.
 - Distribución AS-IS: levantamiento real del local (26 estantes; los 26 con
   categoría).
-- TO-BE A y B: propuestas de prueba; conservan el número de estantes por
-  categoría del AS-IS.
+- Canastas: **219 ventas reales por ticket** del reporte del 1 al 14 de
+  diciembre de 2026. Cada fecha-hora es un ticket; las filas repetidas de un
+  mismo cliente en esa venta se agrupan en una sola canasta. 85,8% de los
+  tickets tienen una sola categoría y el promedio es 1,40 categorías por ticket.
+- TO-BE A y B: propuestas; conservan el número de estantes por categoría del
+  AS-IS.
 - 30 réplicas con semillas 1 a 30.
-- 45 compras por réplica (1.350 compras en total por escenario).
+- 219 compras por réplica (6.570 compras en total por escenario).
 - Las mismas canastas y las mismas semillas en los tres escenarios; solo cambia
   el archivo de distribución.
-- Velocidad de caminata: 1.0 m/s. Tiempo fijo por categoría: 12 s.
-- Comando que genera los datos: `npm run comparar`.
+- Velocidad de caminata: 1,0 m/s. Tiempo fijo por categoría: 12 s (valores
+  reales aproximados indicados por el autor).
+- Comandos que generan los datos: `python analisis/canastas_ventas.py
+  <reporte.csv>` y `npm run comparar`.
 
 ## Comparación de los tres escenarios
 
 | Escenario | Compra | Salida | Total | Desv. est. | Tiempo | Desv. est. | Mejora distancia | Mejora tiempo |
 |---|---|---|---|---|---|---|---|---|
-| AS-IS | 13,55 m | 6,57 m | 20,13 m | 0,67 m | 44,50 s | 1,80 s | — | — |
-| TO-BE A (rotación) | 12,24 m | 6,57 m | 18,81 m | 0,68 m | 43,18 s | 1,83 s | **6,5%** | **3,0%** |
-| TO-BE B (afinidad) | 13,36 m | 6,57 m | 19,93 m | 0,62 m | 44,31 s | 1,74 s | **1,0%** | **0,4%** |
+| AS-IS | 9,85 m | 6,50 m | 16,34 m | 0,42 m | 33,13 s | 1,43 s | — | — |
+| TO-BE A (rotación) | 10,10 m | 6,51 m | 16,61 m | 0,40 m | 33,40 s | 1,41 s | **−1,6%** | **−0,8%** |
+| TO-BE B (afinidad) | 9,60 m | 6,50 m | 16,10 m | 0,38 m | 32,89 s | 1,39 s | **1,5%** | **0,7%** |
 
-La **TO-BE A** es la que más reduce el recorrido: 1,32 m menos por compra en
-promedio. La **TO-BE B** apenas reduce 0,20 m. En los dos casos la mejora viene
-toda del tramo de **compra**; la **salida** no cambia (6,57 m en los tres
-escenarios) porque las dos cajas y la puerta no se mueven. Con los 26 estantes
-confirmados (L4, L5 y R5 ya cerca de la entrada), el AS-IS mejora y el margen de
-las propuestas se reduce.
+Con las ventas reales, **TO-BE B** es la única que reduce el recorrido:
+0,24 m y 0,24 s menos por compra en promedio (1,5% y 0,7%). **TO-BE A empeora**
+0,27 m y 0,27 s por compra (−1,6% y −0,8%). La mejora viene del tramo de
+**compra**; la **salida** cambia apenas porque cambia el nodo de pago elegido
+(6,50 m en AS-IS y TO-BE B; 6,51 m en TO-BE A). La diferencia entre AS-IS y
+TO-BE B (0,24 m) es menor que la desviación estándar entre réplicas del AS-IS
+(0,42 m): la mejora es pequeña y debe leerse con cautela.
 
 ![Comparación de distancia y tiempo por escenario](../evidencias/etapa13_comparacion.png)
 
@@ -42,15 +50,20 @@ las propuestas se reduce.
 
 ## Por qué la mejora en tiempo es menor que la de distancia
 
-En el AS-IS, una compra promedio dura 44,50 s. De ese total, 20,13 s son
-caminata (distancia total a 1 m/s) y los 24,37 s restantes son el tiempo fijo de
-búsqueda y toma de productos (≈2,03 categorías × 12 s).
+En el AS-IS, una compra promedio dura 33,13 s. De ese total, 16,34 s son
+caminata (distancia total a 1 m/s) y los 16,80 s restantes son el tiempo fijo de
+búsqueda y toma de productos (1,40 categorías × 12 s).
 
-Por eso, aunque la TO-BE A reduce la distancia 6,5%, el tiempo baja solo 3,0%:
-reubicar categorías acorta el camino, pero no reduce el tiempo que el cliente
-pasa frente al estante buscando el producto. Para bajar el tiempo de forma
-significativa habría que actuar también sobre el surtido, la señalización o el
-tiempo de atención.
+Por eso la mejora en tiempo (0,7%) es menor que la de distancia (1,5%): reubicar
+categorías acorta el camino, pero no reduce el tiempo que el cliente pasa frente
+al estante buscando el producto. Para bajar el tiempo de forma significativa
+habría que actuar también sobre el surtido, la señalización o el tiempo de
+atención.
+
+La diferencia con las canastas calibradas anteriores (que tenían 1,91 categorías
+por compra y daban AS-IS 20,13 m / 44,50 s) se explica porque las ventas reales
+son mucho más pequeñas: el 85,8% de los tickets lleva una sola categoría y 140 de
+219 son solo pan.
 
 ## Ejemplo de una compra
 
@@ -68,23 +81,23 @@ El cliente hace **tres paradas**, una por categoría, y paga en `P1`. Tiempo:
 
 ## Visitas por estante (AS-IS)
 
-Sobre 1.350 compras. Una compra puede visitar varios estantes, por eso los
+Sobre 6.570 compras. Una compra puede visitar varios estantes, por eso los
 porcentajes no suman 100%.
 
 | Estante | Categorías | Visitas | % de compras |
 |---|---|---|---:|---:|
-| PAN | Pan casero | 1.189 | 88,1% |
-| I4 | Golosinas, abarrotes | 610 | 45,2% |
-| L5 | Bebidas, cigarrillos | 273 | 20,2% |
-| I5B | Limpieza | 252 | 18,7% |
-| GALLETAS | Golosinas | 91 | 6,7% |
-| HELADOS | Congelados | 81 | 6,0% |
-| R3 | Limpieza, cuidado personal | 72 | 5,3% |
-| R5 | Cuidado personal | 58 | 4,3% |
-| R1 | Abarrotes, mascotas | 36 | 2,7% |
-| SNACKS | Snacks | 36 | 2,7% |
-| T2 | Lácteos, congelados | 28 | 2,1% |
-| ELECTRO | Hogar y varios | 16 | 1,2% |
+| PAN | Pan casero | 4.239 | 64,5% |
+| L5 | Bebidas, cigarrillos | 1.235 | 18,8% |
+| HELADOS | Congelados | 838 | 12,8% |
+| I4 | Golosinas, abarrotes | 823 | 12,5% |
+| R5 | Cuidado personal | 577 | 8,8% |
+| GALLETAS | Golosinas | 478 | 7,3% |
+| I5B | Limpieza | 408 | 6,2% |
+| T2 | Lácteos, congelados | 203 | 3,1% |
+| SNACKS | Snacks | 127 | 1,9% |
+| R3 | Limpieza, cuidado personal | 112 | 1,7% |
+| ELECTRO | Hogar y varios | 87 | 1,3% |
+| I5A | Abarrotes | 65 | 1,0% |
 
 Los estantes que no aparecen en la tabla no se visitan en ninguna compra. No es
 un error: el cliente va al **estante más cercano** de cada categoría y, como
@@ -98,47 +111,54 @@ cercano.
 
 | Escenario | P1 | P1W | P2 |
 |---|---:|---:|---:|
-| AS-IS | 385 (28,5%) | 949 (70,3%) | 16 (1,2%) |
-| TO-BE A | 385 (28,5%) | 949 (70,3%) | 16 (1,2%) |
-| TO-BE B | 385 (28,5%) | 949 (70,3%) | 16 (1,2%) |
+| AS-IS | 645 (9,8%) | 5.903 (89,8%) | 22 (0,3%) |
+| TO-BE A | 610 (9,3%) | 5.903 (89,8%) | 57 (0,9%) |
+| TO-BE B | 645 (9,8%) | 5.903 (89,8%) | 22 (0,3%) |
 
-Los tres escenarios dan casi los mismos pagos porque el último estante visitado
-cae en la misma zona. `P2` se usa poco porque el pasillo derecho está bloqueado
-por la caja C2 y casi siempre conviene pagar en `P1` o `P1W`. La regla «paga en
-el nodo más cercano» se tomó como válida para el modelo: si en el local hay una
-caja obligatoria o una fila preferida, el modelo debe cambiarse a una caja fija y
+`P2` se usa poco porque el pasillo derecho está bloqueado por la caja C2 y casi
+siempre conviene pagar en `P1W`. TO-BE B paga igual que el AS-IS; TO-BE A usa
+algo más `P2` porque mueve bebidas y abarrotes. La regla «paga en el nodo más
+cercano» se tomó como válida para el modelo: si en el local hay una caja
+obligatoria o una fila preferida, el modelo debe cambiarse a una caja fija y
 volver a correr.
 
 ## Propuesta
 
-Con los datos actuales, la propuesta es la **TO-BE A**: acercar a la entrada las
-categorías de mayor frecuencia y dejar hacia el fondo las de menor rotación.
+Con las ventas reales por ticket, la mejor alternativa es la **TO-BE B**, pero
+la mejora es pequeña:
 
-- Reduce la distancia promedio 6,5% y el tiempo 3,0% sin obras ni compra de
-  equipo: solo se mueven productos entre estantes existentes.
-- Es más simple de aplicar que la TO-BE B y, en esta corrida, da mejor resultado.
-- La TO-BE B (agrupar lo que se compra junto) casi no mejora (1,0% de distancia,
-  0,4% de tiempo), porque el ahorro por afinidad no compensa que abarrotes
-  quede en L3, más lejos que I4 en el AS-IS.
-- La propuesta conserva el número de estantes por categoría del AS-IS (abarrotes
-  11, bebidas 3, cuidado personal 3, etc.), para no comparar una distribución
-  real contra una que supone más espacio.
-- Una prueba de sensibilidad quitando el pan de las canastas mantiene el orden:
-  A mejora 7,2% y B 1,1% en distancia. La conclusión no depende de que el pan
-  esté o no en la canasta.
+- **TO-BE B** reduce la distancia promedio 1,5% y el tiempo 0,7% (0,24 m y
+  0,24 s por compra). Mantiene bebidas en L5 y lleva cuidado personal a I5B,
+  que ayuda en los tickets de cuidado personal; a cambio, mueve abarrotes a L3,
+  un poco más lejos que I4 en el AS-IS.
+- **TO-BE A no se recomienda tal como está**: aumenta la distancia 1,6% y el
+  tiempo 0,8%. Mueve bebidas de L5 a L2/L3/I4 y las compras de solo bebidas
+  (18,4% de los tickets) pasan de 15,78 m a 20,12 m; el ahorro de abarrotes en
+  L5 no alcanza a compensar ese alejamiento.
+- El local actual ya está bastante alineado con la demanda real: 85,8% de los
+  tickets son de una sola categoría y 64,5% de las compras pasan por PAN, que
+  está en la entrada. Por eso no conviene hacer una reubicación completa con una
+  ganancia tan pequeña (0,24 m es menor que la desviación estándar de 0,42 m).
+  Si se quiere probar, se puede pilotear solo el acercamiento de cuidado
+  personal a I5B y volver a medir.
+- Las dos propuestas conservan el número de estantes por categoría del AS-IS
+  (abarrotes 11, bebidas 3, cuidado personal 3, etc.), para no comparar una
+  distribución real contra una que supone más espacio.
+- Una prueba de sensibilidad quitando el pan de las canastas mantiene el signo:
+  A empeora 3,1% y B mejora 3,2% en distancia.
 
-Antes de ejecutar el cambio hay que confirmar en el local que el espacio físico
-de cada estante alcance para la categoría que se le quiere asignar (góndolas,
-refrigeradoras y bodega) y que el movimiento no afecte la vigilancia o la
-reposición. Esa verificación no la puede hacer el simulador. La frecuencia usada
-para ordenar viene de las unidades vendidas en 30 días y las canastas se asumen
-reales por indicación del autor; si el sistema entrega el detalle por ticket,
-conviene recalcular antes de ejecutar el cambio.
+Antes de ejecutar cualquier cambio hay que confirmar en el local que el espacio
+físico de cada estante alcance para la categoría que se le quiere asignar
+(góndolas, refrigeradoras y bodega) y que el movimiento no afecte la vigilancia
+o la reposición. Esa verificación no la puede hacer el simulador. Las canastas
+son ahora ventas reales del 1 al 14 de diciembre; conviene repetir el cálculo
+con un periodo más largo antes de decidir.
 
 ## Evidencia
 
 - `docs/resultados.csv`: una fila por réplica y escenario (compra, salida,
   total y tiempo).
+- `data/canastas.csv`: 219 ventas reales por ticket usadas como canastas.
 - `docs/visitas.csv`: visitas por estante en cada escenario.
 - `docs/visitas_categoria.csv`: visitas por categoría en cada escenario.
 - `docs/pagos.csv`: compras por nodo de pago en cada escenario.
@@ -149,5 +169,6 @@ conviene recalcular antes de ejecutar el cambio.
 - `npm test`: 54 pruebas, incluidas las distancias calculadas a mano
   ENT→L3 = 9,70 m y ENT→PAN = 1,43 m, y la validación geométrica de pasillos.
 
-[PENDIENTE: validar con 10 a 15 recorridos observados y agregar el intervalo de
-confianza de la diferencia entre escenarios.]
+[PENDIENTE: validar con 10 a 15 recorridos observados, agregar el intervalo de
+confianza de la diferencia entre escenarios y repetir el cálculo con un periodo
+de ventas más largo si es posible.]

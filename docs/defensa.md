@@ -28,7 +28,7 @@ Qué decir de cada archivo, en lenguaje simple.
 | `src/sim/grafo.js` | "Arma el grafo con los nodos y las polilíneas del plano, y calcula el camino más corto con Dijkstra. La distancia de cada arista es la longitud en metros; como todos los tramos son horizontales o verticales, coincide con la distancia Manhattan, pero ahora el camino no cruza muebles." |
 | `src/sim/escenario.js` | "Cruza el plano con la distribución estante → categorías: devuelve la parada de cada estante, los estantes de cada categoría y los nodos de pago. Valida estantes inexistentes, listas vacías y categorías repetidas dentro de un estante." |
 | `src/sim/ruta.js` | "Calcula la ruta de una canasta: estante pendiente más cercano, cubre sus categorías, paga en el nodo más cercano y vuelve a la entrada. Devuelve el camino por nodos y tres distancias: compra, salida y total." |
-| `src/sim/simulacion.js` | "Corre 30 réplicas de 45 compras con semillas 1 a 30 y resume promedios, desviaciones, visitas por estante, visitas por categoría y pagos por nodo." |
+| `src/sim/simulacion.js` | "Corre 30 réplicas de 219 compras reales por ticket con semillas 1 a 30 y resume promedios, desviaciones, visitas por estante, visitas por categoría y pagos por nodo." |
 | `src/sim/config.js` | "Solo quedan los parámetros de tiempo y de las réplicas: 1 m/s, 12 s por categoría, 30 réplicas y la semilla base. La geometría ya no está acá, está en el plano." |
 | `src/sim/rng.js` | "Generador con semilla (mulberry32). Con la misma semilla da los mismos números, así los resultados se pueden repetir." |
 | `src/sim/canastas.js` | "Lee el CSV de ventas y lo convierte en una lista de canastas, agrupando por `venta_id`. Ignora las líneas que empiezan con #." |
@@ -101,19 +101,20 @@ Qué decir de cada archivo, en lenguaje simple.
 > que la animación salte a la compra siguiente."
 
 *¿Qué significa cada réplica?*
-> "Es un día simulado de 45 compras con una semilla distinta, de la 1 a la 30.
-> La interfaz reproduce exactamente las mismas compras que el modelo promedia:
-> no inventa una compra aparte. El selector permite comparar un día bueno con
-> uno malo y ver el promedio de ese día junto al promedio general."
+> "Es un día simulado de 219 compras reales por ticket con una semilla distinta,
+> de la 1 a la 30. La interfaz reproduce exactamente las mismas compras que el
+> modelo promedia: no inventa una compra aparte. El selector permite comparar un
+> día bueno con uno malo y ver el promedio de ese día junto al promedio general."
 
 *¿Cómo se entiende la aplicación sin leer el informe?*
 > "Al abrir aparece una guía con tres pasos: el problema, el criterio y la
 > solución. Después queda el **modo simple**: una misma canasta de ejemplo,
-> comparada en el local actual y en la propuesta TO-BE A, con los metros,
-> los segundos y el ahorro. Si se quiere el detalle, el botón **Modo técnico**
-> muestra la réplica, la línea de tiempo, la velocidad y las medias con
-> desviación. La leyenda aclara la línea amarilla, los nodos, los pagos y cada
-> color de categoría. La guía se puede volver a abrir con el botón Guía."
+> comparada en el local actual y en la propuesta TO-BE B (la mejor con las
+> ventas reales), con los metros, los segundos y el ahorro. Si se quiere el
+> detalle, el botón **Modo técnico** muestra la réplica, la línea de tiempo, la
+> velocidad y las medias con desviación. La leyenda aclara la línea amarilla,
+> los nodos, los pagos y cada color de categoría. La guía se puede volver a
+> abrir con el botón Guía."
 
 *¿Por qué el cliente va a la parada más cercana y no a la más lejana primero?*
 > "Porque representa el comportamiento real: uno va tomando lo que le queda más
@@ -142,22 +143,23 @@ Qué decir de cada archivo, en lenguaje simple.
 > total, no se vería de dónde viene la mejora."
 
 *¿Por qué la mejora en tiempo es menor que la de distancia?*
-> "Porque el tiempo no es solo caminar. En el AS-IS, de 44,50 s por compra,
-> 20,13 s son recorrido y 24,37 s son el tiempo fijo de buscar y tomar los
-> productos (≈2,03 categorías × 12 s). Si la distancia baja 6,5%, el tiempo baja
-> 3,0%. Para bajar el tiempo de verdad hay que reducir también el tiempo de
-> búsqueda."
+> "Porque el tiempo no es solo caminar. En el AS-IS, de 33,13 s por compra,
+> 16,34 s son recorrido y 16,80 s son el tiempo fijo de buscar y tomar los
+> productos (1,40 categorías × 12 s). Si TO-BE B baja la distancia 1,5%, el
+> tiempo baja 0,7%. Para bajar el tiempo de verdad hay que reducir también el
+> tiempo de búsqueda."
 
 *¿Cuál es la mejor alternativa?*
-> "Con los datos actuales, la TO-BE A: 18,81 m y 43,18 s contra 20,13 m y
-> 44,50 s del AS-IS, un 6,5% menos de distancia y un 3,0% menos de tiempo. La
-> TO-BE B casi no mejora: 19,93 m y 44,31 s (1,0% y 0,4%)."
+> "Con las 219 ventas reales por ticket, la TO-BE B: 16,10 m y 32,89 s contra
+> 16,34 m y 33,13 s del AS-IS, un 1,5% menos de distancia y un 0,7% menos de
+> tiempo. La TO-BE A empeora: 16,61 m y 33,40 s (−1,6% y −0,8%)."
 
 *¿Cómo sabes que la mejora es por la distribución y no por el azar?*
 > "Porque los tres escenarios usan el mismo plano, las mismas canastas y las
 > mismas semillas. La única variable que cambia es el archivo de distribución.
-> Además, la diferencia entre AS-IS y TO-BE A (1,32 m) es casi el doble de la
-> desviación estándar entre réplicas (0,67 m en el AS-IS)."
+> La diferencia entre AS-IS y TO-BE B (0,24 m) es menor que la desviación
+> estándar entre réplicas del AS-IS (0,42 m): por eso la mejora es pequeña y no
+> conviene hacer una reubicación completa todavía."
 
 *¿Por qué no hay varios clientes caminando a la vez?*
 > "Porque el modelo simula compras independientes: no representa congestión ni
@@ -176,11 +178,12 @@ Qué decir de cada archivo, en lenguaje simple.
 > tabla. Con semilla, cualquiera repite los mismos números."
 
 *¿Estos números ya son los resultados del proyecto?*
-> "Son resultados con datos reales aproximados: la distribución AS-IS es real en
-> los 26 estantes, la rotación de 30 días es real y las canastas, la velocidad
-> (1,0 m/s) y el tiempo por categoría (12 s) se toman como reales aproximados por
-> indicación del autor. Las dos propuestas TO-BE son escenarios a validar; falta
-> la validación externa con 10 a 15 recorridos observados."
+> "Son resultados con datos reales: la distribución AS-IS es real en los 26
+> estantes, la rotación de 30 días es real y las canastas son las 219 ventas
+> reales por ticket del 1 al 14 de diciembre. La velocidad (1,0 m/s) y el tiempo
+> por categoría (12 s) se toman como reales aproximados por indicación del autor.
+> Las dos propuestas TO-BE son escenarios a validar; falta la validación externa
+> con 10 a 15 recorridos observados."
 
 *¿Por qué hay estantes que nunca se visitan?*
 > "Porque el modelo no distingue productos dentro de una categoría. Si Abarrotes
@@ -196,10 +199,9 @@ Qué decir de cada archivo, en lenguaje simple.
 *¿Por qué comparas una sola canasta y no el promedio?*
 > "Porque el promedio mezcla compras distintas y es difícil de interpretar. En
 > el modo simple se elige una canasta de ejemplo y se calcula **la misma
-> canasta** en AS-IS y en TO-BE A. Así la diferencia de metros y segundos se
-> debe solo a la ubicación. Las canastas de ejemplo son compras típicas
-> asumidas por el autor, no el detalle de un ticket observado. Los promedios de
-> 30 réplicas siguen en el modo técnico."
+> canasta** en AS-IS y en TO-BE B. Así la diferencia de metros y segundos se
+> debe solo a la ubicación. Las canastas de ejemplo son ilustrativas; los
+> promedios reales de las 219 ventas por ticket están en el modo técnico."
 
 *¿Por qué se puede editar dentro del 3D y no solo en una lista?*
 > "Porque el usuario pidió una interacción tipo juego y porque la decisión es
@@ -277,17 +279,19 @@ se usan en el informe.
 | Tipos de mueble del editor | Reales: CARNES refrigerado, HELADOS congelador, T2 refri pequeño solo de frío; I4/I5A bajo techo de plástico |
 | Techo de plástico amarillo | Real aproximado: 1,60 × 1,40 m |
 | Rotación de 30 días | Real (378 productos, 6.176 unidades) |
-| Distribuciones TO-BE | Propuestas (A y B) |
-| Canastas | 45 canastas asumidas reales por el autor; calibradas con la rotación y origen declarado |
+| Distribuciones TO-BE | Propuestas (A y B); con las ventas reales B es mejor y A empeora |
+| Canastas | 219 ventas reales por ticket del 1 al 14 de diciembre de 2026 |
 | Velocidad 1,0 m/s | Real aproximado (autor) |
 | Tiempo 12 s por categoría | Real aproximado (autor acepta 12 a 15 s) |
-| Recorridos reales de validación | Pendientes (10 a 15) |
+| Recorridos reales de validación | Pendientes (10 a 15); plantilla en `docs/recorridos_observados.csv` |
+| Publicación | Push a GitHub listo; configuración de Cloudflare en `wrangler.jsonc` |
 
 **Pregunta probable:** *¿Qué falta para que el trabajo esté completo?*
-> "Medir 10 a 15 recorridos observados para la validación externa. La rotación,
-> las canastas asumidas, los valores aproximados y la distribución AS-IS completa
-> ya están cargados. El código ya está preparado: se cambian los archivos de
-> `data/` y se vuelve a correr `npm run comparar`. La lista completa está en
+> "Medir 10 a 15 recorridos observados para la validación externa y, si es
+> posible, repetir el cálculo con más semanas de ventas reales. La rotación, las
+> canastas reales, los valores aproximados y la distribución AS-IS completa ya
+> están cargados. El código ya está preparado: se cambian los archivos de `data/`
+> y se vuelve a correr `npm run comparar`. La lista completa está en
 > `docs/informe/_pendientes.md`."
 
 ---
@@ -312,16 +316,19 @@ se usan en el informe.
 > Si se agregara `bebidas` a L2, el cliente iría allí por gaseosas que en
 > realidad están en T1, I2 o L5."
 
-*¿Por qué las ventas por ticket se toman como reales?*
-> "El autor indicó que las compras por ticket son variables y que se asuman
-> como reales. Las 45 canastas se calibraron con la rotación de 30 días porque
-> el sistema no entrega el detalle por ticket; el archivo y el informe declaran
-> ese origen para que cualquiera sepa de dónde salen."
+*¿De dónde salen las canastas actuales?*
+> "Del reporte real de ventas del 1 al 14 de diciembre de 2026. Cada fecha-hora
+> es una venta y las filas repetidas de un mismo cliente en esa venta se agrupan
+> en una sola canasta. Son 219 tickets y no se guardan nombres de clientes. El
+> 85,8% de los tickets tiene una sola categoría y 140 son solo pan."
 
-*¿Por qué TO-BE B casi no mejora?*
-> "Porque al agrupar por afinidad deja abarrotes en L3, más lejos que I4 en el
-> AS-IS, y no compensa ese alejamiento. Es un resultado válido: muestra que la
-> afinidad sola no basta cuando la categoría dominante se aleja."
+*¿Por qué TO-BE A empeora y TO-BE B solo mejora un poco?*
+> "Porque las ventas reales son mucho más pequeñas que las canastas calibradas
+> anteriores. TO-BE A mueve bebidas de L5 a L2/L3/I4 y las compras de solo
+> bebidas pasan de 15,78 a 20,12 m; eso pesa más que el ahorro en abarrotes.
+> TO-BE B mantiene bebidas en L5 y acerca cuidado personal a I5B, pero su
+> ganancia es 0,24 m por compra, menor que la desviación estándar de 0,42 m.
+> Por eso conviene probar solo ese movimiento y no una reubicación completa."
 
 *¿Cómo se midió el techo de plástico?*
 > "El autor indicó que mide casi la distancia entre I4 e I5A. Se tomó 1,60 ×

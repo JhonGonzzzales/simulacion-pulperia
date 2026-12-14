@@ -7,6 +7,8 @@ La verificación comprueba que el programa haga lo que se diseñó. Se ejecutan
 
 - los dos casos calculados a mano para el plano nuevo: `ENT → L3 = 9,70 m` y
   `ENT → PAN = 1,43 m`;
+- las pruebas comprueban que todas las categorías de las canastas reales del
+  reporte del 1 al 14 de diciembre (219 tickets) existan en la distribución AS-IS;
 - la validación geométrica de `tests/geometria.test.js`: ningún pasillo cruza
   estantes, cajas, el muro ni los casilleros; cada parada tiene holgura; los
   nodos están dentro del piso; los muebles no se superponen;
@@ -42,18 +44,18 @@ La validación externa compara el modelo con el local. El procedimiento es:
 
 | Recorrido | Distancia simulada (m) | Distancia observada simulada (m) | Error (%) |
 |---:|---:|---:|---:|
-| 1 | 21,25 | 21,89 | −2,91 |
-| 2 | 21,94 | 21,28 | 3,09 |
-| 3 | 34,18 | 35,89 | −4,76 |
-| 4 | 16,46 | 16,30 | 1,01 |
-| 5 | 20,80 | 21,22 | −1,96 |
-| 6 | 20,12 | 19,32 | 4,17 |
-| 7 | 20,80 | 21,63 | −3,85 |
-| 8 | 20,80 | 21,01 | −0,99 |
-| 9 | 20,81 | 20,39 | 2,04 |
-| 10 | 20,80 | 22,05 | −5,66 |
-| 11 | 22,12 | 22,12 | 0,00 |
-| 12 | 20,80 | 21,22 | −1,96 |
+| 1 | 27,79 | 28,62 | −2,91 |
+| 2 | 13,60 | 13,19 | 3,09 |
+| 3 | 15,78 | 16,57 | −4,76 |
+| 4 | 20,12 | 19,92 | 1,01 |
+| 5 | 29,47 | 30,06 | −1,96 |
+| 6 | 33,71 | 32,36 | 4,17 |
+| 7 | 15,78 | 16,41 | −3,85 |
+| 8 | 13,60 | 13,74 | −0,99 |
+| 9 | 13,60 | 13,33 | 2,04 |
+| 10 | 13,60 | 14,42 | −5,66 |
+| 11 | 13,60 | 13,60 | 0,00 |
+| 12 | 13,60 | 13,87 | −1,96 |
 
 El error absoluto promedio de esta prueba artificial es **2,70%**, pero ese
 número no dice nada sobre la exactitud del modelo: se construyó a partir de él.

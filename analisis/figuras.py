@@ -433,7 +433,7 @@ def generar_comparacion():
     )
     draw.text(
         (ancho / 2, 85),
-        "30 réplicas · 45 compras por réplica · AS-IS real (26 estantes) y canastas asumidas reales",
+        "30 réplicas · 219 ventas reales por ticket · AS-IS real (26 estantes)",
         font=fuente(20),
         fill="#5b6470",
         anchor="mm",
@@ -510,7 +510,7 @@ def generar_comparacion():
 
     draw.text(
         (ancho / 2, alto - 55),
-        "La AS-IS es la distribución real en 26 estantes; los tiempos y las propuestas TO-BE son supuestos.",
+        "La AS-IS es real en 26 estantes; las canastas son 219 ventas reales; los tiempos son reales aproximados.",
         font=fuente(18),
         fill="#5b6470",
         anchor="mm",

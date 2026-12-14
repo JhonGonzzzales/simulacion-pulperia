@@ -15,7 +15,7 @@ de caminata y el tiempo de tomar un producto.
 | Lista de categorías | Catálogo de productos del negocio | **Real:** 11 rubros comerciales (los conteos son productos, no ventas) |
 | Distribución actual de categorías | Levantamiento del autor en el local | **Real** en los 26 estantes (incluidos L1, L2, L4, L5 y R5) |
 | Rotación de productos en 30 días | Reporte de ventas del negocio (2026-11-13 a 2026-12-12) | **Real:** 378 productos, 6.176 unidades y Bs 43.502,30 |
-| Canastas de compra (categorías por venta) | Sistema de ventas de la pulpería | **Asumidas reales** por el autor: 45 canastas calibradas con la rotación y con origen declarado; el sistema no entrega detalle por ticket |
+| Canastas de compra (categorías por venta) | Reporte de ventas por ticket del 1 al 14 de diciembre de 2026 | **Real:** 219 tickets; cada fecha-hora es una venta y las filas repetidas del cliente se agrupan en una canasta; 1,40 categorías por ticket en promedio |
 | Velocidad de caminata | Valor indicado por el autor | **Real aproximado:** 1,0 m/s |
 | Tiempo de tomar un producto | Valor indicado por el autor | **Real aproximado:** 12 s por categoría (acepta 12 a 15 s) |
 | Recorridos reales para validar | Observación directa de 10 a 15 compras | Pendiente |
@@ -189,14 +189,17 @@ Al leerlo, el programa agrupa por `venta_id` y obtiene la canasta de cada
 compra: la venta 1 compró abarrotes y bebidas. Este formato permite cargar ventas
 reales sin transformar los datos a mano.
 
-Por indicación del autor, las 45 canastas se **asumen como reales**. Se
-calibraron con la rotación de 30 días porque el sistema no entrega el detalle
-por ticket: se conservó el tamaño de las canastas anteriores (13 de una
-categoría, 23 de dos y 9 de tres) y cada categoría se sorteó con probabilidad
-proporcional a sus unidades vendidas. La semilla es 20261212 y el script es
-`analisis/canastas_rotacion.py`. El archivo `data/canastas.csv` declara ese
-origen; cuando exista el detalle de tickets se puede reemplazar sin tocar el
-código.
+Las 219 canastas actuales salen del **reporte real de ventas por ticket** del 1
+al 14 de diciembre de 2026 (`reportes_2026-12-01_a_2026-12-14.csv`). Cada
+fecha-hora distinta es una venta y las filas repetidas de un mismo cliente en esa
+venta se agrupan en una sola canasta; no se guardan nombres de clientes. Se usó
+la categoría del modelo de cada producto (`data/productos_categoria.csv`). El
+script `analisis/canastas_ventas.py` genera `data/canastas.csv`.
+
+Resultado: 219 tickets, 306 filas de categorías, 1,40 categorías por ticket en
+promedio y 85,8% de tickets de una sola categoría (140 son solo pan). Las
+canastas calibradas anteriores (45 canastas, 1,91 categorías por compra) quedaron
+reemplazadas.
 
 ## Tratamiento de los datos faltantes
 
@@ -206,8 +209,8 @@ indicación del autor y se declaran:
 - En el plano, la nota inicial aclara que la geometría es real aproximada
   (6 × 13,1 m en L); el techo de plástico se aproxima a 1,60 × 1,40 m.
 - La distribución AS-IS es real en los 26 estantes. Las dos TO-BE son propuestas.
-- Las canastas se asumen reales por el autor y su origen queda declarado en el
-  archivo.
+- Las canastas son las 219 ventas reales por ticket del 1 al 14 de diciembre de
+  2026; `data/canastas.csv` declara el origen y el script que las genera.
 - La velocidad (1,0 m/s) y el tiempo por categoría (12 s, dentro del rango de
   12 a 15 s aceptado) se toman como reales aproximados y están en
   `src/sim/config.js`.

@@ -24,8 +24,9 @@ export function crearBienvenida({ alElegirEscenario = () => {} } = {}) {
           <h2 id="bienvenida-titulo">¿Qué hace este simulador?</h2>
           <p class="bienvenida-intro">
             Abre en <strong>modo simple</strong>: muestra una compra de ejemplo
-            y la compara en el local actual y en la propuesta TO-BE A. Si
-            quieres ver todas las métricas, cambia a modo técnico.
+            y la compara en el local actual y en la propuesta TO-BE B, la que
+            mejor promedio obtiene con las ventas reales. Si quieres ver todas
+            las métricas, cambia a modo técnico.
           </p>
         </div>
       </div>
@@ -53,9 +54,11 @@ export function crearBienvenida({ alElegirEscenario = () => {} } = {}) {
           <span class="bienvenida-numero">3</span>
           <h3>La solución</h3>
           <p>
-            Mover las categorías de mayor rotación cerca de la entrada reduce
-            el recorrido. La propuesta <strong>TO-BE A</strong> lo hace sin
-            comprar muebles nuevos: solo cambia qué hay en cada estante.
+            Agrupar las categorías que se compran juntas y mantener las bebidas
+            cerca de la entrada reduce un poco el recorrido. La propuesta
+            <strong>TO-BE B</strong> lo hace sin comprar muebles nuevos: solo
+            cambia qué hay en cada estante. Con las 219 ventas reales la mejora
+            es pequeña (1,5%).
           </p>
         </article>
       </div>
@@ -63,13 +66,13 @@ export function crearBienvenida({ alElegirEscenario = () => {} } = {}) {
       <div class="bienvenida-como">
         <h3>Cómo leer la simulación</h3>
         <ol>
-          <li>En <strong>modo simple</strong>, elige una canasta de ejemplo y compara la misma compra en AS-IS y TO-BE A.</li>
+          <li>En <strong>modo simple</strong>, elige una canasta de ejemplo y compara la misma compra en AS-IS y TO-BE B.</li>
           <li>Pulsa <strong>Reproducir</strong> para ver el recorrido. Los estantes que no participan se atenúan.</li>
           <li>Pasa a <strong>modo técnico</strong> para elegir réplica (día), compra, velocidad y ver todas las métricas.</li>
           <li>Pulsa <strong>Editar en el plano 3D</strong> para tocar un estante, elegir una categoría y moverla a otro estante.</li>
         </ol>
         <p class="bienvenida-nota">
-          Los números del panel son promedios de 30 réplicas × 45 compras.
+          Los números del panel son promedios de 30 réplicas × 219 compras reales.
           La velocidad de la animación no cambia el modelo. El editor respeta
           los muebles de frío y el techo de plástico amarillo.
         </p>
@@ -79,8 +82,8 @@ export function crearBienvenida({ alElegirEscenario = () => {} } = {}) {
         <button type="button" class="bienvenida-boton secundario" data-accion="asis">
           Ver el local actual
         </button>
-        <button type="button" class="bienvenida-boton primario" data-accion="toba">
-          Ver la propuesta TO-BE A
+        <button type="button" class="bienvenida-boton primario" data-accion="tobb">
+          Ver la propuesta TO-BE B
         </button>
         <button type="button" class="bienvenida-boton texto" data-accion="cerrar">
           Solo explorar
@@ -121,7 +124,7 @@ export function crearBienvenida({ alElegirEscenario = () => {} } = {}) {
     boton.addEventListener('click', () => {
       const accion = boton.dataset.accion;
       cerrar();
-      if (accion === 'asis' || accion === 'toba') {
+      if (accion === 'asis' || accion === 'toba' || accion === 'tobb') {
         alElegirEscenario(accion);
       }
     });
