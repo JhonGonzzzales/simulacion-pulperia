@@ -354,6 +354,7 @@ index.html    página que carga el programa
 | `docs/respaldo/Proyecto_Final_Borrador.docx` | Borrador inicial del autor (respaldo, no entregar). |
 | `docs/respaldo/Proyecto_Final_Borrador_original.docx` | Copia de seguridad del borrador inicial, sin modificar (respaldo, no entregar). |
 | `docs/ENTREGA.md` | Lista corta de qué entregar y qué archivo usar para la presentación. |
+| `docs/simulacro_defensa.md` | Preguntas y respuestas de ensayo para la defensa, con chuleta de números y cierre. |
 | `docs/evidencias/etapa16_editor_3d.png` | Captura de la vista 3D desde la entrada con el editor de distribución abierto. |
 | `docs/evidencias/etapa17_panel_ventana.png` | Captura del panel arrastrable y el editor con la vista desde la entrada. |
 | `docs/evidencias/etapa17_responsive.png` | Captura de la interfaz en una pantalla móvil. |

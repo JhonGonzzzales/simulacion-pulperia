@@ -11,6 +11,14 @@
 3. **Código y documentación:** este repositorio. El `README.md` explica cómo
    correrlo, la estructura de archivos y las decisiones.
 
+## Para la defensa
+
+- `docs/simulacro_defensa.md`: preguntas y respuestas de ensayo, chuleta de
+  números, apertura y cierre.
+- `docs/defensa.md`: explicación archivo por archivo y preguntas ampliadas.
+- Números para recordar: 219 tickets, AS-IS 16,34 m, TO-BE B 16,10 m (+1,5%),
+  54 pruebas y validación externa pendiente.
+
 ## Cómo ejecutarlo en local
 
 ```bash

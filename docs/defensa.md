@@ -123,9 +123,9 @@ Qué decir de cada archivo, en lenguaje simple.
 
 *¿Por qué el pago es el nodo más cercano y no una caja fija?*
 > "Porque el local tiene dos cajas y el cliente elige la que le queda a mano. Es
-> una regla aceptada para el modelo. En el plano corregido la mayoría paga en P1W
-> (70,3%) o P1 (28,5%), y P2 se usa poco (1,2%) porque el pasillo derecho está
-> bloqueado por la caja C2. Está declarado en el informe y en
+> una regla aceptada para el modelo. Con las 219 ventas reales, la mayoría paga
+> en P1W (89,8%), seguido de P1 (9,8%); P2 se usa apenas 0,3% porque el pasillo
+> derecho está bloqueado por la caja C2. Está declarado en el informe y en
 > `docs/decisiones.md`."
 
 *¿Qué pasa si dos categorías quedan en el mismo estante?*
@@ -179,8 +179,8 @@ Qué decir de cada archivo, en lenguaje simple.
 
 *¿Estos números ya son los resultados del proyecto?*
 > "Son resultados con datos reales: la distribución AS-IS es real en los 26
-> estantes, la rotación de 30 días es real y las canastas son las 219 ventas
-> reales por ticket del 1 al 14 de diciembre. La velocidad (1,0 m/s) y el tiempo
+> estantes y las canastas son las 219 ventas reales por ticket del 1 al 14 de
+> diciembre. La velocidad (1,0 m/s) y el tiempo
 > por categoría (12 s) se toman como reales aproximados por indicación del autor.
 > Las dos propuestas TO-BE son escenarios a validar; falta la validación externa
 > con 10 a 15 recorridos observados."
