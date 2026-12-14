@@ -34,7 +34,7 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
 - **Etapa 14:** informe completo en Word
   (`Proyecto_Final_Borrador_actualizado.docx`) con la portada y los títulos del
   índice intactos, secciones 4 y 5, referencias, anexos y figuras. El original
-  quedó guardado como `Proyecto_Final_Borrador_original.docx`.
+  quedó guardado como `docs/respaldo/Proyecto_Final_Borrador_original.docx`.
 - **Etapa 15:** vista 3D corregida para mirar desde la entrada (la
   izquierda/derecha coincide con la del cliente) y títulos del Word en negro.
 - **Etapa 16:** editor de distribución con arrastrar y soltar, métricas en vivo,
@@ -350,8 +350,10 @@ index.html    página que carga el programa
 | `analisis/canastas_ventas.py` | Genera `data/canastas.csv` desde el reporte real de ventas por ticket (219 tickets; agrupa filas repetidas del mismo cliente en la misma venta). |
 | `analisis/figuras.py` | Genera el diagrama de flujo, el plano AS-IS y el gráfico de comparación con Pillow. |
 | `analisis/actualizar_word.py` | Regenera el Word desde el borrador, conservando portada e índice. |
-| `Proyecto_Final_Borrador_actualizado.docx` | Informe final con secciones 1 a 5, referencias y anexos. |
-| `Proyecto_Final_Borrador_original.docx` | Copia de seguridad del borrador original, sin modificar. |
+| `Proyecto_Final_Borrador_actualizado.docx` | **Único informe final para entregar:** secciones 1 a 5, referencias y anexos actualizados. |
+| `docs/respaldo/Proyecto_Final_Borrador.docx` | Borrador inicial del autor (respaldo, no entregar). |
+| `docs/respaldo/Proyecto_Final_Borrador_original.docx` | Copia de seguridad del borrador inicial, sin modificar (respaldo, no entregar). |
+| `docs/ENTREGA.md` | Lista corta de qué entregar y qué archivo usar para la presentación. |
 | `docs/evidencias/etapa16_editor_3d.png` | Captura de la vista 3D desde la entrada con el editor de distribución abierto. |
 | `docs/evidencias/etapa17_panel_ventana.png` | Captura del panel arrastrable y el editor con la vista desde la entrada. |
 | `docs/evidencias/etapa17_responsive.png` | Captura de la interfaz en una pantalla móvil. |

@@ -49,7 +49,7 @@ Qué decir de cada archivo, en lenguaje simple.
 | Archivo | Qué decir |
 |---|---|
 | `Proyecto_Final_Borrador_actualizado.docx` | "Es el informe completo: conserva la portada y los títulos del índice, y agrega resultados, conclusiones, referencias y anexos. La sección 4 usa valores reales aproximados; las propuestas TO-BE y la validación externa están pendientes de confirmar." |
-| `Proyecto_Final_Borrador_original.docx` | "Es la copia de seguridad del borrador original, antes de editar." |
+| `docs/respaldo/Proyecto_Final_Borrador_original.docx` | "Es la copia de seguridad del borrador original, antes de editar; no se entrega." |
 | `analisis/figuras.py` | "Genera el diagrama de flujo, el plano AS-IS y el gráfico de comparación desde los datos del proyecto." |
 | `analisis/actualizar_word.py` | "Regenera el Word sin tocar la portada ni los títulos, para que el informe se pueda actualizar cuando lleguen los datos reales." |
 

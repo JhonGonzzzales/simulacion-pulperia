@@ -3,24 +3,25 @@
 La pulpería atiende a pocos clientes a la vez. En la mayor parte del día no se
 forman filas y una persona puede atender sin demora. Por eso, el problema del
 sistema no está en la espera frente a la caja, sino en lo que ocurre antes: el
-recorrido que hace cada cliente dentro del local.
+recorrido que hace cada cliente dentro del local y la falta de un criterio
+explícito para decidir la ubicación de las categorías.
 
-Las categorías de productos están ubicadas sin un criterio definido. No se
-analizó qué productos se compran juntos, ni cuáles se piden con más frecuencia,
-ni qué tan lejos quedan de la entrada o de la caja. Como consecuencia, un
-cliente que busca pocos productos puede caminar más de lo necesario, y el
-recorrido cambia de una compra a otra según lo que lleve.
+No se trata de que todo esté mal ubicado. Que Abarrotes esté hacia el fondo
+puede tener una ventaja: un recorrido más largo expone al cliente a más
+productos surtidos y puede aumentar la venta por impulso. Esa venta no está
+medida en este proyecto. Lo que falta es un criterio objetivo para evaluar la
+distribución actual con datos reales y decidir qué conviene cambiar y qué no,
+sin empeorar el recorrido de las compras más frecuentes.
 
 Este problema es adecuado para un proyecto de Modelado y Simulación por tres
 razones. Primero, el sistema es real y accesible: la tienda donde trabaja el
 autor del proyecto. Segundo, el recorrido se puede medir y comparar
-objetivamente con dos números: distancia y tiempo por compra. Tercero, la
-decisión que se quiere tomar es concreta y acotada: reubicar categorías dentro
-del mismo local, sin obras ni inversión.
+objetivamente con dos números: distancia y tiempo por compra, usando las ventas
+reales por ticket. Tercero, la decisión es concreta y acotada: evaluar
+alternativas de ubicación dentro del mismo local, sin obras ni inversión, y
+conservar lo que ya funciona.
 
 La utilidad práctica es directa. Si se demuestra que otra distribución reduce el
-recorrido promedio, el cambio se puede aplicar moviendo estantes, sin comprar
-nada nuevo.
-
-[PENDIENTE: cantidad de ventas por día y cantidad aproximada de clientes por
-hora, para dimensionar el problema en el informe.]
+recorrido promedio, el cambio se puede aplicar moviendo productos entre estantes
+existentes; si la mejora es pequeña o nula, el modelo también sirve para
+justificar no hacer una reubicación completa y probar solo cambios puntuales.

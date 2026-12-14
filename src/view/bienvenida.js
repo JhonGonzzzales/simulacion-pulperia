@@ -36,29 +36,35 @@ export function crearBienvenida({ alElegirEscenario = () => {} } = {}) {
           <span class="bienvenida-numero">1</span>
           <h3>El problema</h3>
           <p>
-            Las categorías que más se venden no siempre están cerca de la
-            entrada o de la caja. Abarrotes, por ejemplo, está repartido hacia
-            el fondo del local.
+            La distribución actual no tiene un criterio explícito: no se ha
+            evaluado con datos qué categorías conviene acercar o agrupar y
+            cuáles es mejor dejar como están. Mover productos por intuición
+            puede empeorar el recorrido; por ejemplo, alejar bebidas de L5.
           </p>
         </article>
         <article class="bienvenida-paso criterio">
           <span class="bienvenida-numero">2</span>
           <h3>El criterio</h3>
           <p>
-            El cliente camina <strong>solo por los pasillos</strong> y va al
-            estante más cercano que tenga lo que le falta. La distancia se mide
-            con el camino más corto del grafo, no en línea recta.
+            Se usa un modelo reproducible: el cliente camina
+            <strong>solo por los pasillos</strong> (camino más corto del grafo)
+            hasta el estante más cercano que tenga lo que falta y paga en la
+            caja más cercana. Se comparan escenarios con las mismas 219 ventas
+            reales, conservando los estantes por categoría y respetando frío y
+            techo de plástico.
           </p>
         </article>
         <article class="bienvenida-paso solucion">
           <span class="bienvenida-numero">3</span>
           <h3>La solución</h3>
           <p>
-            Agrupar las categorías que se compran juntas y mantener las bebidas
-            cerca de la entrada reduce un poco el recorrido. La propuesta
-            <strong>TO-BE B</strong> lo hace sin comprar muebles nuevos: solo
-            cambia qué hay en cada estante. Con las 219 ventas reales la mejora
-            es pequeña (1,5%).
+            Con las ventas reales, el local actual ya funciona bien para la
+            mayoría de compras (85,8% son de una sola categoría). La propuesta
+            <strong>TO-BE B</strong> es la única que mejora un poco (1,5% de
+            distancia y 0,7% de tiempo): mantiene bebidas en L5 y acerca
+            cuidado personal a I5B, sin comprar muebles nuevos. TO-BE A
+            empeora. La respuesta puede ser no mover todo: evaluar, pilotear y
+            decidir con datos.
           </p>
         </article>
       </div>

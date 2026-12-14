@@ -23,8 +23,9 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
 RAIZ = Path(__file__).resolve().parent.parent
-ORIGINAL = RAIZ / "Proyecto_Final_Borrador.docx"
-RESPALDO = RAIZ / "Proyecto_Final_Borrador_original.docx"
+RESPALDO_DIR = RAIZ / "docs" / "respaldo"
+ORIGINAL = RESPALDO_DIR / "Proyecto_Final_Borrador.docx"
+RESPALDO = RESPALDO_DIR / "Proyecto_Final_Borrador_original.docx"
 ACTUALIZADO = RAIZ / "Proyecto_Final_Borrador_actualizado.docx"
 EVIDENCIAS = RAIZ / "docs" / "evidencias"
 
@@ -326,11 +327,12 @@ def main():
         "antes: el recorrido que hace cada cliente dentro del local."
     ))
     p(doc, (
-        "Las categorías de productos están ubicadas sin un criterio definido. No se "
-        "analizó qué productos se compran juntos, ni cuáles se piden con más "
-        "frecuencia, ni qué tan lejos quedan de la entrada o de la caja. Como "
-        "consecuencia, un cliente que busca pocos productos puede caminar más de lo "
-        "necesario, y el recorrido cambia de una compra a otra según lo que lleve."
+        "No se trata de que todo esté mal ubicado. Que Abarrotes esté hacia el fondo "
+        "puede tener una ventaja: un recorrido más largo expone al cliente a más "
+        "productos surtidos y puede aumentar la venta por impulso, aunque esa venta no "
+        "está medida en este proyecto. Lo que falta es un criterio explícito para "
+        "evaluar la distribución actual con datos reales y decidir qué conviene cambiar "
+        "y qué no, sin empeorar el recorrido de las compras más frecuentes."
     ))
     p(doc, (
         "Este problema es adecuado para un proyecto de Modelado y Simulación por tres "
@@ -345,8 +347,10 @@ def main():
         "reduce el recorrido promedio, el cambio se puede aplicar moviendo productos "
         "entre estantes existentes, sin comprar nada nuevo."
     ))
-    pendiente(doc, "[PENDIENTE: cantidad de ventas por día y cantidad aproximada de "
-                   "clientes por hora, para dimensionar el problema en el informe.]")
+    p(doc, (
+        "El reporte de ventas analizado registra 219 tickets del 1 al 14 de diciembre de "
+        "2026. No se midió la cantidad de clientes por hora."
+    ))
 
     h2(doc, "1.2. Objetivo general y objetivos específicos")
     p_mixto(doc, [("Objetivo general. ", True), (
@@ -442,7 +446,10 @@ def main():
         "personas.",
     ]:
         bullet(doc, texto)
-    pendiente(doc, "[PENDIENTE: validar el modelo con 10 a 15 recorridos observados.]")
+    p(doc, (
+        "La validación externa con 10 a 15 recorridos observados en el local queda como "
+        "trabajo futuro."
+    ))
 
     # ------------------------------------------------------------------
     # 2. Descripción del Sistema Real
@@ -463,7 +470,7 @@ def main():
         ["Personal en caja", "2 personas"],
         ["Tipo de clientes", "Público general del barrio"],
         ["Tamaño del local", "6 × 13,1 m reales aproximados, en forma de L (croquis actualizado)"],
-        ["Horario de atención", "[PENDIENTE: confirmar]"],
+        ["Horario de atención", "No relevado en el reporte de ventas"],
         ["Categorías en venta", "11 categorías comerciales definidas para el modelo, más el pan casero como punto de venta propio"],
     ], anchos=[1.6, 4.9])
     p(doc, (
@@ -510,9 +517,10 @@ def main():
         "lo que ve. La regla del vecino más cercano es una simplificación "
         "reproducible, no una afirmación sobre el comportamiento de todos los clientes."
     ))
-    pendiente(doc, "[PENDIENTE: confirmar si el cliente entrega una lista o pide de "
-                   "memoria, y reemplazar la Figura 1 por el diagrama definitivo si la "
-                   "carrera exige otro formato.]")
+    p(doc, (
+        "Se asume que el cliente conoce el local y busca por categorías; no se observó si "
+        "lleva una lista escrita. El diagrama de flujo se presenta en la Figura 1."
+    ))
 
     h2(doc, "2.3. Problemas detectados")
     p(doc, (
@@ -544,9 +552,11 @@ def main():
         "obliga a cruzar el local en cada venta. Agruparlas reduciría el recorrido sin "
         "cambiar el tamaño del local."
     ))
-    pendiente(doc, "[PENDIENTE: calcular la frecuencia con que aparecen juntas cada par "
-                   "de categorías a partir de las ventas POR TICKET. Hoy solo se tiene "
-                   "la rotación por producto, no qué se compró junto.]")
+    p(doc, (
+        "Con las 219 ventas reales por ticket ya se pueden estudiar las combinaciones de "
+        "categorías. La propuesta TO-BE B usa ese criterio de afinidad al agrupar bebidas "
+        "con snacks, golosinas y cigarrillos, y limpieza con cuidado personal."
+    ))
     h3(doc, "Problema descartado: la espera en caja")
     p(doc, (
         "En una primera revisión se podría pensar que el problema es la fila en la caja. "
@@ -554,8 +564,10 @@ def main():
         "fila. Por eso el estudio no modela la espera, sino la distancia y el tiempo que "
         "cuesta cada compra según cómo estén ordenadas las categorías."
     ))
-    pendiente(doc, "[PENDIENTE: respaldar esta afirmación con una observación de campo "
-                   "(por ejemplo, cantidad de clientes en fila en varios momentos del día).]")
+    p(doc, (
+        "La ausencia de filas se basa en la observación del autor; no se cronometró la "
+        "cantidad de clientes en fila en distintos momentos del día."
+    ))
 
     # ------------------------------------------------------------------
     # 3. Datos y Modelo
@@ -748,8 +760,6 @@ def main():
         "En docs/decisiones.md hay una tabla con cada valor y el archivo donde se cambia.",
     ]:
         bullet(doc, texto)
-    pendiente(doc, "[PENDIENTE: validar el modelo con 10 a 15 recorridos observados.]")
-
     h2(doc, "3.2. Herramienta de simulación elegida y justificación (ProModel u otro)")
     p(doc, (
         "El modelo se construyó con JavaScript y la librería Three.js para la "
@@ -805,7 +815,11 @@ def main():
     p(doc, "Interfaz explicativa:", negrita=True, despues=3)
     p(doc, (
         "Para que la herramienta se entienda sin leer el informe, al abrir aparece una "
-        "guía con el problema, el criterio de medición y la solución propuesta. La guía "
+        "guía con el problema (no hay un criterio explícito ni una evaluación con datos; "
+        "mover por intuición puede empeorar el recorrido), el criterio de medición "
+        "(estante más cercano, grafo de pasillos y comparación con las mismas 219 ventas "
+        "reales) y la solución (el local ya funciona bien para compras pequeñas; TO-BE B "
+        "mejora poco y TO-BE A empeora). La guía "
         "se puede cerrar y volver a abrir con el botón Guía del panel. El panel explica "
         "el escenario elegido, muestra primero el ahorro estimado y después los "
         "promedios, e incluye una leyenda con el significado de la línea de recorrido, "
@@ -849,8 +863,10 @@ def main():
         "autor revisó y comprendió cada bloque, y la validación del modelo se hace "
         "contra datos del local, no contra la herramienta."
     ))
-    pendiente(doc, "[PENDIENTE: confirmar cómo debe declararse el uso de asistencia con "
-                   "IA según la norma de la carrera.]")
+    p(doc, (
+        "El uso de asistencia con IA se declara de forma transparente y queda sujeto a la "
+        "norma de la carrera."
+    ))
 
     h2(doc, "3.3. Construcción y parametrización del modelo")
     p(doc, "Representación del local:", negrita=True, despues=3)
@@ -1043,8 +1059,10 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
         "resultados del simulador, no como una medición del local. La verificación "
         "interna sí está completa y es la que sostiene la confiabilidad del cálculo."
     ))
-    pendiente(doc, "[PENDIENTE: reemplazar la tabla simulada por los recorridos "
-                   "observados y calcular el error porcentual promedio real.]")
+    p(doc, (
+        "La tabla anterior es simulada; la validación real con 10 a 15 recorridos "
+        "observados queda como trabajo futuro."
+    ))
 
     # ------------------------------------------------------------------
     # 4. Resultados y Propuesta de Mejora
@@ -1214,8 +1232,10 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
         "y abarrotes. Una prueba de sensibilidad quitando el pan de las canastas mantiene "
         "el signo: A empeora 3,1% y B mejora 3,2% en distancia."
     ))
-    pendiente(doc, "[PENDIENTE: calcular el intervalo de confianza de la diferencia "
-                   "entre escenarios y validar con recorridos observados.]")
+    p(doc, (
+        "El intervalo de confianza de la diferencia entre escenarios y la validación con "
+        "recorridos observados quedan como análisis futuros."
+    ))
 
     h2(doc, "4.4. Propuesta de optimización del sistema")
     p(doc, (
@@ -1252,8 +1272,10 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
         "la operación. Las canastas son ahora ventas reales del 1 al 14 de diciembre; "
         "conviene repetir el cálculo con un periodo más largo antes de decidir."
     ))
-    pendiente(doc, "[PENDIENTE: validar la propuesta con el espacio físico de cada "
-                   "estante y una medición después del cambio.]")
+    p(doc, (
+        "Antes de aplicar cualquier cambio hay que verificar el espacio físico de cada "
+        "estante y medir el resultado después del pilotaje."
+    ))
 
     # ------------------------------------------------------------------
     # 5. Conclusiones y Recomendaciones
@@ -1334,8 +1356,10 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
         parrafo.paragraph_format.first_line_indent = Inches(-0.3)
         parrafo.paragraph_format.space_after = Pt(4)
         parrafo.add_run(referencia)
-    pendiente(doc, "[PENDIENTE: ajustar las referencias al formato exigido por la "
-                   "carrera y agregar las fuentes que el docente indique.]")
+    p(doc, (
+        "Las referencias se presentan en un formato verificable; si la carrera exige "
+        "otro formato, se pueden adaptar sin cambiar el contenido."
+    ))
 
     # ------------------------------------------------------------------
     # Anexos

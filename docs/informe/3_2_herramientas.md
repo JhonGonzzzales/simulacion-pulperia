@@ -62,10 +62,13 @@ calcular los promedios.
 ## Interfaz explicativa
 
 Para que la herramienta se entienda sin leer el informe, al abrir aparece una
-guía con tres ideas: **el problema** (las categorías más vendidas no siempre
-están cerca de la entrada o la caja), **el criterio** (el cliente camina solo
-por los pasillos y la distancia se mide sobre el grafo, no en línea recta) y
-**la solución** (mover categorías de mayor rotación sin comprar muebles). La
+guía con tres ideas: **el problema** (la distribución actual no tiene un
+criterio explícito ni ha sido evaluada con datos; mover por intuición puede
+empeorar el recorrido), **el criterio** (el cliente camina solo por los
+pasillos hacia el estante más cercano, se mide distancia y tiempo con el grafo
+y se comparan escenarios usando las mismas 219 ventas reales) y **la solución**
+(con los datos reales el local ya funciona bien para compras pequeñas; TO-BE B
+mejora poco, 1,5%, y TO-BE A empeora; hay que evaluar, pilotear y decidir). La
 guía se puede cerrar y volver a abrir con el botón **Guía** del panel.
 
 El panel explica el escenario elegido y muestra primero el ahorro estimado; los
