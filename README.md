@@ -9,7 +9,7 @@ recorrido de compra de los clientes de la Pulpería FDTEULP para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: etapas 1 a 24 completadas
+## Estado actual: etapas 1 a 25 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local.
 - **Etapa 2:** las zonas se leen de un JSON y se dibujan con etiqueta.
@@ -67,17 +67,21 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   o 10 panes) documentados. Los 26 estantes quedan con categoría; se recalcularon
   resultados (AS-IS 20,13 m / 44,50 s; TO-BE A 18,81 m / 43,18 s, −6,5% / −3,0%;
   TO-BE B 19,93 m / 44,31 s, −1,0% / −0,4%).
-- **Etapa 24:** fotografías del local incorporadas al **Anexo C** (`docs/evidencias/local_interior_pan.jpg` y `docs/evidencias/local_frente_caja.jpg`). Falta solo indicar su fecha.
+- **Etapa 24:** fotografías del local incorporadas al **Anexo C** (`docs/evidencias/local_interior_pan.jpg` y `docs/evidencias/local_frente_caja.jpg`).
+- **Etapa 25:** **T2** confirmado como refri pequeño solo de frío (lácteos y
+  congelados); **mascotas en R1** (no en T3); velocidad de 1,0 m/s, tiempo de
+  12 s por categoría (el autor acepta 12–15 s) y demás supuestos tomados como
+  **reales aproximados**. El editor ahora trata `lacteos` como producto frío.
 
 La **distribución AS-IS ya es la del local** en los **26 estantes** del plano.
 El autor confirmó L1 (abarrotes: cereales en caja o bolsa), L2 (enlatados,
 sopas, cremas y bebidas en sachet o polvo, contados como abarrotes), L4 (snacks),
-L5 (bebidas y cigarrillos) y R5 (cuidado personal). El pan casero se vende en
+L5 (bebidas y cigarrillos), R5 (cuidado personal) y que **mascotas está en R1**.
+T2 es un **refri pequeño** con lácteos y congelados. El pan casero se vende en
 bolsas de 5 o 10 panes (o múltiplos); el modelo solo cuenta la categoría `pan`,
-no la cantidad. Las **canastas** se asumen como reales por indicación del autor
-(diciembre de 2026); se calibraron con las unidades vendidas en 30 días porque
-el sistema no entrega el detalle por ticket. La **velocidad** y el **tiempo por
-categoría** siguen siendo supuestos. Los TO-BE son propuestas `DATOS DE PRUEBA`.
+no la cantidad. Las **canastas**, la velocidad (1,0 m/s) y el tiempo por
+categoría (12 s) se toman como reales aproximados por indicación del autor. Los
+TO-BE son propuestas.
 
 ## Etapas 8 a 20: modelo sobre el plano real
 
@@ -106,8 +110,8 @@ cajas. El escenario no cambia el plano: cambia solo la **distribución**
   usan el mismo modelo. La comparación guarda compra, salida, total, tiempo,
   visitas por estante, visitas por categoría y pagos por nodo.
 - El informe (`docs/informe/`) y la guía de defensa (`docs/defensa.md`) describen
-  este modelo. La sección 4 es un **borrador**; falta reemplazarla cuando se
-  midan el local y las ventas reales.
+  este modelo. La sección 4 usa la AS-IS real y valores reales aproximados; falta
+  la validación con recorridos observados.
 
 ## Resultados actuales (AS-IS real + canastas asumidas)
 
@@ -120,13 +124,13 @@ Con las 30 réplicas del panel (semillas 1 a 30, 45 compras por réplica):
 | TO-BE B (afinidad) | 13.36 m | 6.57 m | 19.93 m | 0.62 m | 44.31 s | 1.74 s | **1.0%** | **0.4%** |
 
 La AS-IS usa la distribución real confirmada completa (26 de 26 estantes con
-categoría). Los TO-BE son propuestas de prueba. Las canastas se asumen reales
-por indicación del autor y siguen la rotación de 30 días; la velocidad y el
-tiempo por categoría siguen siendo supuestos.
+categoría). Los TO-BE son propuestas. Las canastas, la velocidad (1,0 m/s) y el
+tiempo por categoría (12 s) se toman como reales aproximados por indicación del
+autor.
 
 Visitas por estante en el AS-IS (sobre 1.350 compras): PAN 1.189 (88,1%),
 I4 610 (45,2%), L5 273 (20,2%), I5B 252 (18,7%), GALLETAS 91 (6,7%),
-HELADOS 81 (6,0%), R3 72 (5,3%), R5 58 (4,3%), T3 36 (2,7%), SNACKS 36 (2,7%),
+HELADOS 81 (6,0%), R3 72 (5,3%), R5 58 (4,3%), R1 36 (2,7%), SNACKS 36 (2,7%),
 T2 28 (2,1%) y ELECTRO 16 (1,2%). Los demás estantes quedan en 0 porque el
 cliente va al **estante más cercano** de cada categoría y el modelo no distingue
 productos dentro de una categoría. Pagos en el AS-IS: P1 385 (28,5%),
@@ -301,7 +305,7 @@ index.html    página que carga el programa
 | `tests/ruta.test.js` | Pruebas de la ruta: estantes con varias categorías, categorías en varios estantes y los tres archivos reales. |
 | `tests/simulacion.test.js` | Pruebas de réplicas y resumen: repetibilidad, pagos, visitas por estante y por categoría. |
 | `tests/metricas.test.js` | Pruebas de promedio y desviación estándar. |
-| `tests/estantes.test.js` | Pruebas de las reglas físicas del editor: frío, techo, mueble mixto y destinos válidos. |
+| `tests/estantes.test.js` | Pruebas de las reglas físicas del editor: frío, techo, T2 como refri solo de frío, lácteos fríos y destinos válidos. |
 | `tests/ejemplos.test.js` | Comprueba los números de las canastas de ejemplo del modo simple (misma canasta en AS-IS y TO-BE A). |
 | `scripts/recorrido_ejemplo.js` | Recorrido de una canasta por terminal, con nodos y distancias. |
 | `scripts/replicas.js` | Réplicas del AS-IS y `docs/resultados_asis.csv`. |
@@ -360,61 +364,51 @@ cambia es la distribución de categorías, en `data/asignacion_*.json`:
 
 ### Reglas físicas del editor (etapa 21)
 
-El plano trae el **tipo de mueble** de cada estante. Son un **SUPUESTO** hasta
-que el autor los confirme:
+El plano trae el **tipo de mueble** de cada estante, confirmado por el autor:
 
-- `CARNES` es un mueble **refrigerado** y `HELADOS` un **congelador**. Por su
-  tipo no se pueden intercambiar con una góndola normal: solo admiten productos
-  que necesitan frío.
-- `T2` se marca como **refrigerado/mixto** porque hoy guarda lácteos y
-  congelados, pero es un **SUPUESTO**.
+- `CARNES` es un mueble **refrigerado**, `HELADOS` un **congelador** y `T2` un
+  **refri pequeño**. Los tres son solo de frío: no se pueden intercambiar con
+  una góndola normal y solo admiten productos que necesitan frío.
 - `I4` e `I5A` están bajo el **techo de plástico amarillo**. Admiten productos
-  normales, pero no conviene poner allí productos que necesiten frío.
+  normales, pero no productos que necesiten frío.
 - El resto son góndolas normales.
-- Solo `congelados` exige frío en el modelo actual. `lacteos` se trata como
-  producto normal para no invalidar la distribución AS-IS.
+- `congelados` y `lacteos` exigen frío en el editor. En la AS-IS los lácteos
+  solo están en T2, así que la distribución actual sigue siendo válida.
 
 El techo se dibuja como una lámina amarilla semitransparente de **1,60 × 1,40 m**
 centrada entre I4 e I5A, a 2,0 m de alto. El autor indicó que mide casi la
-distancia entre esos dos estantes; es una medida **aproximada**, no tomada con
-cinta.
+distancia entre esos dos estantes; se toma como medida real aproximada.
 
 Estas reglas se aplican **solo en el editor**. No cambian la simulación ni los
 resultados del informe: evitan que el usuario proponga un movimiento imposible.
 
-## Supuestos (deben verificarse en el local)
+## Datos aproximados y supuestos declarados
 
-Están listados en `docs/decisiones.md`:
+Están listados en `docs/decisiones.md`. Por indicación del autor, los valores
+aproximados se toman como reales o reales aproximados:
 
-- Medidas y ubicación de estantes, islas y cajas: salen del croquis actualizado,
-  que tampoco es una medición con cinta. El largo de 13,1 m es la escala que
-  resulta de fijar el ancho en 6 m.
-- La distribución **AS-IS es real** en los 26 estantes que el autor confirmó
-  (incluidos L1, L2, L4, L5 y R5). Ya no quedan estantes libres. Quedan dudas
-  menores sobre T2 y mascotas.
+- **Geometría:** 6 × 13,1 m en L, salida del croquis actualizado; el largo de
+  13,1 m es la escala que resulta de fijar el ancho en 6 m.
+- La distribución **AS-IS es real** en los 26 estantes, incluidos L1, L2, L4,
+  L5, R5 y **mascotas en R1**. Ya no quedan estantes libres.
+- **T2 es un refri pequeño** solo de frío con lácteos y congelados. `CARNES`
+  refrigerado y `HELADOS` congelador; el resto góndolas normales.
+- El **techo de plástico amarillo** está entre I4 e I5A, con una medida real
+  aproximada de **1,60 × 1,40 m**; no admite productos fríos.
 - El **pan casero** se vende en **bolsas de 5 o 10 panes** (o múltiplos). El
   reporte de 30 días registra 4.175 unidades; el modelo solo cuenta la categoría
   `pan`, no la cantidad de panes ni de bolsas.
-- Los **tipos de mueble** del editor son un **SUPUESTO**: `CARNES` refrigerado,
-  `HELADOS` congelador, `T2` refrigerado/mixto (guarda lácteos y congelados) y
-  el resto góndolas normales. Falta confirmar T2 con el autor.
-- El **techo de plástico amarillo** está entre I4 e I5A. El autor indicó que
-  mide casi la distancia entre ambos estantes; se dibuja con una medida
-  aproximada de **1,60 × 1,40 m**, declarada como **SUPUESTO**.
 - El **pan casero** es abarrotes en la contabilidad, pero el modelo lo separa
-  como categoría `pan` porque tiene su propio punto de venta en la entrada. Si
-  se dejara dentro de abarrotes, todas las compras de abarrotes irían al
-  estante del pan.
-- Las distribuciones **TO-BE A y B son DATOS DE PRUEBA**. A usa la rotación de
-  30 días; B usa afinidades supuestas porque no hay detalle de tickets para
-  medirlas.
-- Las **canastas** se asumen como reales por indicación del autor. Se calibraron
-  con las unidades vendidas en 30 días; su origen se declara en
-  `data/canastas.csv`.
-- Velocidad de caminata: 1,0 m/s.
-- Tiempo fijo por categoría: 12 s.
-- El cliente paga en el nodo de pago más cercano y no se modelan filas ni cajas
-  cerradas.
+  como categoría `pan` porque tiene su propio punto de venta en la entrada.
+- Las distribuciones **TO-BE A y B son propuestas**. A usa la rotación de 30
+  días; B usa afinidades porque no hay detalle de tickets para medirlas.
+- Las **canastas** se asumen reales por indicación del autor. Se calibraron con
+  las unidades vendidas en 30 días; su origen se declara en `data/canastas.csv`.
+- Velocidad de caminata: **1,0 m/s** (real aproximado).
+- Tiempo fijo por categoría: **12 s** (real aproximado; el autor acepta un
+  promedio de 12 a 15 s).
+- El cliente paga en el nodo de pago más cercano (regla aceptada) y no se
+  modelan filas ni cajas cerradas.
 - El cliente va al **estante más cercano** de cada categoría; no distingue
   productos dentro de una categoría ni recorre los demás estantes de abarrotes.
 
@@ -558,11 +552,11 @@ pantalla, `x = 6` a la derecha y la entrada queda adelante, abajo.
 
 ## Qué sigue
 
-1. **Mediciones de campo:** medir la velocidad de caminata y el tiempo por
-   categoría con cronómetro, y validar con 10 a 15 recorridos observados.
-2. **Completar el levantamiento:** tipo real de T2, extensión exacta del techo
-   de plástico amarillo, medidas con cinta, posición exacta de puerta y cajas, y
-   observación de filas y nodos de pago.
-3. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
-   tabla comparativa, boxplots e intervalos de confianza desde
-   `docs/resultados.csv`.
+1. **Validación externa:** medir 10 a 15 recorridos observados con cinta y
+   cronómetro para reemplazar la tabla simulada de la sección 3.4.
+2. **Publicación:** subir los commits a GitHub y desplegar en Cloudflare Pages
+   (build `npm run build`, salida `dist`, Node 22).
+3. **Extra opcional:** fecha de las fotografías del Anexo C,
+   `analisis/analisis.py` con pandas y matplotlib para intervalos de confianza
+   desde `docs/resultados.csv`, y detalle de ventas por ticket si el sistema lo
+   entrega.

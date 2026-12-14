@@ -36,9 +36,9 @@ test('los muebles especiales tienen el tipo esperado', () => {
   assert.equal(describirTipoEstante(buscarEstante(plano, 'I4')), 'Techo de plástico: no admite frío');
 });
 
-test('solo congelados exige frio en el modelo actual', () => {
+test('congelados y lacteos exigen frio; el pan no', () => {
   assert.equal(categoriaNecesitaFrio('congelados'), true);
-  assert.equal(categoriaNecesitaFrio('lacteos'), false);
+  assert.equal(categoriaNecesitaFrio('lacteos'), true);
   assert.equal(categoriaNecesitaFrio('pan'), false);
 });
 
@@ -85,13 +85,32 @@ test('un mueble exclusivo de frio no acepta productos normales', () => {
   assert.equal(r.codigo, 'solo_frio');
 });
 
-test('un mueble mixto como T2 si acepta productos normales', () => {
+test('T2 es un refri solo de frio y no acepta productos normales', () => {
   const r = validarMovimiento(plano, distribucion, {
     desde: 'L1',
     hasta: 'T2',
     categoria: 'abarrotes',
   });
-  assert.equal(r.ok, true);
+  assert.equal(r.ok, false);
+  assert.equal(r.codigo, 'solo_frio');
+});
+
+test('los lacteos se pueden mover entre muebles de frio', () => {
+  for (const hasta of ['CARNES', 'HELADOS']) {
+    const r = validarMovimiento(plano, distribucion, {
+      desde: 'T2',
+      hasta,
+      categoria: 'lacteos',
+    });
+    assert.equal(r.ok, true, `deberia permitir T2 -> ${hasta}`);
+  }
+  const r = validarMovimiento(plano, distribucion, {
+    desde: 'T2',
+    hasta: 'L1',
+    categoria: 'lacteos',
+  });
+  assert.equal(r.ok, false);
+  assert.equal(r.codigo, 'frio');
 });
 
 test('productos normales se mueven entre gondolas normales, incluso bajo el techo', () => {

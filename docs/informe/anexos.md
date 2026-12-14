@@ -38,7 +38,7 @@ como reales y los resultados por réplica están en `data/canastas.csv`,
 
 El croquis base del plano está en `docs/evidencias/plano_asis.png`. Las medidas y
 la posición de los estantes se tomaron de ese croquis y del levantamiento del
-autor; todavía falta la medición con cinta métrica.
+autor como valores reales aproximados.
 
 ![Interior del local: estantes y bolsas de pan](../evidencias/local_interior_pan.jpg)
 
@@ -48,5 +48,4 @@ autor; todavía falta la medición con cinta métrica.
 
 *Figura C2. Frente del local: caja, exhibidores y congeladores (fotografía proporcionada por el autor).*
 
-[PENDIENTE: agregar la fecha de las fotografías y la medición definitiva de
-ancho y largo con cinta métrica.]
+[PENDIENTE: agregar la fecha de las fotografías del local.]

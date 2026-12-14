@@ -1,11 +1,10 @@
 # 4. Resultados y propuesta de mejora
 
 > **BORRADOR.** La distribución AS-IS es la del local en los **26 estantes**
-> confirmados (incluidos L1, L2, L4, L5 y R5). Las canastas se asumen reales por
-> indicación del autor; los TO-BE, la velocidad y el tiempo por categoría siguen
-> siendo propuestas o supuestos. **Todavía no son los resultados definitivos.**
-> Cuando se midan los tiempos en el local, se vuelve a correr el modelo y se
-> reemplazan las tablas.
+> confirmados (incluidos L1, L2, L4, L5, R5 y mascotas en R1). Las canastas, la
+> velocidad (1,0 m/s) y el tiempo por categoría (12 s) se toman como reales
+> aproximados por indicación del autor; los TO-BE son propuestas. Falta la
+> validación con recorridos observados.
 
 ## Condiciones de la corrida
 
@@ -82,7 +81,7 @@ porcentajes no suman 100%.
 | HELADOS | Congelados | 81 | 6,0% |
 | R3 | Limpieza, cuidado personal | 72 | 5,3% |
 | R5 | Cuidado personal | 58 | 4,3% |
-| T3 | Abarrotes, mascotas | 36 | 2,7% |
+| R1 | Abarrotes, mascotas | 36 | 2,7% |
 | SNACKS | Snacks | 36 | 2,7% |
 | T2 | Lácteos, congelados | 28 | 2,1% |
 | ELECTRO | Hogar y varios | 16 | 1,2% |
@@ -106,8 +105,9 @@ cercano.
 Los tres escenarios dan casi los mismos pagos porque el último estante visitado
 cae en la misma zona. `P2` se usa poco porque el pasillo derecho está bloqueado
 por la caja C2 y casi siempre conviene pagar en `P1` o `P1W`. La regla «paga en
-el nodo más cercano» es un supuesto: si en el local hay una caja obligatoria o
-una fila preferida, el modelo debe cambiarse a una caja fija y volver a correr.
+el nodo más cercano» se tomó como válida para el modelo: si en el local hay una
+caja obligatoria o una fila preferida, el modelo debe cambiarse a una caja fija y
+volver a correr.
 
 ## Propuesta
 
@@ -130,10 +130,10 @@ categorías de mayor frecuencia y dejar hacia el fondo las de menor rotación.
 Antes de ejecutar el cambio hay que confirmar en el local que el espacio físico
 de cada estante alcance para la categoría que se le quiere asignar (góndolas,
 refrigeradoras y bodega) y que el movimiento no afecte la vigilancia o la
-reposición. Esa verificación no la puede hacer el simulador. Además, la
-frecuencia usada para ordenar viene de las unidades vendidas en 30 días, no de
-las compras por ticket: debe confirmarse con el detalle por venta antes de tomar
-una decisión definitiva.
+reposición. Esa verificación no la puede hacer el simulador. La frecuencia usada
+para ordenar viene de las unidades vendidas en 30 días y las canastas se asumen
+reales por indicación del autor; si el sistema entrega el detalle por ticket,
+conviene recalcular antes de ejecutar el cambio.
 
 ## Evidencia
 
@@ -146,10 +146,8 @@ una decisión definitiva.
   últimos 30 días.
 - `data/productos_categoria.csv`: los 378 productos vendidos y su categoría.
 - `docs/evidencias/etapa10_plano_grafo.png`: vista 3D del plano y la asignación.
-- `npm test`: 53 pruebas, incluidas las distancias calculadas a mano
+- `npm test`: 54 pruebas, incluidas las distancias calculadas a mano
   ENT→L3 = 9,70 m y ENT→PAN = 1,43 m, y la validación geométrica de pasillos.
 
-[PENDIENTE: medir velocidad y tiempo por categoría, confirmar el tipo de T2,
-confirmar la medida del techo de plástico con cinta, validar con 10 a 15
-recorridos observados y agregar el intervalo de confianza de la diferencia entre
-escenarios.]
+[PENDIENTE: validar con 10 a 15 recorridos observados y agregar el intervalo de
+confianza de la diferencia entre escenarios.]

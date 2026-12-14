@@ -7,21 +7,21 @@ es un recordatorio de lo que falta medir o confirmar.
 
 | # | Dato | Para qué sección | Estado |
 |---|---|---|---|
-| 1 | Largo y ancho del local (metros) | 2.1, 1.3, 3.3 | Falta: hoy hay un croquis actualizado de 6 × 13,1 m en L, sin cinta |
-| 2 | Ubicación exacta de la puerta y de las cajas | 2.1, 3.3 | Falta: el plano es aproximado |
+| 1 | Largo y ancho del local (metros) | 2.1, 1.3, 3.3 | **Real aproximado:** 6 × 13,1 m en L (croquis actualizado), tomado como real por el autor |
+| 2 | Ubicación exacta de la puerta y de las cajas | 2.1, 3.3 | **Real aproximado:** tomado del croquis actualizado |
 | 3 | Lista definitiva de categorías | 1.3, 3.1 | **Hecho:** 11 categorías comerciales + pan como punto de venta |
-| 4 | Posición actual de cada categoría (croquis) | 3.1, 3.3 | **Hecho:** 26 estantes confirmados (incluidos L1, L2, L4, L5 y R5). Confirmar T2 y mascotas |
+| 4 | Posición actual de cada categoría (croquis) | 3.1, 3.3 | **Hecho:** 26 estantes confirmados; T2 es refri pequeño y mascotas está en R1 |
 | 5 | Ventas reales (categorías por venta) | 3.1, 4 | **Asumidas reales** por el autor: 45 canastas calibradas con la rotación de 30 días; si el sistema entrega tickets, reemplazar |
 | 6 | Ventas por día y clientes por hora | 1.1, 2.1 | Falta |
-| 7 | Velocidad de caminata medida con cronómetro | 3.3 | Falta: hoy es supuesto (1.0 m/s) |
-| 8 | Tiempo de tomar un producto (cronómetro) | 3.3 | Falta: hoy es supuesto (12 s) |
-| 9 | 10 a 15 recorridos reales medidos | 3.4 | Falta |
-| 10 | Observación de filas y de la caja usada | 2.3, 4 | Falta: hoy se paga en el nodo más cercano (P1/P1W/P2) |
+| 7 | Velocidad de caminata | 3.3 | **Real aproximado:** 1,0 m/s indicado por el autor; se puede refinar con cronómetro |
+| 8 | Tiempo de tomar un producto | 3.3 | **Real aproximado:** 12 s por categoría (el autor acepta 12 a 15 s) |
+| 9 | 10 a 15 recorridos reales medidos | 3.4 | Falta: es la validación externa pendiente |
+| 10 | Observación de filas y de la caja usada | 2.3, 4 | **Aceptado:** se paga en el nodo más cercano (P1/P1W/P2) |
 | 11 | Fotografías del local | Anexos | **Hecho:** dos fotos del autor en `docs/evidencias/local_*.jpg` y Anexo C; falta la fecha |
 | 12 | Diagrama de flujo definitivo | 2.2 | **Hecho:** Figura 1 del Word; reemplazar si la carrera exige otro formato |
 | 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | **Hecho:** Figura A1 del Word y capturas de las etapas 17 y 21 |
-| 14 | Tipo real de cada mueble (refrigerado, congelador, góndola) | 3.1, 3.2 | Falta: hoy son SUPUESTOS; confirmar sobre todo T2 |
-| 15 | Extensión exacta del techo de plástico amarillo entre I4 e I5A | 3.1, 3.2 | **Aproximado:** 1,60 × 1,40 m (SUPUESTO), según la indicación del autor; confirmar con cinta |
+| 14 | Tipo real de cada mueble (refrigerado, congelador, góndola) | 3.1, 3.2 | **Hecho:** CARNES refrigerado, HELADOS congelador, T2 refri pequeño solo de frío, resto góndolas normales |
+| 15 | Extensión del techo de plástico amarillo entre I4 e I5A | 3.1, 3.2 | **Real aproximado:** 1,60 × 1,40 m, según la indicación del autor |
 | 16 | Unidad de venta del pan casero | 3.1 | **Aclarado:** se vende en bolsas de 5 o 10 panes (o múltiplos); el modelo no usa la cantidad |
 
 ## Secciones escritas con datos pendientes
@@ -29,9 +29,9 @@ es un recordatorio de lo que falta medir o confirmar.
 | Sección | Qué falta |
 |---|---|
 | 3.4 Verificación y validación | La sección está escrita con la verificación interna; falta la tabla de 10 a 15 recorridos observados |
-| 4. Resultados y propuesta | Está escrita con AS-IS real y canastas asumidas reales; faltan tiempos medidos e intervalo de confianza |
-| 5. Conclusiones y recomendaciones | Está escrita como conclusión preliminar; debe revisarse cuando cambien los resultados |
-| Anexos | Fotos del local incluidas en el Anexo C; falta la fecha y la captura más reciente del simulador |
+| 4. Resultados y propuesta | Está escrita con AS-IS real y valores reales aproximados; faltan recorridos observados e intervalo de confianza |
+| 5. Conclusiones y recomendaciones | Está escrita como conclusión preliminar; debe revisarse cuando se valide con recorridos observados |
+| Anexos | Fotos del local incluidas en el Anexo C; falta solo la fecha de las fotos |
 
 ## Secciones ya escritas
 
@@ -46,8 +46,8 @@ es un recordatorio de lo que falta medir o confirmar.
 | 3.1 | `3_1_datos.md` | Actualizada a 11 categorías + pan, plano en L y rotación real de 30 días |
 | 3.2 | `3_2_herramientas.md` | **Reemplaza la versión SimPy del Word** |
 | 3.3 | `3_3_modelo.md` | Reescrita con 45 nodos, 28 pasillos, distribución multestante y pan separado |
-| 3.4 | `3_4_validacion.md` y Word | 53 pruebas y validación geométrica; validación externa pendiente |
-| 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real (26 estantes) y canastas asumidas reales** |
+| 3.4 | `3_4_validacion.md` y Word | 54 pruebas y validación geométrica; validación externa pendiente |
+| 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real (26 estantes) y valores reales aproximados** |
 | 5.1–5.2 | `5_conclusiones.md` y Word | Conclusiones y recomendaciones preliminares |
 | Referencias | `referencias.md` y Word | Fuentes verificables; falta ajustar al formato de la carrera |
 | Anexos | `anexos.md` y Word | Datos, figuras y pendiente de fotografías del local |
@@ -55,7 +55,9 @@ es un recordatorio de lo que falta medir o confirmar.
 ## Regla que se está siguiendo
 
 No se escribe ninguna sección con datos inventados. Donde falta un dato queda un
-marcador `[PENDIENTE: ...]` y se anota en esta tabla.
+marcador `[PENDIENTE: ...]` y se anota en esta tabla. Por indicación del autor,
+los valores aproximados (geometría, techo, velocidad 1,0 m/s y tiempo 12 s) se
+toman como reales o reales aproximados y se declaran como tales.
 
 ## Actualización al modelo de grafo (hecha en la etapa 12)
 
@@ -243,6 +245,21 @@ El modelo sigue contando solo la categoría `pan`, no la cantidad de panes.
 
 Resultados recalculados (AS-IS 20,13 m / 44,50 s; TO-BE A 18,81 m / 43,18 s,
 −6,5% / −3,0%; TO-BE B 19,93 m / 44,31 s, −1,0% / −0,4%) y documentación
-actualizada. Pendiente: confirmar T2 y la medida del techo con cinta, medir la
-velocidad y el tiempo por categoría, validar con recorridos observados y
-fotografías del local.
+actualizada.
+
+## Actualización de la etapa 25 (T2, mascotas y valores reales aproximados)
+
+El autor confirmó que **T2 es un refri pequeño** (solo de frío, con lácteos y
+congelados), que **los productos de mascotas están en R1** (no en T3) y que los
+valores aproximados se toman como **reales o reales aproximados**:
+
+- Geometría 6 × 13,1 m en L y techo de plástico ~1,60 × 1,40 m.
+- Velocidad 1,0 m/s y tiempo de 12 s por categoría (el autor acepta 12 a 15 s).
+- Regla de pago en el nodo más cercano.
+- Canastas asumidas como reales.
+
+En el editor, `lacteos` ahora exige frío junto con `congelados`; T2 rechaza
+productos normales por ser mueble solo de frío. La AS-IS sigue siendo válida
+porque los lácteos están solo en T2. Los resultados numéricos no cambiaron; las
+visitas de mascotas pasan de T3 a R1. Queda como único pendiente de fondo la
+validación externa con 10 a 15 recorridos observados y la fecha de las fotos.

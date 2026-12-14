@@ -1,15 +1,15 @@
 {
-  "_nota": "AS-IS corregido con el plano nuevo (diciembre 2026) y completado con la confirmacion del autor: L1 guarda abarrotes (cereales en caja o bolsa); L2 guarda enlatados, sopas, cremas y bebidas en sachet o polvo (se cuentan como abarrotes); L4 guarda snacks; L5 guarda bebidas y cigarrillos; R5 guarda productos de cuidado personal. Se mantienen las asignaciones confirmadas antes (CARNES, ELECTRO, SNACKS, GALLETAS, HELADOS, PAN) y la division de I5 en I5A (abarrotes) e I5B (limpieza). Los 26 estantes quedan con categoria; ya no hay estantes libres. PAN CASERO es abarrotes en la contabilidad, pero el modelo lo separa como 'pan' porque tiene su propia parada en la entrada; se vende en bolsas de 5 o 10 panes (o multiplos) y el modelo solo cuenta la categoria, no la cantidad. Dudas en docs/informe/_pendientes.md.",
+  "_nota": "AS-IS corregido con el plano nuevo (diciembre 2026) y completado con la confirmacion del autor: L1 guarda abarrotes (cereales en caja o bolsa); L2 guarda enlatados, sopas, cremas y bebidas en sachet o polvo (se cuentan como abarrotes); L4 guarda snacks; L5 guarda bebidas y cigarrillos; R5 guarda productos de cuidado personal; los productos de mascotas estan en R1 (no en T3). T2 es un refri pequeno con lacteos y congelados. Se mantienen las asignaciones confirmadas antes (CARNES, ELECTRO, SNACKS, GALLETAS, HELADOS, PAN) y la division de I5 en I5A (abarrotes) e I5B (limpieza). Los 26 estantes quedan con categoria; ya no hay estantes libres. PAN CASERO es abarrotes en la contabilidad, pero el modelo lo separa como 'pan' porque tiene su propia parada en la entrada; se vende en bolsas de 5 o 10 panes (o multiplos) y el modelo solo cuenta la categoria, no la cantidad.",
   "escenario": "AS-IS: distribucion real corregida",
   "fuente": "Plano actualizado + levantamiento del autor (diciembre de 2026)",
   "estantes": {
     "T1": ["bebidas"],
     "T2": ["lacteos", "congelados"],
-    "T3": ["abarrotes", "mascotas"],
+    "T3": ["abarrotes"],
     "L1": ["abarrotes"],
     "L2": ["abarrotes"],
     "L3": ["snacks", "golosinas"],
-    "R1": ["abarrotes"],
+    "R1": ["abarrotes", "mascotas"],
     "R2": ["abarrotes"],
     "R3": ["limpieza", "cuidado_personal"],
     "R4": ["limpieza", "cuidado_personal"],

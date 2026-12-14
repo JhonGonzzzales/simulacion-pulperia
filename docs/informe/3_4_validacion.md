@@ -3,7 +3,7 @@
 ## Verificación interna
 
 La verificación comprueba que el programa haga lo que se diseñó. Se ejecutan
-**53 pruebas automáticas** con `node --test`. Incluyen:
+**54 pruebas automáticas** con `node --test`. Incluyen:
 
 - los dos casos calculados a mano para el plano nuevo: `ENT → L3 = 9,70 m` y
   `ENT → PAN = 1,43 m`;

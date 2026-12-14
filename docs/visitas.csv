@@ -7,15 +7,15 @@ AS-IS,GALLETAS,golosinas,91,6.7407
 AS-IS,HELADOS,congelados,81,6.0000
 AS-IS,R3,limpieza;cuidado_personal,72,5.3333
 AS-IS,R5,cuidado_personal,58,4.2963
-AS-IS,T3,abarrotes;mascotas,36,2.6667
+AS-IS,R1,abarrotes;mascotas,36,2.6667
 AS-IS,SNACKS,snacks,36,2.6667
 AS-IS,T2,lacteos;congelados,28,2.0741
 AS-IS,ELECTRO,hogar,16,1.1852
 AS-IS,T1,bebidas,0,0.0000
+AS-IS,T3,abarrotes,0,0.0000
 AS-IS,L1,abarrotes,0,0.0000
 AS-IS,L2,abarrotes,0,0.0000
 AS-IS,L3,snacks;golosinas,0,0.0000
-AS-IS,R1,abarrotes,0,0.0000
 AS-IS,R2,abarrotes,0,0.0000
 AS-IS,R4,limpieza;cuidado_personal,0,0.0000
 AS-IS,I1A,abarrotes,0,0.0000

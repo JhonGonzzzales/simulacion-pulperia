@@ -5,9 +5,9 @@
     "largo_local_m": 13.1,
     "distancia_de_parada_al_estante_m": "0.23 a 0.40",
     "ancho_pasillo_aprox_m": "0.8 a 1.7",
-    "nota": "Las medidas salen del plano actualizado. El largo de 13.1 m es la escala que resulta de fijar el ancho en 6 m; falta confirmarlo con cinta metrica.",
-    "tipos_estante": "CARNES es refrigerado y HELADOS es congelador. T2 se marca como refrigerado porque guarda lacteos y congelados, pero es un SUPUESTO. I4 e I5A estan bajo el techo de plastico amarillo y no admiten productos que necesiten frio. El resto son gondolas normales. Estas reglas se usan solo en el editor para no proponer movimientos fisicamente imposibles; no cambian la simulacion.",
-    "techo_plastico": "El autor indico que el techo amarillo mide casi la distancia entre I4 e I5A. Se tomo una medida aproximada de 1.60 m de ancho por 1.40 m de fondo, centrada entre ambos estantes y a 2.0 m de alto. Es un SUPUESTO de medida, no una medicion con cinta."
+    "nota": "Medidas aproximadas tomadas como reales aproximadas por indicacion del autor: 6.0 x 13.1 m en L. El largo de 13.1 m es la escala que resulta de fijar el ancho en 6 m.",
+    "tipos_estante": "CARNES es refrigerado, HELADOS es congelador y T2 es un refri pequeno (confirmado por el autor): los tres son muebles solo de frio. Lacteos y congelados necesitan frio en el editor. I4 e I5A estan bajo el techo de plastico amarillo y no admiten productos que necesiten frio. El resto son gondolas normales. Estas reglas se usan solo en el editor para no proponer movimientos fisicamente imposibles; no cambian la simulacion.",
+    "techo_plastico": "El autor indico que el techo amarillo mide casi la distancia entre I4 e I5A. Se tomo una medida aproximada de 1.60 m de ancho por 1.40 m de fondo, centrada entre ambos estantes y a 2.0 m de alto, como valor real aproximado."
   },
   "dimensiones_m": { "ancho": 6.0, "largo": 13.1 },
   "contorno_m": [[0, 0], [0, 13.1], [6.0, 13.1], [6.0, 3.2], [2.58, 3.2], [2.58, 0]],
@@ -18,10 +18,10 @@
     { "id": "C2", "cx": 5.02, "cy": 5.4, "ancho": 1.88, "prof": 0.9, "nodos_pago": ["P2"], "nota": "P2 = lado sur" }
   ],
   "muro_central": { "x_min": 2.3, "x_max": 3.97, "y_min": 9.97, "y_max": 10.01, "nota": "separa I2 (delante) de I3 (detras)" },
-  "techo_plastico": { "x_min": 2.45, "x_max": 4.05, "y_min": 7.40, "y_max": 8.80, "alto_m": 2.0, "nota": "SUPUESTO: el autor indico que mide casi la distancia entre I4 e I5A. Se dibuja como referencia y el editor rechaza productos frios en esos estantes." },
+  "techo_plastico": { "x_min": 2.45, "x_max": 4.05, "y_min": 7.40, "y_max": 8.80, "alto_m": 2.0, "nota": "Medida aproximada tomada como real por indicacion del autor: mide casi la distancia entre I4 e I5A. Se dibuja como referencia y el editor rechaza productos frios en esos estantes." },
   "estantes": [
     { "id": "T1", "cx": 1.48, "cy": 12.87, "largo": 1.66, "prof": 0.5, "orient": "H", "nodo_parada": "N_TC1", "zona": "fila del fondo" },
-    { "id": "T2", "cx": 3.14, "cy": 12.87, "largo": 1.66, "prof": 0.5, "orient": "H", "nodo_parada": "N_TC2", "zona": "fila del fondo", "tipo": "refrigerado", "mixto": true, "nota": "SUPUESTO: se marca refrigerado porque hoy guarda lacteos y congelados. Confirmar con el autor si es una gondola normal o un mueble de frio." },
+    { "id": "T2", "cx": 3.14, "cy": 12.87, "largo": 1.66, "prof": 0.5, "orient": "H", "nodo_parada": "N_TC2", "zona": "fila del fondo", "tipo": "refrigerado", "solo_frio": true, "nota": "El autor confirmo que T2 es un refri pequeno. Solo admite productos que necesitan frio (lacteos y congelados)." },
     { "id": "T3", "cx": 4.76, "cy": 12.87, "largo": 1.57, "prof": 0.5, "orient": "H", "nodo_parada": "N_TC3", "zona": "fila del fondo" },
     { "id": "I1A", "cx": 2.855, "cy": 11.43, "largo": 0.83, "prof": 0.55, "orient": "V", "nodo_parada": "N_I1A", "zona": "isla superior, mitad izquierda" },
     { "id": "I1B", "cx": 3.38, "cy": 11.43, "largo": 0.83, "prof": 0.5, "orient": "V", "nodo_parada": "N_I1B", "zona": "isla superior, mitad derecha" },

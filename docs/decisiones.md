@@ -34,23 +34,26 @@ Se agrega una entrada por etapa, con fecha.
   (`aPosicion3D` usa `ancho - x`): `x = 0` queda a la izquierda de la pantalla y
   `x = 6` a la derecha. Con el mouse se puede girar la vista.
 
-## Supuestos (hay que verificarlos en el local)
+## Datos, valores aproximados y supuestos
+
+Por indicación del autor, los valores aproximados se toman como reales o reales
+aproximados:
 
 | Dato | Valor usado | Dónde se cambia | Estado |
 |---|---|---|---|
-| Medidas del local | 6 × 13,1 m en L | `data/plano_asis.json` | APROXIMADO (croquis actualizado) |
-| Posición de estantes, islas y cajas | ver plano | `data/plano_asis.json` | APROXIMADO (croquis actualizado) |
+| Medidas del local | 6 × 13,1 m en L | `data/plano_asis.json` | REAL APROXIMADO (croquis actualizado) |
+| Posición de estantes, islas y cajas | ver plano | `data/plano_asis.json` | REAL APROXIMADO (croquis actualizado) |
 | Categorías del modelo | 11 comerciales + `pan` | `data/asignacion_*.json` | REAL (catálogo del negocio) |
-| Distribución AS-IS | 26 estantes; los 26 con categoría | `data/asignacion_asis.json` | REAL en todos los estantes |
-| Distribuciones TO-BE | A y B | `data/asignacion_tobe_*.json` | DATOS DE PRUEBA |
-| Techo de plástico amarillo | ~1,60 × 1,40 m entre I4 e I5A | `data/plano_asis.json` | APROXIMADO (SUPUESTO) |
+| Distribución AS-IS | 26 estantes; los 26 con categoría; T2 refri, mascotas en R1 | `data/asignacion_asis.json` | REAL en todos los estantes |
+| Distribuciones TO-BE | A y B | `data/asignacion_tobe_*.json` | PROPUESTAS |
+| Techo de plástico amarillo | ~1,60 × 1,40 m entre I4 e I5A | `data/plano_asis.json` | REAL APROXIMADO (autor) |
 | Unidad de venta del pan | bolsas de 5 o 10 panes (o múltiplos); el modelo no usa la cantidad | `data/asignacion_asis.json` (solo categoría `pan`) | REAL (indicado por el autor) |
-| Número de estantes por categoría | igual al AS-IS en los TO-BE | `data/asignacion_*.json` | SUPUESTO (para comparar solo la ubicación) |
-| Alto de estantería | 1.5 m | `src/sim/config.js` | SUPUESTO (solo visual) |
-| Velocidad de caminata | 1.0 m/s | `src/sim/config.js` | SUPUESTO |
-| Tiempo fijo por categoría | 12 s | `src/sim/config.js` | SUPUESTO |
-| Regla de pago | nodo de pago más cercano | `src/sim/ruta.js` | SUPUESTO |
-| Estante usado por categoría | el más cercano; no distingue productos | `src/sim/ruta.js` | SUPUESTO / limitación |
+| Número de estantes por categoría | igual al AS-IS en los TO-BE | `data/asignacion_*.json` | Criterio de comparación |
+| Alto de estantería | 1.5 m | `src/sim/config.js` | REAL APROXIMADO (solo visual) |
+| Velocidad de caminata | 1.0 m/s | `src/sim/config.js` | REAL APROXIMADO (autor) |
+| Tiempo fijo por categoría | 12 s | `src/sim/config.js` | REAL APROXIMADO (autor acepta 12 a 15 s) |
+| Regla de pago | nodo de pago más cercano | `src/sim/ruta.js` | ACEPTADA para el modelo |
+| Estante usado por categoría | el más cercano; no distingue productos | `src/sim/ruta.js` | Limitación declarada |
 | Canastas de compra | 45 canastas calibradas con la rotación de 30 días | `data/canastas.csv` | ASUMIDAS REALES por el autor; origen declarado |
 
 ---
@@ -473,4 +476,20 @@ están en `docs/evidencias/etapa23_modo_simple.png`,
 **Resultado:** el Anexo C ya muestra evidencia fotográfica del local (estantes y
 bolsas de pan; frente con caja y exhibidores). El pendiente de fotografías del
 local queda cubierto salvo la fecha.
+
+## Etapa 25 — T2 refri pequeño, mascotas en R1 y valores reales aproximados
+
+| Decisión | Por qué |
+|---|---|
+| T2 es un **refri pequeño** solo de frío | El autor lo confirmó. Se marca `tipo: refrigerado`, `solo_frio: true` y ya no se permite mover productos normales allí. |
+| `lacteos` exige frío en el editor | T2 es el único estante con lácteos en la AS-IS y es un refri; por eso los lácteos se tratan como producto frío junto con los congelados. La AS-IS sigue siendo válida. |
+| Mascotas pasa de T3 a **R1** | El autor indicó que los productos de mascotas están en R1. T3 queda solo con abarrotes; los conteos por categoría no cambian. |
+| Tomar los supuestos como **reales aproximados** | El autor indicó que la geometría, el techo (~1,60 × 1,40 m), la velocidad (1,0 m/s), el tiempo por categoría (12 s, dentro de 12–15 s), la regla de pago y las canastas se tomen como reales o reales aproximados. Se actualizan las etiquetas en código, datos, README, informe y Word. |
+| Mantener 12 s por categoría | El autor acepta un promedio de 12 a 15 s; se conserva 12 s porque es el valor ya usado en todos los resultados y está dentro del rango aceptado. |
+| No cambiar los resultados numéricos | Mascotas en R1 no altera los promedios a dos decimales; las visitas de mascotas pasan de T3 a R1. El cambio de T2 y lácteos solo afecta las reglas del editor. |
+
+**Resultado:** AS-IS completa y coherente con la realidad del local (T2 refri,
+mascotas en R1), editor con reglas de frío actualizadas y documentación que trata
+los valores aproximados como reales aproximados. Queda pendiente la validación
+externa con recorridos observados y la fecha de las fotos.
 

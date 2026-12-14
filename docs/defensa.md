@@ -42,13 +42,13 @@ Qué decir de cada archivo, en lenguaje simple.
 | `src/view/panel.js` | "Es el reproductor y la explicación: botones AS-IS / TO-BE A / TO-BE B, texto del escenario, tarjeta de ahorro, métricas de las 30 réplicas, selector de réplica, línea de tiempo, velocidad, leyenda y datos de la compra elegida." |
 | `src/main.js` | "Es el director de orquesta: carga plano, canastas y asignación, arma el escenario, dibuja, abre la guía y maneja el reproductor. La simulación arranca en pausa hasta que el usuario la reproduce." |
 | `scripts/comparar.js` | "Corre los tres escenarios con las mismas canastas y semillas, imprime la tabla y guarda los CSV de resultados, visitas y pagos." |
-| `tests/grafo.test.js`, `tests/geometria.test.js`, `tests/ruta.test.js`, `tests/simulacion.test.js`, `tests/estantes.test.js`, `tests/ejemplos.test.js` | "53 pruebas automáticas con `node --test`. Incluyen los casos calculados a mano (ENT→L3 = 9,70 m y ENT→PAN = 1,43 m), la validación de que ningún pasillo cruce muebles, estantes con varias categorías, categorías en varios estantes, las reglas físicas del editor y los números de las canastas de ejemplo." |
+| `tests/grafo.test.js`, `tests/geometria.test.js`, `tests/ruta.test.js`, `tests/simulacion.test.js`, `tests/estantes.test.js`, `tests/ejemplos.test.js` | "54 pruebas automáticas con `node --test`. Incluyen los casos calculados a mano (ENT→L3 = 9,70 m y ENT→PAN = 1,43 m), la validación de que ningún pasillo cruce muebles, estantes con varias categorías, categorías en varios estantes, las reglas físicas del editor y los números de las canastas de ejemplo." |
 
 ## Informe en Word
 
 | Archivo | Qué decir |
 |---|---|
-| `Proyecto_Final_Borrador_actualizado.docx` | "Es el informe completo: conserva la portada y los títulos del índice, y agrega resultados, conclusiones, referencias y anexos. La sección 4 está marcada como preliminar porque los tiempos y las propuestas TO-BE aún son supuestos." |
+| `Proyecto_Final_Borrador_actualizado.docx` | "Es el informe completo: conserva la portada y los títulos del índice, y agrega resultados, conclusiones, referencias y anexos. La sección 4 usa valores reales aproximados; las propuestas TO-BE y la validación externa están pendientes de confirmar." |
 | `Proyecto_Final_Borrador_original.docx` | "Es la copia de seguridad del borrador original, antes de editar." |
 | `analisis/figuras.py` | "Genera el diagrama de flujo, el plano AS-IS y el gráfico de comparación desde los datos del proyecto." |
 | `analisis/actualizar_word.py` | "Regenera el Word sin tocar la portada ni los títulos, para que el informe se pueda actualizar cuando lleguen los datos reales." |
@@ -122,7 +122,7 @@ Qué decir de cada archivo, en lenguaje simple.
 
 *¿Por qué el pago es el nodo más cercano y no una caja fija?*
 > "Porque el local tiene dos cajas y el cliente elige la que le queda a mano. Es
-> un supuesto, no una observación. En el plano corregido la mayoría paga en P1W
+> una regla aceptada para el modelo. En el plano corregido la mayoría paga en P1W
 > (70,3%) o P1 (28,5%), y P2 se usa poco (1,2%) porque el pasillo derecho está
 > bloqueado por la caja C2. Está declarado en el informe y en
 > `docs/decisiones.md`."
@@ -176,13 +176,11 @@ Qué decir de cada archivo, en lenguaje simple.
 > tabla. Con semilla, cualquiera repite los mismos números."
 
 *¿Estos números ya son los resultados del proyecto?*
-> "No del todo. La distribución AS-IS ya es la real en los 26 estantes, la
-> rotación de 30 días es real y el autor indicó que las canastas se asuman como
-> reales. Pero se calibraron con esa rotación porque el sistema no entrega el
-> detalle por ticket, y la velocidad, el tiempo por categoría y las dos
-> propuestas TO-BE siguen siendo supuestos. Sirven para verificar el método y
-> comparar las alternativas; los resultados definitivos salen cuando se midan
-> los tiempos y se validen los recorridos en el local."
+> "Son resultados con datos reales aproximados: la distribución AS-IS es real en
+> los 26 estantes, la rotación de 30 días es real y las canastas, la velocidad
+> (1,0 m/s) y el tiempo por categoría (12 s) se toman como reales aproximados por
+> indicación del autor. Las dos propuestas TO-BE son escenarios a validar; falta
+> la validación externa con 10 a 15 recorridos observados."
 
 *¿Por qué hay estantes que nunca se visitan?*
 > "Porque el modelo no distingue productos dentro de una categoría. Si Abarrotes
@@ -210,32 +208,31 @@ Qué decir de cada archivo, en lenguaje simple.
 > lista queda como opción secundaria en el modo técnico."
 
 *¿Por qué algunos destinos se ponen rojos?*
-> "Porque el movimiento sería físicamente imposible. Los congelados no pueden ir
-> a una góndola normal ni a un estante bajo el techo de plástico amarillo. Los
-> muebles exclusivos de frío, como CARNES y HELADOS, tampoco aceptan productos
-> normales. El color rojo y el aviso salen de las mismas reglas que usa el
-> editor en lista; no son una decisión visual aparte."
+> "Porque el movimiento sería físicamente imposible. Los congelados y los lácteos
+> no pueden ir a una góndola normal ni a un estante bajo el techo de plástico
+> amarillo. Los muebles exclusivos de frío (CARNES, HELADOS y T2) tampoco aceptan
+> productos normales. El color rojo y el aviso salen de las mismas reglas que usa
+> el editor en lista; no son una decisión visual aparte."
 
 *¿Qué pasa si muevo el congelador de helados a un pasillo normal?*
-> "No se permite. HELADOS es un congelador y CARNES es un mueble refrigerado:
-> por su tipo no se pueden intercambiar con una góndola normal. Lo que sí se
-> puede mover es la **categoría** `congelados` entre muebles de frío compatibles.
-> El modelo evalúa qué categoría está en cada estante, no cambia el mueble de
-> lugar."
+> "No se permite. HELADOS es un congelador, CARNES es un mueble refrigerado y T2
+> es un refri pequeño: por su tipo no se pueden intercambiar con una góndola
+> normal. Lo que sí se puede mover es la **categoría** `congelados` o `lacteos`
+> entre muebles de frío compatibles. El modelo evalúa qué categoría está en cada
+> estante, no cambia el mueble de lugar."
 
 *¿Qué es el techo de plástico amarillo y cómo lo modelaste?*
 > "Es el techo que está entre I4 e I5A. El autor indicó que mide casi la
 > distancia entre esos dos estantes, así que se dibuja como una lámina
-> semitransparente de 1,60 × 1,40 m a 2,0 m de alto, declarada como SUPUESTO de
-> medida. No es apto para productos que necesitan frío. El plano marca esos dos
-> estantes con `techo_plastico` y el editor rechaza llevar fríos allí. No afecta
-> la simulación, solo la validación del editor."
+> semitransparente de 1,60 × 1,40 m a 2,0 m de alto, tomada como medida real
+> aproximada. No es apto para productos que necesitan frío. El plano marca esos
+> dos estantes con `techo_plastico` y el editor rechaza llevar fríos allí. No
+> afecta la simulación, solo la validación del editor."
 
-*¿Por qué T2 es un mueble mixto?*
-> "Porque hoy guarda lácteos y congelados, así que se marcó como refrigerado.
-> Pero no está confirmado si es un mueble de frío o una góndola normal; por eso
-> se permite mover productos normales también. Es un SUPUESTO declarado en
-> `data/plano_asis.json` y en `docs/decisiones.md`."
+*¿Por qué T2 no acepta productos normales?*
+> "Porque el autor confirmó que T2 es un refri pequeño. Solo admite productos
+> que necesitan frío: lácteos y congelados. Por eso es un mueble solo de frío,
+> igual que CARNES y HELADOS."
 
 *¿El editor cambia los resultados del informe?*
 > "No. Mover una categoría en la app muestra el efecto en pantalla, pero no
@@ -273,26 +270,25 @@ se usan en el informe.
 
 | Dato | Estado |
 |---|---|
-| Plano 6 × 13,1 m en L | Aproximado, desde el croquis actualizado |
+| Plano 6 × 13,1 m en L | Real aproximado, desde el croquis actualizado |
 | Categorías | 11 comerciales + `pan` como punto de venta (catálogo real) |
-| Distribución AS-IS | Real en los 26 estantes (incluidos L1, L2, L4, L5 y R5) |
+| Distribución AS-IS | Real en los 26 estantes (incluidos L1, L2, L4, L5, R5 y mascotas en R1) |
 | Pan casero | Bolsas de 5 o 10 panes (o múltiplos); el modelo no usa la cantidad |
-| Tipos de mueble del editor | SUPUESTO: CARNES refrigerado, HELADOS congelador, T2 mixto, I4/I5A bajo techo de plástico |
-| Techo de plástico amarillo | Aproximado: 1,60 × 1,40 m (SUPUESTO) |
+| Tipos de mueble del editor | Reales: CARNES refrigerado, HELADOS congelador, T2 refri pequeño solo de frío; I4/I5A bajo techo de plástico |
+| Techo de plástico amarillo | Real aproximado: 1,60 × 1,40 m |
 | Rotación de 30 días | Real (378 productos, 6.176 unidades) |
-| Distribuciones TO-BE | Propuestas de prueba (A y B) |
+| Distribuciones TO-BE | Propuestas (A y B) |
 | Canastas | 45 canastas asumidas reales por el autor; calibradas con la rotación y origen declarado |
-| Velocidad 1,0 m/s | Supuesto |
-| Tiempo 12 s por categoría | Supuesto |
+| Velocidad 1,0 m/s | Real aproximado (autor) |
+| Tiempo 12 s por categoría | Real aproximado (autor acepta 12 a 15 s) |
 | Recorridos reales de validación | Pendientes (10 a 15) |
 
 **Pregunta probable:** *¿Qué falta para que el trabajo esté completo?*
-> "Confirmar el tipo real de T2, confirmar con cinta la medida del techo de
-> plástico, medir la velocidad y el tiempo por categoría, y medir 10 a 15
-> recorridos para validar. La rotación, las canastas asumidas y la distribución
-> AS-IS completa ya están cargadas. El código ya está preparado: se cambian los
-> archivos de `data/` y se vuelve a correr `npm run comparar`. La lista completa
-> está en `docs/informe/_pendientes.md`."
+> "Medir 10 a 15 recorridos observados para la validación externa. La rotación,
+> las canastas asumidas, los valores aproximados y la distribución AS-IS completa
+> ya están cargados. El código ya está preparado: se cambian los archivos de
+> `data/` y se vuelve a correr `npm run comparar`. La lista completa está en
+> `docs/informe/_pendientes.md`."
 
 ---
 
@@ -329,5 +325,25 @@ se usan en el informe.
 
 *¿Cómo se midió el techo de plástico?*
 > "El autor indicó que mide casi la distancia entre I4 e I5A. Se tomó 1,60 ×
-> 1,40 m centrado entre ambos, a 2,0 m de alto. Es un SUPUESTO de medida, no una
-> medición con cinta; se dibuja para que la restricción se vea en el 3D."
+> 1,40 m centrado entre ambos, a 2,0 m de alto, como medida real aproximada; se
+> dibuja para que la restricción se vea en el 3D."
+
+## Ajustes de la etapa 25
+
+*¿Qué es T2 y dónde están las mascotas?*
+> "El autor confirmó que T2 es un refri pequeño (solo de frío, con lácteos y
+> congelados) y que los productos de mascotas están en R1, no en T3. Por eso T3
+> queda solo con abarrotes y R1 tiene abarrotes y mascotas. En el editor, T2
+> rechaza productos normales y los lácteos se mueven solo entre muebles de frío."
+
+*¿Los valores aproximados cuentan como reales?*
+> "Sí, por indicación del autor: la geometría 6 × 13,1 m, el techo de 1,60 ×
+> 1,40 m, la velocidad de 1,0 m/s, el tiempo de 12 s por categoría (acepta 12 a
+> 15 s), la regla de pago y las canastas se toman como reales o reales
+> aproximados. Las propuestas TO-BE siguen siendo escenarios a validar."
+
+*¿Las fotos se perdieron?*
+> "No. Las dos fotos que se habían dejado en la raíz se pasaron a
+> docs/evidencias/local_interior_pan.jpg y docs/evidencias/local_frente_caja.jpg,
+> y están incluidas en el Anexo C del informe y del Word como Figuras C1 y C2.
+> Falta solo agregar la fecha."

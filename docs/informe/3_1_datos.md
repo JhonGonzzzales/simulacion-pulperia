@@ -16,14 +16,14 @@ de caminata y el tiempo de tomar un producto.
 | Distribución actual de categorías | Levantamiento del autor en el local | **Real** en los 26 estantes (incluidos L1, L2, L4, L5 y R5) |
 | Rotación de productos en 30 días | Reporte de ventas del negocio (2026-11-13 a 2026-12-12) | **Real:** 378 productos, 6.176 unidades y Bs 43.502,30 |
 | Canastas de compra (categorías por venta) | Sistema de ventas de la pulpería | **Asumidas reales** por el autor: 45 canastas calibradas con la rotación y con origen declarado; el sistema no entrega detalle por ticket |
-| Velocidad de caminata | Cronómetro sobre una distancia conocida | **Supuesto:** 1,0 m/s |
-| Tiempo de tomar un producto | Cronómetro durante la atención | **Supuesto:** 12 s por categoría |
+| Velocidad de caminata | Valor indicado por el autor | **Real aproximado:** 1,0 m/s |
+| Tiempo de tomar un producto | Valor indicado por el autor | **Real aproximado:** 12 s por categoría (acepta 12 a 15 s) |
 | Recorridos reales para validar | Observación directa de 10 a 15 compras | Pendiente |
 
 El croquis usado para armar el plano está en `plano_asis.png` (raíz del
 repositorio) y la figura del informe en `docs/evidencias/etapa13_plano_asis.png`.
 El archivo `data/plano_asis.json` empieza con una nota que aclara que las medidas
-son aproximadas y que deben corregirse con una medición real.
+son aproximadas y se toman como reales aproximados por indicación del autor.
 
 ## Categorías del modelo
 
@@ -141,14 +141,15 @@ estantes. La distribución queda así:
 | Estante | Contenido real | Categorías del modelo |
 |---|---|---|
 | T1 | refrescos, jugos | bebidas |
-| T2 | carnes frías y/o lácteos, congelados | lacteos, congelados |
-| T3 | abarrotes, mascotas | abarrotes, mascotas |
+| T2 | refri pequeño: lácteos y congelados | lacteos, congelados |
+| T3 | abarrotes | abarrotes |
 | L1 | abarrotes: cereales en caja o bolsa | abarrotes |
 | L2 | enlatados, sopas, cremas, bebidas en sachet o polvo | abarrotes |
 | L3 | snacks, pipocas, galletas | snacks, golosinas |
 | L4 | snacks | snacks |
 | L5 | bebidas, cigarros | bebidas, cigarrillos |
-| R1 / R2 | fideos, azúcar, harina | abarrotes |
+| R1 | abarrotes y productos de mascotas | abarrotes, mascotas |
+| R2 | fideos, azúcar, harina | abarrotes |
 | R3 | detergente, papel higiénico | limpieza, cuidado_personal |
 | R4 | limpieza, toallas, champú, desodorante, jabón | limpieza, cuidado_personal |
 | I1A / I1B | abarrotes | abarrotes |
@@ -168,10 +169,9 @@ estantes. La distribución queda así:
 Las bebidas en sachet o polvo de L2 se cuentan como `abarrotes`, porque la
 categoría `bebidas` del modelo agrupa líquidas embotelladas. El pan casero se
 vende en bolsas de 5 o 10 panes (o múltiplos); el reporte registra 4.175
-unidades, pero el modelo solo cuenta la categoría `pan`, no la cantidad. Quedan
-dudas menores: si “carnes frías y/o lácteos” incluye los congelados en T2 y si
-los 2 productos de mascotas están exactamente en T3. Se registran en
-`docs/informe/_pendientes.md`.
+unidades, pero el modelo solo cuenta la categoría `pan`, no la cantidad. T2 es
+un refri pequeño con lácteos y congelados, y los productos de mascotas están en
+R1. No quedan dudas de contenido de estantes.
 
 ## Formato de las canastas
 
@@ -200,21 +200,22 @@ código.
 
 ## Tratamiento de los datos faltantes
 
-Mientras un dato no esté medido, se usa un valor supuesto y se declara:
+Los valores aproximados se toman como reales o reales aproximados por
+indicación del autor y se declaran:
 
-- En el plano, la nota inicial aclara que la geometría es aproximada.
-- La distribución AS-IS es real en los 26 estantes. Las dos TO-BE llevan la
-  advertencia `DATOS DE PRUEBA`.
+- En el plano, la nota inicial aclara que la geometría es real aproximada
+  (6 × 13,1 m en L); el techo de plástico se aproxima a 1,60 × 1,40 m.
+- La distribución AS-IS es real en los 26 estantes. Las dos TO-BE son propuestas.
 - Las canastas se asumen reales por el autor y su origen queda declarado en el
   archivo.
-- En el código, los supuestos de tiempo están marcados con `SUPUESTO` en
+- La velocidad (1,0 m/s) y el tiempo por categoría (12 s, dentro del rango de
+  12 a 15 s aceptado) se toman como reales aproximados y están en
   `src/sim/config.js`.
-- En `docs/decisiones.md` hay una tabla con cada supuesto y el archivo donde se
+- En `docs/decisiones.md` hay una tabla con cada valor y el archivo donde se
   cambia.
 
-Cuando se obtenga el dato real, se reemplaza el valor y se vuelve a correr el
-simulador. **El código de la simulación no cambia**, porque todos los datos
+Cuando se obtenga un dato más preciso, se reemplaza el valor y se vuelve a correr
+el simulador. **El código de la simulación no cambia**, porque todos los datos
 entran por archivos o por parámetros.
 
-[PENDIENTE: confirmar el tipo de T2 y la medida del techo de plástico, medir con
-cinta y medir la velocidad y el tiempo por categoría.]
+[PENDIENTE: validar el modelo con 10 a 15 recorridos observados.]

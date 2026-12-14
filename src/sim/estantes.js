@@ -9,18 +9,19 @@
 // Las reglas salen de la metadata del plano (data/plano_asis.json):
 //   tipo: "normal" | "refrigerado" | "congelador"
 //   solo_frio: el mueble es exclusivo para productos que necesitan frio.
-//   mixto: el mueble admite productos frios y normales (por ejemplo T2).
 //   techo_plastico: esta bajo el techo amarillo y no admite productos frios.
 //
-// Todo lo que no este marcado se considera gondola normal. Las reglas son un
-// SUPUESTO hasta confirmar los tipos de mueble con el autor.
+// Todo lo que no este marcado se considera gondola normal. El autor confirmo
+// CARNES (refrigerado), HELADOS (congelador) y T2 (refri pequeno); I4 e I5A
+// estan bajo el techo de plastico amarillo.
 
 const TIPOS_VALIDOS = new Set(['normal', 'refrigerado', 'congelador']);
 
-// Categorias que fisicamente necesitan un mueble de frio. "lacteos" se deja
-// fuera porque en la pulperia tambien se vende leche larga vida sin refrigerar;
-// marcarla como fria bloquearia movimientos que hoy existen en el AS-IS.
-const CATEGORIAS_FRIAS = new Set(['congelados']);
+// Categorias que necesitan un mueble de frio. El autor confirmo que T2 es un
+// refri pequeno donde estan lacteos y congelados, asi que ambas categorias se
+// tratan como frias. En la AS-IS los lacteos solo estan en T2, por lo que la
+// distribucion actual sigue siendo valida.
+const CATEGORIAS_FRIAS = new Set(['congelados', 'lacteos']);
 
 export function tipoEstante(estante) {
   return TIPOS_VALIDOS.has(estante?.tipo) ? estante.tipo : 'normal';
@@ -41,7 +42,9 @@ export function describirTipoEstante(estante) {
   }
   switch (tipoEstante(estante)) {
     case 'refrigerado':
-      return 'Mueble refrigerado';
+      return estante?.solo_frio
+        ? 'Mueble refrigerado: solo frío'
+        : 'Mueble refrigerado';
     case 'congelador':
       return 'Congelador';
     default:

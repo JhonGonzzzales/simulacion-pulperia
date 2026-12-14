@@ -48,31 +48,27 @@
 
 ## Limitaciones declaradas
 
-- **Geometría aproximada:** el plano se armó a partir del croquis actualizado,
-  que tampoco está medido con cinta. El largo de 13,1 m es la escala que resulta
-  de fijar el ancho en 6 m. Las medidas y la posición de los estantes deben
-  confirmarse antes de usar los números como resultado del local.
+- **Geometría real aproximada:** el plano se armó a partir del croquis
+  actualizado y sus medidas se toman como reales aproximadas. El largo de 13,1 m
+  es la escala que resulta de fijar el ancho en 6 m.
 - **Distribución AS-IS real y completa:** el levantamiento confirmó los 26
-  estantes, incluidos L1, L2, L4, L5 y R5. Queda confirmar si T2 incluye los
-  congelados, si los 2 productos de mascotas están exactamente en T3 y el tipo
-  real de T2.
+  estantes, incluidos L1, L2, L4, L5, R5, mascotas en R1 y T2 como refri pequeño
+  con lácteos y congelados.
 - **Pan casero:** se vende en bolsas de 5 o 10 panes (o múltiplos). El modelo
   solo cuenta la categoría `pan`, no la cantidad de panes ni de bolsas.
-- **TO-BE de prueba:** las alternativas A y B son propuestas (**DATOS DE
-  PRUEBA**). A usa la rotación de 30 días; B usa afinidades supuestas porque no
-  hay detalle de tickets para medirlas.
+- **TO-BE como propuestas:** las alternativas A y B son propuestas. A usa la
+  rotación de 30 días; B usa afinidades porque no hay detalle de tickets.
 - **Canastas asumidas como reales:** por indicación del autor, las 45 canastas
   se toman como reales. Se calibraron con la rotación de 30 días porque el
   sistema no entrega el detalle por ticket; su origen queda declarado en
   `data/canastas.csv`.
 - **Regla de pago:** el cliente paga en el nodo de pago más cercano de cualquier
-  caja. En el plano actual `P2` se usa poco porque el pasillo derecho está
-  bloqueado por la caja C2; `P1` y `P1W` concentran la mayoría de los pagos. Se
-  deja como supuesto explícito.
-- **Velocidad y tiempo por categoría:** 1.0 m/s y 12 s son supuestos hasta
-  medirlos con cronómetro.
+  caja, regla aceptada para el modelo. En el plano actual `P2` se usa poco porque
+  el pasillo derecho está bloqueado por la caja C2; `P1` y `P1W` concentran la
+  mayoría de los pagos.
+- **Velocidad y tiempo por categoría:** 1,0 m/s y 12 s se toman como reales
+  aproximados (el autor acepta 12 a 15 s por categoría).
 - **Un cliente a la vez:** el modelo no representa filas, congestión ni la
   interacción entre varias personas dentro del local.
 
-[PENDIENTE: medir el local con cinta métrica, confirmar T2 y la medida del techo
-de plástico, y validar el modelo con 10 a 15 recorridos observados.]
+[PENDIENTE: validar el modelo con 10 a 15 recorridos observados.]

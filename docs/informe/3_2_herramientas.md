@@ -103,16 +103,15 @@ reglas físicas; si no, la tarjeta explica el motivo.
 
 Las reglas se apoyan en la metadata del plano (`data/plano_asis.json`):
 
-- `CARNES` es un mueble **refrigerado** y `HELADOS` un **congelador**; por su
-  tipo no se intercambian con una góndola normal.
-- `T2` se marca como refrigerado/mixto porque guarda lácteos y congelados, pero
-  es un **SUPUESTO**.
+- `CARNES` es un mueble **refrigerado**, `HELADOS` un **congelador** y `T2` un
+  **refri pequeño**; los tres son solo de frío y no se intercambian con una
+  góndola normal.
 - `I4` e `I5A` están bajo el **techo de plástico amarillo**: admiten productos
   normales, pero no productos que necesiten frío. El autor indicó que el techo
-  mide casi la distancia entre esos dos estantes; se dibuja con una medida
-  aproximada de 1,60 × 1,40 m, declarada como **SUPUESTO**.
-- Solo la categoría `congelados` exige frío en el modelo actual; `lacteos` se
-  trata como normal para no invalidar la distribución AS-IS.
+  mide casi la distancia entre esos dos estantes; se dibuja con una medida real
+  aproximada de 1,60 × 1,40 m.
+- `congelados` y `lacteos` exigen frío en el editor. En la AS-IS los lácteos
+  están solo en T2, así que la distribución actual sigue siendo válida.
 
 Estas reglas son solo para el editor: evitan proponer movimientos imposibles,
 pero no alteran el cálculo de rutas ni los resultados del informe. El editor

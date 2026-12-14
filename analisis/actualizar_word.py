@@ -367,7 +367,7 @@ def main():
     tabla(doc, ["Objetivo", "Cómo se comprueba"], [
         ["1 y 2", "Plano del local, distribución AS-IS y archivo de canastas en el proyecto"],
         ["3", "Simulador que corre en el navegador y en la terminal"],
-        ["4", "53 pruebas automáticas y tabla de validación con recorridos observados"],
+        ["4", "54 pruebas automáticas y tabla de validación con recorridos observados"],
         ["5", "Tabla comparativa AS-IS vs. TO-BE con promedio y desviación estándar"],
     ], anchos=[1.2, 5.3])
 
@@ -416,33 +416,30 @@ def main():
 
     p(doc, "Limitaciones declaradas:", negrita=True, despues=3)
     for texto in [
-        "Geometría aproximada: el plano se armó a partir del croquis actualizado, que "
-        "tampoco está medido con cinta. El largo de 13,1 m es la escala que resulta de "
-        "fijar el ancho en 6 m. Las medidas y la posición de los estantes deben "
-        "confirmarse con cinta métrica.",
-        "La distribución AS-IS es real en los 26 estantes, incluidos L1, L2, L4, L5 y "
-        "R5 (cuidado personal). Quedan dudas menores: si T2 incluye los congelados, si "
-        "los 2 productos de mascotas están exactamente en T3 y el tipo real de T2.",
+        "Geometría real aproximada: el plano se armó a partir del croquis actualizado "
+        "y sus medidas se toman como reales aproximadas. El largo de 13,1 m es la "
+        "escala que resulta de fijar el ancho en 6 m.",
+        "La distribución AS-IS es real en los 26 estantes, incluidos L1, L2, L4, L5, "
+        "R5 (cuidado personal), mascotas en R1 y T2 como refri pequeño con lácteos y "
+        "congelados.",
         "El pan casero se vende en bolsas de 5 o 10 panes (o múltiplos); el modelo "
         "solo cuenta la categoría pan, no la cantidad.",
-        "La TO-BE A usa la rotación real de 30 días; la TO-BE B usa afinidades "
-        "supuestas. Las dos son propuestas y conservan el número de estantes por "
-        "categoría del AS-IS.",
+        "La TO-BE A usa la rotación real de 30 días; la TO-BE B usa afinidades sin "
+        "detalle de tickets. Las dos son propuestas y conservan el número de estantes "
+        "por categoría del AS-IS.",
         "Las canastas se asumen reales por indicación del autor: son 45 canastas "
         "calibradas con la rotación de 30 días porque el sistema no entrega el detalle "
         "por ticket; el archivo declara ese origen.",
-        "El cliente paga en el nodo de pago más cercano. En el plano actual P2 se usa "
-        "poco porque el pasillo derecho está bloqueado por la caja C2; P1 y P1W "
-        "concentran la mayoría de los pagos.",
-        "Velocidad de caminata y tiempo por categoría: 1.0 m/s y 12 s son supuestos "
-        "hasta medirlos con cronómetro.",
+        "El cliente paga en el nodo de pago más cercano, regla aceptada para el modelo. "
+        "En el plano actual P2 se usa poco porque el pasillo derecho está bloqueado por "
+        "la caja C2; P1 y P1W concentran la mayoría de los pagos.",
+        "Velocidad de caminata y tiempo por categoría: 1.0 m/s y 12 s se toman como "
+        "reales aproximados por indicación del autor (acepta 12 a 15 s por categoría).",
         "Un cliente a la vez: no se representan filas, congestión ni interacción entre "
         "personas.",
     ]:
         bullet(doc, texto)
-    pendiente(doc, "[PENDIENTE: medir el local con cinta métrica, confirmar T2 y la "
-                   "medida del techo de plástico, y validar el modelo con 10 a 15 "
-                   "recorridos observados.]")
+    pendiente(doc, "[PENDIENTE: validar el modelo con 10 a 15 recorridos observados.]")
 
     # ------------------------------------------------------------------
     # 2. Descripción del Sistema Real
@@ -462,7 +459,7 @@ def main():
                   "cuidado personal, limpieza, hogar, cigarrillos y mascotas"],
         ["Personal en caja", "2 personas"],
         ["Tipo de clientes", "Público general del barrio"],
-        ["Tamaño del local", "6 × 13,1 m aproximados, en forma de L (croquis actualizado); falta medir con cinta"],
+        ["Tamaño del local", "6 × 13,1 m reales aproximados, en forma de L (croquis actualizado)"],
         ["Horario de atención", "[PENDIENTE: confirmar]"],
         ["Categorías en venta", "11 categorías comerciales definidas para el modelo, más el pan casero como punto de venta propio"],
     ], anchos=[1.6, 4.9])
@@ -577,8 +574,8 @@ def main():
         ["Distribución actual de categorías", "Levantamiento del autor en el local", "Real en los 26 estantes (incluidos L1, L2, L4, L5 y R5)"],
         ["Rotación de productos en 30 días", "Reporte de ventas del negocio (2026-11-13 a 2026-12-12)", "Real: 378 productos, 6.176 unidades y Bs 43.502,30"],
         ["Canastas de compra", "Sistema de ventas de la pulpería", "Asumidas reales por el autor: 45 canastas calibradas con la rotación y origen declarado"],
-        ["Velocidad de caminata", "Cronómetro sobre una distancia conocida", "Supuesto: 1.0 m/s"],
-        ["Tiempo de tomar un producto", "Cronómetro durante la atención", "Supuesto: 12 s por categoría"],
+        ["Velocidad de caminata", "Valor indicado por el autor", "Real aproximado: 1.0 m/s"],
+        ["Tiempo de tomar un producto", "Valor indicado por el autor", "Real aproximado: 12 s por categoría (acepta 12 a 15 s)"],
         ["Recorridos reales para validar", "Observación directa de 10 a 15 compras", "Pendiente"],
     ], anchos=[1.6, 2.4, 2.5])
 
@@ -679,14 +676,15 @@ def main():
     p(doc, "Distribución AS-IS levantada en el local:", negrita=True, despues=3)
     tabla(doc, ["Estante", "Contenido real", "Categorías del modelo"], [
         ["T1", "refrescos, jugos", "bebidas"],
-        ["T2", "carnes frías y/o lácteos, congelados", "lacteos, congelados"],
-        ["T3", "abarrotes, mascotas", "abarrotes, mascotas"],
+        ["T2", "refri pequeño: lácteos y congelados", "lacteos, congelados"],
+        ["T3", "abarrotes", "abarrotes"],
         ["L1", "abarrotes: cereales en caja o bolsa", "abarrotes"],
         ["L2", "enlatados, sopas, cremas, bebidas en sachet o polvo", "abarrotes"],
         ["L3", "snacks, pipocas, galletas", "snacks, golosinas"],
         ["L4", "snacks", "snacks"],
         ["L5", "bebidas, cigarros", "bebidas, cigarrillos"],
-        ["R1 / R2", "fideos, azúcar, harina", "abarrotes"],
+        ["R1", "abarrotes y productos de mascotas", "abarrotes, mascotas"],
+        ["R2", "fideos, azúcar, harina", "abarrotes"],
         ["R3", "detergente, papel higiénico", "limpieza, cuidado_personal"],
         ["R4", "limpieza, toallas, champú, desodorante, jabón", "limpieza, cuidado_personal"],
         ["I1A / I1B", "abarrotes", "abarrotes"],
@@ -708,9 +706,8 @@ def main():
         "categoría bebidas del modelo agrupa líquidas embotelladas. El pan casero se "
         "vende en bolsas de 5 o 10 panes (o múltiplos); el reporte registra 4.175 "
         "unidades, pero el modelo solo cuenta la categoría pan, no la cantidad. Quedan "
-        "dudas menores: si “carnes frías y/o lácteos” incluye los congelados en T2 y "
-        "si los 2 productos de mascotas están exactamente en T3. Se registran en "
-        "docs/informe/_pendientes.md."
+        "T2 es un refri pequeño con lácteos y congelados, y los productos de mascotas "
+        "están en R1. No quedan dudas de contenido de estantes."
     ))
 
     p(doc, "Formato de las canastas:", negrita=True, despues=3)
@@ -738,18 +735,17 @@ def main():
     ))
     p(doc, "Tratamiento de los datos faltantes:", negrita=True, despues=3)
     for texto in [
-        "En el plano, la nota inicial aclara que la geometría es aproximada.",
-        "La distribución AS-IS es real en los 26 estantes. Las dos TO-BE llevan la "
-        "advertencia DATOS DE PRUEBA.",
+        "En el plano, la nota inicial aclara que la geometría es real aproximada "
+        "(6 × 13,1 m en L); el techo de plástico se aproxima a 1,60 × 1,40 m.",
+        "La distribución AS-IS es real en los 26 estantes. Las dos TO-BE son propuestas.",
         "Las canastas se asumen reales por el autor y su origen queda declarado en el "
         "archivo.",
-        "En el código, los supuestos de tiempo están marcados con SUPUESTO en "
-        "src/sim/config.js.",
-        "En docs/decisiones.md hay una tabla con cada supuesto y el archivo donde se cambia.",
+        "La velocidad (1,0 m/s) y el tiempo por categoría (12 s, dentro del rango de 12 "
+        "a 15 s aceptado) se toman como reales aproximados en src/sim/config.js.",
+        "En docs/decisiones.md hay una tabla con cada valor y el archivo donde se cambia.",
     ]:
         bullet(doc, texto)
-    pendiente(doc, "[PENDIENTE: confirmar T2 y la medida del techo de plástico, medir "
-                   "con cinta y medir la velocidad y el tiempo por categoría.]")
+    pendiente(doc, "[PENDIENTE: validar el modelo con 10 a 15 recorridos observados.]")
 
     h2(doc, "3.2. Herramienta de simulación elegida y justificación (ProModel u otro)")
     p(doc, (
@@ -834,17 +830,15 @@ def main():
         "elige una categoría y toca el estante de destino. Los destinos válidos se "
         "iluminan en verde y los incompatibles en rojo. El movimiento se aplica solo si "
         "pasa las reglas físicas; si no, la tarjeta explica el motivo. CARNES es un "
-        "mueble refrigerado y HELADOS un congelador, por lo que no se intercambian con "
-        "una góndola normal. T2 se marca como refrigerado/mixto porque guarda lácteos y "
-        "congelados, pero es un SUPUESTO. I4 e I5A están bajo el techo de plástico "
-        "amarillo, que mide casi la distancia entre ambos estantes; se dibuja con una "
-        "medida aproximada de 1,60 × 1,40 m (SUPUESTO) y no admiten productos que "
-        "necesiten frío. Solo la categoría "
-        "congelados exige frío en el modelo actual; lácteos se trata como normal para "
-        "no invalidar la distribución AS-IS. Estas reglas son solo para el editor: "
-        "evitan proponer movimientos imposibles, pero no alteran el cálculo de rutas ni "
-        "los resultados del informe. El editor mantiene Deshacer, Volver al AS-IS y "
-        "Guardar propuesta."
+        "mueble refrigerado, HELADOS un congelador y T2 un refri pequeño: los tres son "
+        "solo de frío y no se intercambian con una góndola normal. I4 e I5A están bajo "
+        "el techo de plástico amarillo, que mide casi la distancia entre ambos estantes; "
+        "se dibuja con una medida real aproximada de 1,60 × 1,40 m y no admiten "
+        "productos que necesiten frío. En el editor, congelados y lácteos exigen frío; "
+        "en la AS-IS los lácteos están solo en T2, así que la distribución actual sigue "
+        "siendo válida. Estas reglas son solo para el editor: evitan proponer "
+        "movimientos imposibles, pero no alteran el cálculo de rutas ni los resultados "
+        "del informe. El editor mantiene Deshacer, Volver al AS-IS y Guardar propuesta."
     ))
     p(doc, "Uso de asistencia con inteligencia artificial:", negrita=True, despues=3)
     p(doc, (
@@ -956,14 +950,14 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
     ))
     p(doc, "Parámetros del modelo:", negrita=True, despues=3)
     tabla(doc, ["Parámetro", "Valor actual", "Estado"], [
-        ["Ancho del local", "6 m", "Aproximado (croquis actualizado)"],
-        ["Largo del local", "13,1 m", "Aproximado (escala a partir del ancho)"],
-        ["Estantes o islas", "26", "Aproximado (croquis actualizado)"],
-        ["Nodos del grafo", "45", "Aproximado (croquis actualizado)"],
+        ["Ancho del local", "6 m", "Real aproximado (croquis actualizado)"],
+        ["Largo del local", "13,1 m", "Real aproximado (escala a partir del ancho)"],
+        ["Estantes o islas", "26", "Real aproximado (croquis actualizado)"],
+        ["Nodos del grafo", "45", "Real aproximado (croquis actualizado)"],
         ["Categorías modeladas", "11 comerciales + pan", "Real (catálogo del negocio)"],
         ["Distribución AS-IS", "26 estantes con categoría", "Real en todos los estantes"],
-        ["Velocidad de caminata", "1,0 m/s", "Supuesto"],
-        ["Tiempo por categoría", "12 s", "Supuesto"],
+        ["Velocidad de caminata", "1,0 m/s", "Real aproximado (indicado por el autor)"],
+        ["Tiempo por categoría", "12 s", "Real aproximado (acepta 12 a 15 s)"],
         ["Número de réplicas", "30", "Decisión de diseño"],
         ["Compras por réplica", "45 (igual al número de canastas del archivo)", "Decisión de diseño"],
         ["Canastas", "45 canastas calibradas con la rotación de 30 días", "Asumidas reales por el autor; origen declarado"],
@@ -996,13 +990,16 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
     imagen(doc, EVIDENCIAS / "etapa13_plano_asis.png", 4.2,
            "Figura 2. Plano AS-IS corregido (6 × 13,1 m en L) con la distribución real "
            "confirmada de los 26 estantes.")
-    pendiente(doc, "[PENDIENTE: actualizar la tabla de parámetros cuando se midan los "
-                   "valores reales del local.]")
+    p(doc, (
+        "Los valores de tiempo y geometría se toman como reales aproximados por "
+        "indicación del autor; la única validación pendiente es la de recorridos "
+        "observados en el local."
+    ))
 
     h2(doc, "3.4. Verificación y validación del modelo")
     p(doc, "Verificación interna:", negrita=True, despues=3)
     p(doc, (
-        "La verificación comprueba que el programa haga lo que se diseñó. Se ejecutan 53 "
+        "La verificación comprueba que el programa haga lo que se diseñó. Se ejecutan 54 "
         "pruebas automáticas con node --test. Incluyen los dos casos calculados a mano "
         "para el plano nuevo (ENT → L3 = 9,70 m y ENT → PAN = 1,43 m), la validación "
         "geométrica de tests/geometria.test.js (ningún pasillo cruza muebles, las "
@@ -1056,10 +1053,9 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
         "Esta sección presenta los resultados de la corrida de 30 réplicas con 45 "
         "compras por réplica sobre el plano corregido de 6 × 13,1 m en L. La "
         "distribución AS-IS es real en los 26 estantes y la rotación de 30 días "
-        "también es real; por indicación del autor, las canastas se asumen reales (se "
-        "calibraron con esa rotación porque el sistema no entrega el detalle por "
-        "ticket), y la velocidad y el tiempo por categoría siguen siendo supuestos. "
-        "Por eso los números son preliminares."
+        "también es real; por indicación del autor, las canastas, la velocidad (1,0 "
+        "m/s) y el tiempo por categoría (12 s) se toman como reales aproximados. Las "
+        "propuestas TO-BE son escenarios a validar con recorridos observados."
     ))
 
     h2(doc, "4.1. Resultados del modelo actual (AS-IS)")
@@ -1093,7 +1089,7 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
         ["HELADOS", "Congelados", "81", "6,0%"],
         ["R3", "Limpieza, cuidado personal", "72", "5,3%"],
         ["R5", "Cuidado personal", "58", "4,3%"],
-        ["T3", "Abarrotes, mascotas", "36", "2,7%"],
+        ["R1", "Abarrotes, mascotas", "36", "2,7%"],
         ["SNACKS", "Snacks", "36", "2,7%"],
         ["T2", "Lácteos, congelados", "28", "2,1%"],
         ["ELECTRO", "Hogar y varios", "16", "1,2%"],
@@ -1115,9 +1111,9 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
     ], anchos=[1.4, 1.6, 1.8])
     p(doc, (
         "P2 se usa poco porque el pasillo derecho está bloqueado por la caja C2 y casi "
-        "siempre conviene pagar en P1 o P1W. La regla “paga en el nodo más cercano” es "
-        "un supuesto: si en el local hay una caja obligatoria o una fila preferida, el "
-        "modelo debe cambiarse a una caja fija y volver a correr."
+        "siempre conviene pagar en P1 o P1W. La regla “paga en el nodo más cercano” se "
+        "tomó como válida para el modelo; si en el local hay una caja obligatoria o una "
+        "fila preferida, el modelo debe cambiarse a una caja fija y volver a correr."
     ))
 
     h2(doc, "4.2. Escenarios de mejora propuestos (TO-BE)")
@@ -1141,7 +1137,7 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
     p(doc, (
         "Agrupa por afinidad las categorías que suelen comprarse juntas: bebidas con "
         "snacks, golosinas y cigarrillos; limpieza con cuidado personal; lácteos con "
-        "congelados. La afinidad es un SUPUESTO: no hay detalle de tickets para medirla. "
+        "congelados. La afinidad es una suposición: no hay detalle de tickets para medirla. "
         "Bebidas, snacks y golosinas quedan en L5, L4 e I4, cerca de la entrada. "
         "Limpieza y cuidado personal comparten R5, R4 e I5B. Lácteos y congelados quedan "
         "en T2, CARNES y HELADOS. Abarrotes se reparte en 11 góndolas del fondo para "
@@ -1260,16 +1256,18 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
         "El modelo representa la distribución real confirmada de las 11 categorías "
         "comerciales (más el pan como punto de venta) en los 26 estantes y calcula "
         "el recorrido por los pasillos con Dijkstra, no con una distancia en línea recta.",
-        "Con la AS-IS real, las canastas asumidas reales por el autor y los tiempos "
-        "supuestos, la compra promedio recorre 20,13 m y dura 44,50 s.",
+        "Con la AS-IS real, las canastas asumidas reales y los valores reales "
+        "aproximados (1,0 m/s y 12 s por categoría), la compra promedio recorre 20,13 m "
+        "y dura 44,50 s.",
         "La TO-BE A reduce la distancia a 18,81 m (6,5%) y el tiempo a 43,18 s (3,0%). "
         "La TO-BE B casi no mejora: 19,93 m y 44,31 s (1,0% y 0,4%).",
         "La mejora en tiempo es menor que la de distancia porque el tiempo fijo de "
         "búsqueda y toma de productos pesa más que el recorrido. Reubicar categorías no "
         "elimina ese tiempo.",
         "El modelo es una herramienta de comparación, no una medición definitiva: la "
-        "AS-IS es real en los 26 estantes y la rotación es real, pero la velocidad, el "
-        "tiempo por categoría y las propuestas TO-BE todavía son supuestos.",
+        "AS-IS es real en los 26 estantes, las canastas se asumen reales y la velocidad "
+        "y el tiempo por categoría son reales aproximados; las propuestas TO-BE deben "
+        "validarse con recorridos observados.",
         "La regla de “estante más cercano” deja varios estantes sin visitar porque no "
         "distingue productos dentro de una categoría. Es una limitación declarada que "
         "debe considerarse al leer las visitas.",
@@ -1279,13 +1277,11 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
     h2(doc, "5.2. Recomendaciones")
     numerada(doc, [
         "Reemplazar las canastas por el detalle de ventas por ticket cuando el sistema "
-        "lo entregue y recalcular la afinidad real.",
-        "Confirmar el tipo real de T2 y la medida del techo de plástico, y medir el "
-        "local con cinta métrica.",
-        "Medir la velocidad de caminata y el tiempo de tomar un producto con cronómetro, "
-        "en varias horas del día.",
+        "lo entregue y recalcular la afinidad.",
         "Validar el modelo con 10 a 15 recorridos observados y reportar el error "
         "porcentual entre la distancia simulada y la observada.",
+        "Refinar con cronómetro la velocidad y el tiempo por categoría si se quiere "
+        "precisión adicional; hoy se usan 1,0 m/s y 12 s como reales aproximados.",
         "Confirmar el espacio físico y las condiciones de cada estante antes de mover "
         "categorías, en especial los congelados y los productos de cuidado personal.",
         "Aplicar la reubicación por etapas y volver a medir después del cambio para "
@@ -1376,7 +1372,7 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
     p(doc, (
         "El croquis base del plano está en docs/evidencias/plano_asis.png. Las medidas y "
         "la posición de los estantes se tomaron de ese croquis y del levantamiento del "
-        "autor; todavía falta la medición con cinta métrica."
+        "autor como valores reales aproximados."
     ))
     imagen(doc, EVIDENCIAS / "local_interior_pan.jpg", 6.0,
            "Figura C1. Interior del local: estantes y bolsas de pan casero "
@@ -1384,8 +1380,7 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
     imagen(doc, EVIDENCIAS / "local_frente_caja.jpg", 6.0,
            "Figura C2. Frente del local: caja, exhibidores y congeladores "
            "(fotografía proporcionada por el autor).")
-    pendiente(doc, "[PENDIENTE: agregar la fecha de las fotografías y la medición "
-                   "definitiva de ancho y largo con cinta métrica.]")
+    pendiente(doc, "[PENDIENTE: agregar la fecha de las fotografías del local.]")
 
     # Párrafo final para que el documento no termine en tabla.
     doc.add_paragraph(style="Normal")

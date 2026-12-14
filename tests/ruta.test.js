@@ -262,11 +262,14 @@ test('la distribucion AS-IS conserva los estantes reales del levantamiento', () 
     'cigarrillos',
   ]);
   assert.deepEqual(real.paradas.get('L1').categorias, ['abarrotes']);
-  // Congelados va con carnes y helados; mascotas con abarrotes.
+  // Congelados va con carnes y helados; T2 es un refri pequeno con lacteos.
   assert.ok(real.paradas.get('T2').categorias.includes('congelados'));
+  assert.ok(real.paradas.get('T2').categorias.includes('lacteos'));
   assert.ok(real.paradas.get('CARNES').categorias.includes('congelados'));
   assert.ok(real.paradas.get('HELADOS').categorias.includes('congelados'));
-  assert.ok(real.paradas.get('T3').categorias.includes('mascotas'));
+  // Las mascotas estan en R1, no en T3 (confirmado por el autor).
+  assert.deepEqual(real.paradas.get('T3').categorias, ['abarrotes']);
+  assert.ok(real.paradas.get('R1').categorias.includes('mascotas'));
   // El pan casero se contabiliza en abarrotes, pero el recorrido lo separa
   // porque tiene su punto de venta propio en la entrada.
   assert.deepEqual(real.paradas.get('PAN').categorias, ['pan']);
