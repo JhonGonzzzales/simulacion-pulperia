@@ -1,0 +1,7 @@
+# PLANTILLA para la validacion real de la seccion 3.4 (10 a 15 recorridos).
+# Reemplazar las filas de ejemplo por mediciones hechas en el local.
+# canasta: categorias del modelo separadas por + (ej: pan+abarrotes+bebidas).
+# distancia_observada_m: recorrido real por los pasillos, de la entrada a la salida, en metros.
+# tiempo_observado_s: cronometro desde que entra hasta que sale, en segundos.
+recorrido,hora,canasta,distancia_observada_m,tiempo_observado_s,notas
+1,09:15,pan+abarrotes,,,"Ejemplo: borrar esta fila y poner la medicion real"

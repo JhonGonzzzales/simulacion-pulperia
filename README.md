@@ -227,14 +227,20 @@ La compilación copia `data/` dentro de `dist/`, así que la versión estática
 también encuentra el plano y las canastas. `npm run dev` sigue siendo la forma
 recomendada para trabajar.
 
-Para publicar gratis en **Cloudflare Pages**:
+Para publicar gratis en **Cloudflare**:
 
-1. Subir el repositorio a GitHub (`git push`).
-2. En Cloudflare Pages, crear un proyecto conectado a ese repositorio.
-3. Usar como comando de compilación `npm run build` y como directorio de salida
-   `dist`. El archivo `.nvmrc` fija Node 22.
-4. No hacen falta variables de entorno ni servidor: es un sitio estático y
-   `data/` se copia a `dist/` durante la compilación.
+- **Opción Workers (la pantalla actual de Cloudflare):** el repositorio trae
+  `wrangler.jsonc` con el nombre `simulacion-pulperia` y `assets.directory =
+  ./dist`.
+  1. Comando de compilación: `npm run build`.
+  2. Comando de despliegue: `npx wrangler deploy`.
+  3. No hacen falta variables de entorno; si la pantalla pide una variable,
+     usar nombre `NODE_VERSION` y valor `22` (también está `.nvmrc` con `22`).
+- **Opción Pages:** conectar el repositorio, compilación `npm run build`,
+  directorio de salida `dist` y Node 22 con `.nvmrc`.
+
+En las dos opciones `data/` se copia a `dist/` durante la compilación, así que la
+versión publicada encuentra el plano, las canastas y los escenarios.
 
 Para regenerar las figuras del informe (requiere Python con Pillow):
 
@@ -309,6 +315,9 @@ index.html    página que carga el programa
 | `src/view/panel.js` | Panel HTML: modo simple/técnico, comparación de la misma canasta, escenarios, explicación, impacto del ahorro, métricas, réplica, línea de tiempo, velocidad, leyenda y datos de la compra elegida. |
 | `src/main.js` | Une las piezas, maneja la guía, el reproductor, la comparación de ejemplos, la edición por raycasting en el 3D, la visibilidad de nodos y el dibujo. |
 | `vite.config.js` | Copia `data/` a `dist/` al compilar, para que la versión estática también cargue el plano y las canastas. |
+| `wrangler.jsonc` | Configuración del Worker de Cloudflare con assets estáticos en `./dist` (nombre `simulacion-pulperia`). |
+| `.nvmrc` | Fija Node 22 para la compilación en Cloudflare. |
+| `docs/recorridos_observados.csv` | Plantilla para anotar los 10 a 15 recorridos reales de la validación 3.4. |
 | `tests/grafo.test.js` | Pruebas del grafo y Dijkstra, incluidos los 9,70 m y 1,43 m calculados a mano. |
 | `tests/geometria.test.js` | Comprueba que los pasillos no crucen muebles, que las paradas tengan holgura y que cajas y estantes no se superpongan. |
 | `tests/ruta.test.js` | Pruebas de la ruta: estantes con varias categorías, categorías en varios estantes y los tres archivos reales. |

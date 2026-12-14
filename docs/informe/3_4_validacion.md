@@ -62,10 +62,12 @@ Sirve únicamente para comprobar que el cálculo del error y la tabla funcionan.
 ### Validación real pendiente
 
 La validación real **todavía no está hecha**: faltan 10 a 15 recorridos
-observados. La tabla definitiva se completará con las mediciones de cinta y
-cronómetro. Mientras no exista esa comparación, los resultados deben presentarse
-como resultados del simulador, no como una medición del local. La verificación
-interna sí está completa y es la que sostiene la confiabilidad del cálculo.
+observados. La plantilla para registrarlos está en
+`docs/recorridos_observados.csv`. La tabla definitiva se completará con las
+mediciones de cinta y cronómetro. Mientras no exista esa comparación, los
+resultados deben presentarse como resultados del simulador, no como una medición
+del local. La verificación interna sí está completa y es la que sostiene la
+confiabilidad del cálculo.
 
 [PENDIENTE: reemplazar la tabla simulada por los recorridos observados y
 calcular el error porcentual promedio real.]

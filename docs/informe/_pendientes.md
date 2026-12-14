@@ -15,7 +15,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 6 | Ventas por día y clientes por hora | 1.1, 2.1 | Falta |
 | 7 | Velocidad de caminata | 3.3 | **Real aproximado:** 1,0 m/s indicado por el autor; se puede refinar con cronómetro |
 | 8 | Tiempo de tomar un producto | 3.3 | **Real aproximado:** 12 s por categoría (el autor acepta 12 a 15 s) |
-| 9 | 10 a 15 recorridos reales medidos | 3.4 | Falta: es la validación externa pendiente |
+| 9 | 10 a 15 recorridos reales medidos | 3.4 | Falta: usar la plantilla `docs/recorridos_observados.csv` |
 | 10 | Observación de filas y de la caja usada | 2.3, 4 | **Aceptado:** se paga en el nodo más cercano (P1/P1W/P2) |
 | 11 | Fotografías del local | Anexos | **Hecho:** dos fotos del autor en `docs/evidencias/local_*.jpg` y Anexo C, con fecha 14/12/2026 |
 | 12 | Diagrama de flujo definitivo | 2.2 | **Hecho:** Figura 1 del Word; reemplazar si la carrera exige otro formato |
