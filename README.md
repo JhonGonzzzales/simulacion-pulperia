@@ -60,16 +60,20 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   se elige una categoría y se toca el destino. El editor pinta en verde los
   destinos válidos y en rojo los incompatibles, y respeta los muebles de frío y
   el techo de plástico amarillo.
-- **Etapa 22:** datos confirmados de **L1, L2, L4 y L5** (solo R5 queda libre),
-  techo de plástico aproximado y dibujado en el 3D, canastas **asumidas como
-  reales** por el autor, nuevas canastas de ejemplo y resultados recalculados
-  (AS-IS 20,30 m / 44,67 s; TO-BE A 18,81 m / 43,18 s).
+- **Etapa 22:** datos confirmados de **L1, L2, L4 y L5**, techo de plástico
+  aproximado y dibujado en el 3D, canastas **asumidas como reales** por el
+  autor y nuevas canastas de ejemplo.
+- **Etapa 23:** **R5 = cuidado personal** y unidad de venta del pan (bolsas de 5
+  o 10 panes) documentados. Los 26 estantes quedan con categoría; se recalcularon
+  resultados (AS-IS 20,13 m / 44,50 s; TO-BE A 18,81 m / 43,18 s, −6,5% / −3,0%;
+  TO-BE B 19,93 m / 44,31 s, −1,0% / −0,4%).
 
-La **distribución AS-IS ya es la del local** en 25 de los 26 estantes; solo R5
-sigue libre porque el autor no indicó su contenido. El autor confirmó L1
-(abarrotes: cereales en caja o bolsa), L2 (enlatados, sopas, cremas y bebidas en
-sachet o polvo, contados como abarrotes), L4 (snacks) y L5 (bebidas y
-cigarrillos). Las **canastas** se asumen como reales por indicación del autor
+La **distribución AS-IS ya es la del local** en los **26 estantes** del plano.
+El autor confirmó L1 (abarrotes: cereales en caja o bolsa), L2 (enlatados,
+sopas, cremas y bebidas en sachet o polvo, contados como abarrotes), L4 (snacks),
+L5 (bebidas y cigarrillos) y R5 (cuidado personal). El pan casero se vende en
+bolsas de 5 o 10 panes (o múltiplos); el modelo solo cuenta la categoría `pan`,
+no la cantidad. Las **canastas** se asumen como reales por indicación del autor
 (diciembre de 2026); se calibraron con las unidades vendidas en 30 días porque
 el sistema no entrega el detalle por ticket. La **velocidad** y el **tiempo por
 categoría** siguen siendo supuestos. Los TO-BE son propuestas `DATOS DE PRUEBA`.
@@ -110,21 +114,21 @@ Con las 30 réplicas del panel (semillas 1 a 30, 45 compras por réplica):
 
 | Escenario | Compra | Salida | Distancia | Desv. est. | Tiempo | Desv. est. | Mejora dist. | Mejora tiempo |
 |---|---|---|---|---|---|---|---|---|
-| AS-IS | 13.72 m | 6.57 m | 20.30 m | 0.71 m | 44.67 s | 1.83 s | — | — |
-| TO-BE A (rotación) | 12.24 m | 6.57 m | 18.81 m | 0.68 m | 43.18 s | 1.83 s | **7.3%** | **3.3%** |
-| TO-BE B (afinidad) | 13.62 m | 6.57 m | 20.19 m | 0.66 m | 44.56 s | 1.78 s | **0.5%** | **0.2%** |
+| AS-IS | 13.55 m | 6.57 m | 20.13 m | 0.67 m | 44.50 s | 1.80 s | — | — |
+| TO-BE A (rotación) | 12.24 m | 6.57 m | 18.81 m | 0.68 m | 43.18 s | 1.83 s | **6.5%** | **3.0%** |
+| TO-BE B (afinidad) | 13.36 m | 6.57 m | 19.93 m | 0.62 m | 44.31 s | 1.74 s | **1.0%** | **0.4%** |
 
-La AS-IS usa la distribución real confirmada (25 estantes con categoría; R5
-libre). Los TO-BE son propuestas de prueba. Las canastas se asumen reales por
-indicación del autor y siguen la rotación de 30 días; la velocidad y el tiempo
-por categoría siguen siendo supuestos.
+La AS-IS usa la distribución real confirmada completa (26 de 26 estantes con
+categoría). Los TO-BE son propuestas de prueba. Las canastas se asumen reales
+por indicación del autor y siguen la rotación de 30 días; la velocidad y el
+tiempo por categoría siguen siendo supuestos.
 
 Visitas por estante en el AS-IS (sobre 1.350 compras): PAN 1.189 (88,1%),
-I4 610 (45,2%), L5 273 (20,2%), I5B 252 (18,7%), R3 105 (7,8%),
-GALLETAS 91 (6,7%), HELADOS 81 (6,0%), T3 36 (2,7%), SNACKS 36 (2,7%),
-T2 28 (2,1%), R4 25 (1,9%) y ELECTRO 16 (1,2%). Los demás estantes quedan en 0
-porque el cliente va al **estante más cercano** de cada categoría y el modelo no
-distingue productos dentro de una categoría. Pagos en el AS-IS: P1 385 (28,5%),
+I4 610 (45,2%), L5 273 (20,2%), I5B 252 (18,7%), GALLETAS 91 (6,7%),
+HELADOS 81 (6,0%), R3 72 (5,3%), R5 58 (4,3%), T3 36 (2,7%), SNACKS 36 (2,7%),
+T2 28 (2,1%) y ELECTRO 16 (1,2%). Los demás estantes quedan en 0 porque el
+cliente va al **estante más cercano** de cada categoría y el modelo no distingue
+productos dentro de una categoría. Pagos en el AS-IS: P1 385 (28,5%),
 P1W 949 (70,3%) y P2 16 (1,2%). Los tres escenarios dan los mismos pagos porque
 el último estante visitado queda en la misma zona.
 
@@ -133,15 +137,15 @@ Los CSV completos están en `docs/resultados.csv`, `docs/visitas.csv`,
 `docs/rotacion_categoria.csv` y el detalle producto → categoría en
 `data/productos_categoria.csv`.
 
-**Hallazgo:** en el AS-IS, caminar ocupa 20,30 s de los 44,67 s de una compra
+**Hallazgo:** en el AS-IS, caminar ocupa 20,13 s de los 44,50 s de una compra
 promedio (≈45%). El resto son los 12 s fijos por categoría (2,03 categorías en
-promedio). Por eso la mejora en tiempo (3,3%) es menor que la mejora en
-distancia (7,3%): reubicar categorías no reduce el tiempo de búsqueda del
+promedio). Por eso la mejora en tiempo (3,0%) es menor que la mejora en
+distancia (6,5%): reubicar categorías no reduce el tiempo de búsqueda del
 producto. TO-BE A gana porque acerca **abarrotes** de I4 a L5 y **cuidado
-personal** de R3/R4 a R5. TO-BE B casi no mejora (0,5%): al agrupar por
-afinidad, deja abarrotes en L3, más lejos que I4 en el AS-IS. El AS-IS ya tiene
-L4 y L5 cerca de la entrada con snacks, bebidas y cigarrillos, así que el margen
-de mejora es menor que antes de confirmar esos estantes.
+personal** de R3/R5 a R5 y también reduce paradas. TO-BE B casi no mejora
+(1,0%): al agrupar por afinidad, deja abarrotes en L3, más lejos que I4 en el
+AS-IS. Con todos los estantes confirmados, el local actual ya aprovecha L4, L5
+y R5 cerca de la entrada, así que el margen de mejora es menor.
 
 ## Cómo ejecutarlo
 
@@ -268,7 +272,7 @@ index.html    página que carga el programa
 | `src/sim/metricas.js` | Promedio y desviación estándar muestral. |
 | `src/sim/estantes.js` | Tipo de mueble y reglas físicas del editor: frío, mueble exclusivo de frío y techo de plástico. No interviene en el cálculo de rutas. |
 | `data/plano_asis.json` | Plano 6 × 13,1 m en L: 45 nodos, 28 polilíneas, 26 estantes con su `nodo_parada`, muro, techo de plástico aproximado, casilleros y cajas con sus nodos de pago. |
-| `data/asignacion_asis.json` | **AS-IS real confirmado:** estante → categorías del levantamiento, con L1, L2, L4 y L5 confirmados. Solo R5 queda libre. |
+| `data/asignacion_asis.json` | **AS-IS real confirmado:** estante → categorías del levantamiento, con los 26 estantes asignados (L1, L2, L4, L5 y R5 confirmados). |
 | `data/asignacion_tobe_a.json` | **DATOS DE PRUEBA:** TO-BE A, categorías de mayor rotación cerca de la entrada. |
 | `data/asignacion_tobe_b.json` | **DATOS DE PRUEBA:** TO-BE B, categorías que se compran juntas, próximas. |
 | `data/canastas.csv` | 45 canastas asumidas como reales por el autor; calibradas con la rotación de 30 días porque no hay detalle por ticket. |
@@ -314,9 +318,13 @@ index.html    página que carga el programa
 | `docs/evidencias/etapa17_responsive.png` | Captura de la interfaz en una pantalla móvil. |
 | `docs/evidencias/etapa21_modo_simple.png` | Captura del modo simple de la etapa 21. |
 | `docs/evidencias/etapa21_edicion_3d.png` | Captura del editor dentro del 3D de la etapa 21. |
-| `docs/evidencias/etapa22_modo_simple.png` | Captura actual del modo simple con la canasta despensa + aseo + pan y la AS-IS de 25 estantes. |
+| `docs/evidencias/etapa22_modo_simple.png` | Captura del modo simple de la etapa 22. |
 | `docs/evidencias/etapa22_tobe_a.png` | Captura del recorrido de la misma canasta en TO-BE A. |
-| `docs/evidencias/etapa22_edicion_3d.png` | Captura del editor dentro del 3D con el techo de plástico y los destinos válidos. |
+| `docs/evidencias/etapa22_edicion_3d.png` | Captura del editor dentro del 3D de la etapa 22. |
+| `docs/evidencias/etapa23_modo_simple.png` | Captura actual del modo simple con la AS-IS completa de 26 estantes. |
+| `docs/evidencias/etapa23_tobe_a.png` | Captura actual del recorrido de la misma canasta en TO-BE A. |
+| `docs/evidencias/etapa23_edicion_3d.png` | Captura actual del editor dentro del 3D con el techo de plástico. |
+| `docs/evidencias/etapa23_responsive.png` | Captura del modo simple en una pantalla móvil de 390 × 844 px. |
 
 ## Cómo cambiar la distribución
 
@@ -378,10 +386,12 @@ Están listados en `docs/decisiones.md`:
 - Medidas y ubicación de estantes, islas y cajas: salen del croquis actualizado,
   que tampoco es una medición con cinta. El largo de 13,1 m es la escala que
   resulta de fijar el ancho en 6 m.
-- La distribución **AS-IS es real** en los 25 estantes que el autor confirmó
-  (incluidos L1, L2, L4 y L5). R5 está en el plano pero **sin categoría
-  asignada**: se deja libre y no se le inventa contenido. Quedan dudas menores
-  sobre T2 y mascotas.
+- La distribución **AS-IS es real** en los 26 estantes que el autor confirmó
+  (incluidos L1, L2, L4, L5 y R5). Ya no quedan estantes libres. Quedan dudas
+  menores sobre T2 y mascotas.
+- El **pan casero** se vende en **bolsas de 5 o 10 panes** (o múltiplos). El
+  reporte de 30 días registra 4.175 unidades; el modelo solo cuenta la categoría
+  `pan`, no la cantidad de panes ni de bolsas.
 - Los **tipos de mueble** del editor son un **SUPUESTO**: `CARNES` refrigerado,
   `HELADOS` congelador, `T2` refrigerado/mixto (guarda lácteos y congelados) y
   el resto góndolas normales. Falta confirmar T2 con el autor.
@@ -465,7 +475,7 @@ entender el problema:
 - **La misma compra en dos distribuciones:** una canasta de ejemplo (por
   defecto pan + abarrotes + cuidado personal) con sus metros y segundos en
   AS-IS y en TO-BE A, más el ahorro. El selector cambia a otra canasta de
-  ejemplo (abarrotes + limpieza + cuidado personal).
+  ejemplo (abarrotes + limpieza + cuidado personal, con 27,41 → 23,07 m).
 - **Ver en AS-IS / Ver en TO-BE A:** dibuja en el 3D el recorrido de esa misma
   canasta en la distribución elegida. Los estantes de la ruta se iluminan.
 - **Reproductor reducido:** solo reproducir/pausar y el recorrido de ejemplo.
@@ -547,9 +557,9 @@ pantalla, `x = 6` a la derecha y la entrada queda adelante, abajo.
 
 1. **Mediciones de campo:** medir la velocidad de caminata y el tiempo por
    categoría con cronómetro, y validar con 10 a 15 recorridos observados.
-2. **Completar el levantamiento:** contenido de R5, tipo real de T2, extensión
-   exacta del techo de plástico amarillo, medidas con cinta, posición exacta de
-   puerta y cajas, y observación de filas y nodos de pago.
+2. **Completar el levantamiento:** tipo real de T2, extensión exacta del techo
+   de plástico amarillo, medidas con cinta, posición exacta de puerta y cajas, y
+   observación de filas y nodos de pago.
 3. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para la
    tabla comparativa, boxplots e intervalos de confianza desde
    `docs/resultados.csv`.

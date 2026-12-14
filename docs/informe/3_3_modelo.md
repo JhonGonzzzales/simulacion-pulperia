@@ -168,7 +168,7 @@ personas que corran el programa obtienen exactamente la misma tabla.
 | Estantes o islas | 26 | Aproximado (croquis actualizado) |
 | Nodos del grafo | 45 | Aproximado (croquis actualizado) |
 | Categorías modeladas | 11 comerciales + `pan` para el recorrido | Real (catálogo del negocio) |
-| Distribución AS-IS | 25 estantes con categoría; solo R5 libre | Real en los estantes confirmados |
+| Distribución AS-IS | 26 estantes con categoría | Real en todos los estantes |
 | Velocidad de caminata | 1,0 m/s | Supuesto |
 | Tiempo por categoría | 12 s | Supuesto |
 | Número de réplicas | 30 | Decisión de diseño |
@@ -215,7 +215,7 @@ Los resultados que produce este modelo se presentan en el capítulo 4.
 
 ![Plano AS-IS con la distribución real](../evidencias/etapa13_plano_asis.png)
 
-*Figura 2. Plano AS-IS corregido (6 × 13,1 m en L) con la distribución real confirmada. Solo R5 queda libre porque el autor no indicó su contenido.*
+*Figura 2. Plano AS-IS corregido (6 × 13,1 m en L) con la distribución real confirmada de los 26 estantes.*
 
 [PENDIENTE: actualizar la tabla de parámetros cuando se midan los valores reales
-del local y se complete el contenido de R5.]
+del local.]

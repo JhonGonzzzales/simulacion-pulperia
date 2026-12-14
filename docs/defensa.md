@@ -22,7 +22,7 @@ Qué decir de cada archivo, en lenguaje simple.
 | Archivo | Qué decir |
 |---|---|
 | `data/plano_asis.json` | "Es la geometría del local: 45 nodos, 28 polilíneas de pasillo, 26 estantes o islas, el muro central, los casilleros, la entrada y las dos cajas. Está armado desde el croquis actualizado, así que es aproximado." |
-| `data/asignacion_asis.json` | "Es la distribución real confirmada: cada estante con la lista de categorías que tiene. Un estante puede tener varias y Abarrotes ocupa 11 estantes. L1, L2, L4 y L5 ya están confirmados; solo R5 queda libre porque el autor no indicó su contenido." |
+| `data/asignacion_asis.json` | "Es la distribución real confirmada: cada estante con la lista de categorías que tiene. Un estante puede tener varias y Abarrotes ocupa 11 estantes. Los 26 estantes están confirmados, incluidos L1, L2, L4, L5 (bebidas y cigarrillos) y R5 (cuidado personal)." |
 | `data/asignacion_tobe_a.json` | "Alternativa A de prueba: las categorías más frecuentes cerca de la entrada, conservando el número de estantes por categoría." |
 | `data/asignacion_tobe_b.json` | "Alternativa B de prueba: las categorías que se compran juntas, próximas entre sí." |
 | `src/sim/grafo.js` | "Arma el grafo con los nodos y las polilíneas del plano, y calcula el camino más corto con Dijkstra. La distancia de cada arista es la longitud en metros; como todos los tramos son horizontales o verticales, coincide con la distancia Manhattan, pero ahora el camino no cruza muebles." |
@@ -142,22 +142,22 @@ Qué decir de cada archivo, en lenguaje simple.
 > total, no se vería de dónde viene la mejora."
 
 *¿Por qué la mejora en tiempo es menor que la de distancia?*
-> "Porque el tiempo no es solo caminar. En el AS-IS, de 44,67 s por compra,
-> 20,30 s son recorrido y 24,37 s son el tiempo fijo de buscar y tomar los
-> productos (≈2,03 categorías × 12 s). Si la distancia baja 7,3%, el tiempo baja
-> 3,3%. Para bajar el tiempo de verdad hay que reducir también el tiempo de
+> "Porque el tiempo no es solo caminar. En el AS-IS, de 44,50 s por compra,
+> 20,13 s son recorrido y 24,37 s son el tiempo fijo de buscar y tomar los
+> productos (≈2,03 categorías × 12 s). Si la distancia baja 6,5%, el tiempo baja
+> 3,0%. Para bajar el tiempo de verdad hay que reducir también el tiempo de
 > búsqueda."
 
 *¿Cuál es la mejor alternativa?*
-> "Con los datos actuales, la TO-BE A: 18,81 m y 43,18 s contra 20,30 m y
-> 44,67 s del AS-IS, un 7,3% menos de distancia y un 3,3% menos de tiempo. La
-> TO-BE B casi no mejora: 20,19 m y 44,56 s (0,5% y 0,2%)."
+> "Con los datos actuales, la TO-BE A: 18,81 m y 43,18 s contra 20,13 m y
+> 44,50 s del AS-IS, un 6,5% menos de distancia y un 3,0% menos de tiempo. La
+> TO-BE B casi no mejora: 19,93 m y 44,31 s (1,0% y 0,4%)."
 
 *¿Cómo sabes que la mejora es por la distribución y no por el azar?*
 > "Porque los tres escenarios usan el mismo plano, las mismas canastas y las
 > mismas semillas. La única variable que cambia es el archivo de distribución.
-> Además, la diferencia entre AS-IS y TO-BE A (1,49 m) es más del doble de la
-> desviación estándar entre réplicas (0,71 m en el AS-IS)."
+> Además, la diferencia entre AS-IS y TO-BE A (1,32 m) es casi el doble de la
+> desviación estándar entre réplicas (0,67 m en el AS-IS)."
 
 *¿Por qué no hay varios clientes caminando a la vez?*
 > "Porque el modelo simula compras independientes: no representa congestión ni
@@ -176,10 +176,10 @@ Qué decir de cada archivo, en lenguaje simple.
 > tabla. Con semilla, cualquiera repite los mismos números."
 
 *¿Estos números ya son los resultados del proyecto?*
-> "No del todo. La distribución AS-IS ya es la real en 25 de los 26 estantes,
-> la rotación de 30 días es real y el autor indicó que las canastas se asuman
-> como reales. Pero se calibraron con esa rotación porque el sistema no entrega
-> el detalle por ticket, y la velocidad, el tiempo por categoría y las dos
+> "No del todo. La distribución AS-IS ya es la real en los 26 estantes, la
+> rotación de 30 días es real y el autor indicó que las canastas se asuman como
+> reales. Pero se calibraron con esa rotación porque el sistema no entrega el
+> detalle por ticket, y la velocidad, el tiempo por categoría y las dos
 > propuestas TO-BE siguen siendo supuestos. Sirven para verificar el método y
 > comparar las alternativas; los resultados definitivos salen cuando se midan
 > los tiempos y se validen los recorridos en el local."
@@ -275,7 +275,8 @@ se usan en el informe.
 |---|---|
 | Plano 6 × 13,1 m en L | Aproximado, desde el croquis actualizado |
 | Categorías | 11 comerciales + `pan` como punto de venta (catálogo real) |
-| Distribución AS-IS | Real en 25 estantes (incluidos L1, L2, L4 y L5); solo R5 libre |
+| Distribución AS-IS | Real en los 26 estantes (incluidos L1, L2, L4, L5 y R5) |
+| Pan casero | Bolsas de 5 o 10 panes (o múltiplos); el modelo no usa la cantidad |
 | Tipos de mueble del editor | SUPUESTO: CARNES refrigerado, HELADOS congelador, T2 mixto, I4/I5A bajo techo de plástico |
 | Techo de plástico amarillo | Aproximado: 1,60 × 1,40 m (SUPUESTO) |
 | Rotación de 30 días | Real (378 productos, 6.176 unidades) |
@@ -286,23 +287,28 @@ se usan en el informe.
 | Recorridos reales de validación | Pendientes (10 a 15) |
 
 **Pregunta probable:** *¿Qué falta para que el trabajo esté completo?*
-> "Confirmar el contenido de R5 y el tipo real de T2, confirmar con cinta la
-> medida del techo de plástico, medir la velocidad y el tiempo por categoría, y
-> medir 10 a 15 recorridos para validar. La rotación, las canastas asumidas y la
-> distribución AS-IS ya están cargadas. El código ya está preparado: se cambian
-> los archivos de `data/` y se vuelve a correr `npm run comparar`. La lista
-> completa está en `docs/informe/_pendientes.md`."
+> "Confirmar el tipo real de T2, confirmar con cinta la medida del techo de
+> plástico, medir la velocidad y el tiempo por categoría, y medir 10 a 15
+> recorridos para validar. La rotación, las canastas asumidas y la distribución
+> AS-IS completa ya están cargadas. El código ya está preparado: se cambian los
+> archivos de `data/` y se vuelve a correr `npm run comparar`. La lista completa
+> está en `docs/informe/_pendientes.md`."
 
 ---
 
-## Datos confirmados de la etapa 22
+## Datos confirmados de la etapa 22 y 23
 
-*¿Qué cambió con L1, L2, L4 y L5?*
+*¿Qué cambió con L1, L2, L4, L5 y R5?*
 > "El autor confirmó que L1 guarda abarrotes (cereales en caja o bolsa), L2
-> enlatados, sopas, cremas y bebidas en sachet o polvo, L4 snacks y L5 bebidas y
-> cigarrillos. Solo R5 queda libre. Al cargarlos, el AS-IS baja de 21,42 a
-> 20,30 m y la mejora de TO-BE A baja de 12,2% a 7,3%: el local actual ya tenía
-> parte de lo que la propuesta buscaba."
+> enlatados, sopas, cremas y bebidas en sachet o polvo, L4 snacks, L5 bebidas y
+> cigarrillos y R5 productos de cuidado personal. Los 26 estantes quedan
+> asignados. Al cargarlos, el AS-IS baja de 21,42 a 20,13 m y la mejora de TO-BE
+> A baja de 12,2% a 6,5%: el local actual ya tenía parte de lo que la propuesta
+> buscaba."
+
+*¿En qué unidad se vende el pan?*
+> "En bolsas de 5 o 10 panes, o múltiplos. El modelo solo cuenta la categoría
+> `pan` una vez por compra, no la cantidad de panes ni de bolsas."
 
 *¿Por qué L2 no lleva la categoría bebidas?*
 > "Porque las bebidas en sachet o polvo son abarrotes en el catálogo del

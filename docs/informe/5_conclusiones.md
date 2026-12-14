@@ -3,33 +3,33 @@
 ## 5.1. Conclusiones
 
 1. El modelo representa la distribución real confirmada de las 11 categorías
-   comerciales (más el pan como punto de venta) en 25 de los 26 estantes y
+   comerciales (más el pan como punto de venta) en los 26 estantes del plano y
    calcula el recorrido por los pasillos con Dijkstra, no con una distancia en
    línea recta.
 2. Con la AS-IS real, las canastas asumidas como reales por el autor y los
-   tiempos supuestos, la compra promedio recorre **20,30 m** y dura **44,67 s**.
-3. La TO-BE A reduce la distancia a **18,81 m (7,3%)** y el tiempo a
-   **43,18 s (3,3%)**. La TO-BE B casi no mejora: **20,19 m** y **44,56 s
-   (0,5% y 0,2%)**.
+   tiempos supuestos, la compra promedio recorre **20,13 m** y dura **44,50 s**.
+3. La TO-BE A reduce la distancia a **18,81 m (6,5%)** y el tiempo a
+   **43,18 s (3,0%)**. La TO-BE B casi no mejora: **19,93 m** y **44,31 s
+   (1,0% y 0,4%)**.
 4. La mejora en tiempo es menor que la de distancia porque el tiempo fijo de
    búsqueda y toma de productos pesa más que el recorrido. Reubicar categorías
    no elimina ese tiempo.
 5. El modelo es una herramienta de comparación, no una medición definitiva: la
-   AS-IS es real en los estantes confirmados y las canastas se asumen reales por
+   AS-IS es real en los 26 estantes y las canastas se asumen reales por
    indicación del autor, pero la velocidad, el tiempo por categoría y las
    propuestas TO-BE todavía son supuestos.
 6. La regla de “estante más cercano” deja varios estantes sin visitar porque no
    distingue productos dentro de una categoría. Es una limitación declarada que
    debe considerarse al leer las visitas.
-7. La conclusión se mantiene al quitar el pan de las canastas: A mejora 8,5% y
-   B 1,0% en distancia. El resultado no depende de una sola categoría.
+7. La conclusión se mantiene al quitar el pan de las canastas: A mejora 7,2% y
+   B 1,1% en distancia. El resultado no depende de una sola categoría.
 
 ## 5.2. Recomendaciones
 
 1. Reemplazar las canastas por el detalle de ventas por ticket cuando el sistema
    lo entregue y recalcular la afinidad real.
-2. Completar el levantamiento de R5 y del tipo real de T2, confirmar la medida
-   del techo de plástico amarillo y medir el local con cinta métrica.
+2. Confirmar el tipo real de T2 y la medida del techo de plástico amarillo, y
+   medir el local con cinta métrica.
 3. Medir la velocidad de caminata y el tiempo de tomar un producto con
    cronómetro, en varias horas del día.
 4. Validar el modelo con 10 a 15 recorridos observados y reportar el error

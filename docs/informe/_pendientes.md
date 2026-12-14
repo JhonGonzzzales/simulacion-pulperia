@@ -10,7 +10,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 1 | Largo y ancho del local (metros) | 2.1, 1.3, 3.3 | Falta: hoy hay un croquis actualizado de 6 × 13,1 m en L, sin cinta |
 | 2 | Ubicación exacta de la puerta y de las cajas | 2.1, 3.3 | Falta: el plano es aproximado |
 | 3 | Lista definitiva de categorías | 1.3, 3.1 | **Hecho:** 11 categorías comerciales + pan como punto de venta |
-| 4 | Posición actual de cada categoría (croquis) | 3.1, 3.3 | **Parcial:** 25 estantes confirmados (incluidos L1, L2, L4 y L5); falta R5. Confirmar T2 y mascotas |
+| 4 | Posición actual de cada categoría (croquis) | 3.1, 3.3 | **Hecho:** 26 estantes confirmados (incluidos L1, L2, L4, L5 y R5). Confirmar T2 y mascotas |
 | 5 | Ventas reales (categorías por venta) | 3.1, 4 | **Asumidas reales** por el autor: 45 canastas calibradas con la rotación de 30 días; si el sistema entrega tickets, reemplazar |
 | 6 | Ventas por día y clientes por hora | 1.1, 2.1 | Falta |
 | 7 | Velocidad de caminata medida con cronómetro | 3.3 | Falta: hoy es supuesto (1.0 m/s) |
@@ -22,6 +22,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | **Hecho:** Figura A1 del Word y capturas de las etapas 17 y 21 |
 | 14 | Tipo real de cada mueble (refrigerado, congelador, góndola) | 3.1, 3.2 | Falta: hoy son SUPUESTOS; confirmar sobre todo T2 |
 | 15 | Extensión exacta del techo de plástico amarillo entre I4 e I5A | 3.1, 3.2 | **Aproximado:** 1,60 × 1,40 m (SUPUESTO), según la indicación del autor; confirmar con cinta |
+| 16 | Unidad de venta del pan casero | 3.1 | **Aclarado:** se vende en bolsas de 5 o 10 panes (o múltiplos); el modelo no usa la cantidad |
 
 ## Secciones escritas con datos pendientes
 
@@ -46,7 +47,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 3.2 | `3_2_herramientas.md` | **Reemplaza la versión SimPy del Word** |
 | 3.3 | `3_3_modelo.md` | Reescrita con 45 nodos, 28 pasillos, distribución multestante y pan separado |
 | 3.4 | `3_4_validacion.md` y Word | 53 pruebas y validación geométrica; validación externa pendiente |
-| 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real (25 estantes) y canastas asumidas reales** |
+| 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real (26 estantes) y canastas asumidas reales** |
 | 5.1–5.2 | `5_conclusiones.md` y Word | Conclusiones y recomendaciones preliminares |
 | Referencias | `referencias.md` y Word | Fuentes verificables; falta ajustar al formato de la carrera |
 | Anexos | `anexos.md` y Word | Datos, figuras y pendiente de fotografías del local |
@@ -227,11 +228,21 @@ casi la distancia entre I4 e I5A; se dibuja como una lámina aproximada de
 1,60 × 1,40 m (`SUPUESTO`) y se mantiene la regla que rechaza fríos allí.
 
 Las canastas se **asumen como reales** por indicación del autor. Se recalcularon
-los resultados (AS-IS 20,30 m / 44,67 s; TO-BE A 18,81 m / 43,18 s, −7,3% /
-−3,3%; TO-BE B 20,19 m / 44,56 s, −0,5% / −0,2%) y se actualizaron README,
-informe y Word. Las capturas nuevas están en
-`docs/evidencias/etapa22_modo_simple.png`,
+los resultados y se actualizaron README, informe y Word. Las capturas de esa
+etapa están en `docs/evidencias/etapa22_modo_simple.png`,
 `docs/evidencias/etapa22_tobe_a.png` y
-`docs/evidencias/etapa22_edicion_3d.png`. Sigue pendiente confirmar T2, R5, la
-medida del techo con cinta, la velocidad y el tiempo por categoría, y los
-recorridos observados.
+`docs/evidencias/etapa22_edicion_3d.png`.
+
+## Actualización de la etapa 23 (R5 y unidad del pan)
+
+El autor confirmó que **R5 guarda productos de cuidado personal** y que el pan
+casero se vende en **bolsas de 5 o 10 panes (o múltiplos)**. La AS-IS quedó
+completa con los 26 estantes asignados; TO-BE A y TO-BE B suman un estante de
+cuidado personal (R3 e I5B) para conservar el número de estantes por categoría.
+El modelo sigue contando solo la categoría `pan`, no la cantidad de panes.
+
+Resultados recalculados (AS-IS 20,13 m / 44,50 s; TO-BE A 18,81 m / 43,18 s,
+−6,5% / −3,0%; TO-BE B 19,93 m / 44,31 s, −1,0% / −0,4%) y documentación
+actualizada. Pendiente: confirmar T2 y la medida del techo con cinta, medir la
+velocidad y el tiempo por categoría, validar con recorridos observados y
+fotografías del local.

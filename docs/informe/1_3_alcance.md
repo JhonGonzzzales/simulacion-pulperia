@@ -52,11 +52,12 @@
   que tampoco está medido con cinta. El largo de 13,1 m es la escala que resulta
   de fijar el ancho en 6 m. Las medidas y la posición de los estantes deben
   confirmarse antes de usar los números como resultado del local.
-- **Distribución AS-IS real, casi completa:** el levantamiento confirmó 25 de
-  los 26 estantes, incluidos L1, L2, L4 y L5. Solo R5 está en el plano sin
-  categoría asignada; no se le inventa contenido. Queda confirmar si T2 incluye
-  los congelados, si los 2 productos de mascotas están exactamente en T3 y el
-  tipo real de T2.
+- **Distribución AS-IS real y completa:** el levantamiento confirmó los 26
+  estantes, incluidos L1, L2, L4, L5 y R5. Queda confirmar si T2 incluye los
+  congelados, si los 2 productos de mascotas están exactamente en T3 y el tipo
+  real de T2.
+- **Pan casero:** se vende en bolsas de 5 o 10 panes (o múltiplos). El modelo
+  solo cuenta la categoría `pan`, no la cantidad de panes ni de bolsas.
 - **TO-BE de prueba:** las alternativas A y B son propuestas (**DATOS DE
   PRUEBA**). A usa la rotación de 30 días; B usa afinidades supuestas porque no
   hay detalle de tickets para medirlas.
@@ -73,6 +74,5 @@
 - **Un cliente a la vez:** el modelo no representa filas, congestión ni la
   interacción entre varias personas dentro del local.
 
-[PENDIENTE: medir el local con cinta métrica, completar R5, confirmar T2 y la
-medida del techo de plástico, y validar el modelo con 10 a 15 recorridos
-observados.]
+[PENDIENTE: medir el local con cinta métrica, confirmar T2 y la medida del techo
+de plástico, y validar el modelo con 10 a 15 recorridos observados.]

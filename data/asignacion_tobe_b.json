@@ -1,5 +1,5 @@
 {
-  "_nota": "DATOS DE PRUEBA: propuesta TO-BE B sobre el plano corregido. Criterio: agrupar por afinidad de uso las categorias que suelen comprarse juntas (bebidas con snacks, golosinas y cigarrillos; limpieza con cuidado personal; lacteos con congelados). La afinidad es un SUPUESTO: no hay ventas por ticket para medirla. Se conserva el numero de estantes por categoria del AS-IS (abarrotes 11, bebidas 3, congelados 3, golosinas 3, snacks 3, limpieza 3, cuidado personal 2 y las demas 1). El pan queda en PAN y los muebles especiales conservan su rubro.",
+  "_nota": "DATOS DE PRUEBA: propuesta TO-BE B sobre el plano corregido. Criterio: agrupar por afinidad de uso las categorias que suelen comprarse juntas (bebidas con snacks, golosinas y cigarrillos; limpieza con cuidado personal; lacteos con congelados). La afinidad es un SUPUESTO: no hay ventas por ticket para medirla. Se conserva el numero de estantes por categoria del AS-IS (abarrotes 11, bebidas 3, congelados 3, golosinas 3, snacks 3, limpieza 3, cuidado personal 3 y las demas 1). El pan queda en PAN y los muebles especiales conservan su rubro.",
   "escenario": "TO-BE B: afinidad (se compran juntas)",
   "criterio": "Bebidas, snacks, golosinas y cigarrillos se agrupan en L5, L4 e I4, cerca de la entrada. Limpieza y cuidado personal comparten R5, R4 e I5B. Lacteos y congelados quedan en T2, CARNES y HELADOS. Abarrotes se reparte en 11 gondolas genericas del fondo para mantener su espacio.",
   "estantes": {
@@ -12,7 +12,7 @@
     "I4": ["bebidas", "cigarrillos"],
     "R5": ["limpieza", "cuidado_personal"],
     "R4": ["limpieza", "cuidado_personal"],
-    "I5B": ["limpieza"],
+    "I5B": ["limpieza", "cuidado_personal"],
     "T2": ["lacteos", "congelados"],
     "CARNES": ["congelados"],
     "L3": ["abarrotes"],

@@ -52,7 +52,7 @@ La validación externa compara el modelo con el local. El procedimiento es:
 | 8 | 20,80 | 21,01 | −0,99 |
 | 9 | 20,81 | 20,39 | 2,04 |
 | 10 | 20,80 | 22,05 | −5,66 |
-| 11 | 25,63 | 25,63 | 0,00 |
+| 11 | 22,12 | 22,12 | 0,00 |
 | 12 | 20,80 | 21,22 | −1,96 |
 
 El error absoluto promedio de esta prueba artificial es **2,70%**, pero ese

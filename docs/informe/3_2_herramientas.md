@@ -82,9 +82,10 @@ simple**. En lugar de mostrar todas las métricas, compara una **misma canasta
 de ejemplo** en dos distribuciones: el local actual (AS-IS) y la propuesta
 TO-BE A. El panel indica los metros, los segundos y el ahorro de esa compra, y
 permite dibujar el recorrido en el 3D con **Ver en AS-IS** o **Ver en TO-BE A**.
-Las canastas de ejemplo (pan + abarrotes + cuidado personal, y abarrotes +
-limpieza + cuidado personal) son compras típicas asumidas por el autor para
-explicar el efecto de la ubicación; no son el detalle de un ticket observado.
+Las canastas de ejemplo (pan + abarrotes + cuidado personal: 29,92 → 23,40 m; y
+abarrotes + limpieza + cuidado personal: 27,41 → 23,07 m) son compras típicas
+asumidas por el autor para explicar el efecto de la ubicación; no son el detalle
+de un ticket observado.
 
 El botón **Modo simple / Modo técnico** cambia a la vista completa: réplica
 (día), línea de tiempo de 45 compras, velocidad visual, promedios con desviación

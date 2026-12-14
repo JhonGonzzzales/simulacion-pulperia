@@ -281,7 +281,9 @@ test('la distribucion AS-IS conserva los estantes reales del levantamiento', () 
   assert.equal(real.estantesPorCategoria.get('bebidas').length, 3);
   // El pan tiene un solo punto de venta.
   assert.deepEqual(real.estantesPorCategoria.get('pan'), ['PAN']);
-  // R5 existe en el plano pero el autor no indico su contenido: se deja libre
-  // y no se le inventa una categoria.
-  assert.equal(real.paradas.has('R5'), false, 'R5 deberia quedar libre');
+  // R5 fue confirmado como productos de cuidado personal: los 26 estantes del
+  // plano tienen categoria y cuidado_personal ocupa 3 estantes.
+  assert.deepEqual(real.paradas.get('R5').categorias, ['cuidado_personal']);
+  assert.equal(real.estantesPorCategoria.get('cuidado_personal').length, 3);
+  assert.equal(real.paradas.size, planoReal.estantes.length);
 });

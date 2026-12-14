@@ -44,15 +44,15 @@ test('ejemplo despensa, aseo y pan: 29.92 m en AS-IS y 23.40 m en TO-BE A', () =
   casiIgual(a.tiempo - b.tiempo, 6.52);
 });
 
-test('ejemplo despensa, limpieza y aseo: 31.68 m en AS-IS y 23.07 m en TO-BE A', () => {
+test('ejemplo despensa, limpieza y aseo: 27.41 m en AS-IS y 23.07 m en TO-BE A', () => {
   const canasta = ['abarrotes', 'limpieza', 'cuidado_personal'];
   const a = calcularRuta(canasta, asis, grafo);
   const b = calcularRuta(canasta, toba, grafo);
 
-  casiIgual(a.distanciaTotal, 31.68);
-  casiIgual(a.tiempo, 67.68);
+  casiIgual(a.distanciaTotal, 27.41);
+  casiIgual(a.tiempo, 63.41);
   casiIgual(b.distanciaTotal, 23.07);
   casiIgual(b.tiempo, 59.07);
-  casiIgual(a.distanciaTotal - b.distanciaTotal, 8.61);
-  casiIgual(a.tiempo - b.tiempo, 8.61);
+  casiIgual(a.distanciaTotal - b.distanciaTotal, 4.34);
+  casiIgual(a.tiempo - b.tiempo, 4.34);
 });

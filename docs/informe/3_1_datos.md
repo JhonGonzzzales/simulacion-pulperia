@@ -13,7 +13,7 @@ de caminata y el tiempo de tomar un producto.
 | Estantes, islas, muro y cajas | Croquis actualizado del local | **Aproximado:** 26 estantes, 2 cajas, 1 muro y casilleros |
 | Entrada y salida | Croquis del local | **Aproximado:** nodo `ENT` en el centro del vestíbulo |
 | Lista de categorías | Catálogo de productos del negocio | **Real:** 11 rubros comerciales (los conteos son productos, no ventas) |
-| Distribución actual de categorías | Levantamiento del autor en el local | **Real** en 25 de los 26 estantes (incluidos L1, L2, L4 y L5); solo R5 queda libre |
+| Distribución actual de categorías | Levantamiento del autor en el local | **Real** en los 26 estantes (incluidos L1, L2, L4, L5 y R5) |
 | Rotación de productos en 30 días | Reporte de ventas del negocio (2026-11-13 a 2026-12-12) | **Real:** 378 productos, 6.176 unidades y Bs 43.502,30 |
 | Canastas de compra (categorías por venta) | Sistema de ventas de la pulpería | **Asumidas reales** por el autor: 45 canastas calibradas con la rotación y con origen declarado; el sistema no entrega detalle por ticket |
 | Velocidad de caminata | Cronómetro sobre una distancia conocida | **Supuesto:** 1,0 m/s |
@@ -162,14 +162,16 @@ estantes. La distribución queda así:
 | SNACKS | snacks | snacks |
 | GALLETAS | galletas | golosinas |
 | HELADOS | helados | congelados |
-| PAN | pan casero | pan |
-| R5 | **sin confirmar** | libre (no se inventa) |
+| PAN | pan casero (bolsas de 5 o 10 panes o múltiplos) | pan |
+| R5 | productos de cuidado personal | cuidado_personal |
 
 Las bebidas en sachet o polvo de L2 se cuentan como `abarrotes`, porque la
-categoría `bebidas` del modelo agrupa líquidas embotelladas. Quedan dudas
-menores: si “carnes frías y/o lácteos” incluye los congelados en T2 y si los 2
-productos de mascotas están exactamente en T3. También falta que el autor
-indique qué hay en R5. Se registran en `docs/informe/_pendientes.md`.
+categoría `bebidas` del modelo agrupa líquidas embotelladas. El pan casero se
+vende en bolsas de 5 o 10 panes (o múltiplos); el reporte registra 4.175
+unidades, pero el modelo solo cuenta la categoría `pan`, no la cantidad. Quedan
+dudas menores: si “carnes frías y/o lácteos” incluye los congelados en T2 y si
+los 2 productos de mascotas están exactamente en T3. Se registran en
+`docs/informe/_pendientes.md`.
 
 ## Formato de las canastas
 
@@ -201,8 +203,8 @@ código.
 Mientras un dato no esté medido, se usa un valor supuesto y se declara:
 
 - En el plano, la nota inicial aclara que la geometría es aproximada.
-- La distribución AS-IS es real en 25 estantes; R5 no tiene categoría. Las dos
-  TO-BE llevan la advertencia `DATOS DE PRUEBA`.
+- La distribución AS-IS es real en los 26 estantes. Las dos TO-BE llevan la
+  advertencia `DATOS DE PRUEBA`.
 - Las canastas se asumen reales por el autor y su origen queda declarado en el
   archivo.
 - En el código, los supuestos de tiempo están marcados con `SUPUESTO` en
@@ -214,5 +216,5 @@ Cuando se obtenga el dato real, se reemplaza el valor y se vuelve a correr el
 simulador. **El código de la simulación no cambia**, porque todos los datos
 entran por archivos o por parámetros.
 
-[PENDIENTE: completar R5, confirmar el tipo de T2 y la medida del techo de
-plástico, medir con cinta y medir la velocidad y el tiempo por categoría.]
+[PENDIENTE: confirmar el tipo de T2 y la medida del techo de plástico, medir con
+cinta y medir la velocidad y el tiempo por categoría.]

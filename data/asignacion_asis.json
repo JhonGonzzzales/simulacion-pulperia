@@ -1,5 +1,5 @@
 {
-  "_nota": "AS-IS corregido con el plano nuevo (diciembre 2026) y ampliado con la confirmacion del autor sobre L1, L2, L4 y L5: L1 guarda abarrotes (cereales en caja o bolsa); L2 guarda enlatados, sopas, cremas y bebidas en sachet o polvo (se cuentan como abarrotes); L4 guarda snacks; L5 guarda bebidas y cigarrillos. Se mantienen las asignaciones confirmadas antes (CARNES, ELECTRO, SNACKS, GALLETAS, HELADOS, PAN) y la division de I5 en I5A (abarrotes) e I5B (limpieza). R5 sigue LIBRE porque el autor no indico que tiene; no se inventan categorias. PAN CASERO es abarrotes en la contabilidad, pero el modelo lo separa como 'pan' porque tiene su propia parada en la entrada; si se dejara dentro de abarrotes, todas las compras de abarrotes irian al estante del pan. Dudas en docs/informe/_pendientes.md.",
+  "_nota": "AS-IS corregido con el plano nuevo (diciembre 2026) y completado con la confirmacion del autor: L1 guarda abarrotes (cereales en caja o bolsa); L2 guarda enlatados, sopas, cremas y bebidas en sachet o polvo (se cuentan como abarrotes); L4 guarda snacks; L5 guarda bebidas y cigarrillos; R5 guarda productos de cuidado personal. Se mantienen las asignaciones confirmadas antes (CARNES, ELECTRO, SNACKS, GALLETAS, HELADOS, PAN) y la division de I5 en I5A (abarrotes) e I5B (limpieza). Los 26 estantes quedan con categoria; ya no hay estantes libres. PAN CASERO es abarrotes en la contabilidad, pero el modelo lo separa como 'pan' porque tiene su propia parada en la entrada; se vende en bolsas de 5 o 10 panes (o multiplos) y el modelo solo cuenta la categoria, no la cantidad. Dudas en docs/informe/_pendientes.md.",
   "escenario": "AS-IS: distribucion real corregida",
   "fuente": "Plano actualizado + levantamiento del autor (diciembre de 2026)",
   "estantes": {
@@ -22,6 +22,7 @@
     "I5B": ["limpieza"],
     "L4": ["snacks"],
     "L5": ["bebidas", "cigarrillos"],
+    "R5": ["cuidado_personal"],
     "CARNES": ["congelados"],
     "ELECTRO": ["hogar"],
     "SNACKS": ["snacks"],

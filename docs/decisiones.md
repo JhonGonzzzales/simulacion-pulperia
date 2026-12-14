@@ -41,9 +41,10 @@ Se agrega una entrada por etapa, con fecha.
 | Medidas del local | 6 × 13,1 m en L | `data/plano_asis.json` | APROXIMADO (croquis actualizado) |
 | Posición de estantes, islas y cajas | ver plano | `data/plano_asis.json` | APROXIMADO (croquis actualizado) |
 | Categorías del modelo | 11 comerciales + `pan` | `data/asignacion_*.json` | REAL (catálogo del negocio) |
-| Distribución AS-IS | 26 estantes; 25 con categoría y solo R5 libre | `data/asignacion_asis.json` | REAL en 25 estantes; R5 sin dato |
+| Distribución AS-IS | 26 estantes; los 26 con categoría | `data/asignacion_asis.json` | REAL en todos los estantes |
 | Distribuciones TO-BE | A y B | `data/asignacion_tobe_*.json` | DATOS DE PRUEBA |
 | Techo de plástico amarillo | ~1,60 × 1,40 m entre I4 e I5A | `data/plano_asis.json` | APROXIMADO (SUPUESTO) |
+| Unidad de venta del pan | bolsas de 5 o 10 panes (o múltiplos); el modelo no usa la cantidad | `data/asignacion_asis.json` (solo categoría `pan`) | REAL (indicado por el autor) |
 | Número de estantes por categoría | igual al AS-IS en los TO-BE | `data/asignacion_*.json` | SUPUESTO (para comparar solo la ubicación) |
 | Alto de estantería | 1.5 m | `src/sim/config.js` | SUPUESTO (solo visual) |
 | Velocidad de caminata | 1.0 m/s | `src/sim/config.js` | SUPUESTO |
@@ -361,8 +362,8 @@ en `docs/evidencias/etapa17_responsive.png`.
 **Resultado:** plano de 6 × 13,1 m en L, 26 estantes, 45 nodos y 28 polilíneas;
 AS-IS confirmada en 23 estantes en ese momento (ampliada a 25 en la etapa 22);
 rotación real de 30 días; 45 canastas calibradas. Los resultados de esta etapa
-quedaron actualizados en la etapa 22: AS-IS 20,30 m / 44,67 s; TO-BE A 18,81 m /
-43,18 s (-7,3% / -3,3%); TO-BE B 20,19 m / 44,56 s (-0,5% / -0,2%).
+quedaron actualizados en la etapa 23: AS-IS 20,13 m / 44,50 s; TO-BE A 18,81 m /
+43,18 s (-6,5% / -3,0%); TO-BE B 19,93 m / 44,31 s (-1,0% / -0,4%).
 
 ## Etapa 19 — reproductor interactivo (pausa, réplicas y línea de tiempo)
 
@@ -442,7 +443,22 @@ capturas están en `docs/evidencias/etapa21_modo_simple.png` y
 se reduce porque L4 y L5 ya están cerca de la entrada. TO-BE A sigue siendo la
 mejor alternativa; TO-BE B casi no mejora. El modelo, las reglas y el código de
 simulación no cambiaron: solo los datos de entrada y su documentación. Las
-capturas actuales están en `docs/evidencias/etapa22_modo_simple.png`,
+capturas de esta etapa están en `docs/evidencias/etapa22_modo_simple.png`,
 `docs/evidencias/etapa22_tobe_a.png` y
 `docs/evidencias/etapa22_edicion_3d.png`.
+
+## Etapa 23 — R5 cuidado personal, pan en bolsas y AS-IS completa
+
+| Decisión | Por qué |
+|---|---|
+| Cargar R5 como `cuidado_personal` | El autor confirmó que R5 guarda productos de cuidado personal. Con esto los 26 estantes del plano tienen categoría y ya no queda ninguno libre. |
+| Sumar un estante de cuidado personal a TO-BE A y B | La AS-IS ahora tiene cuidado personal en 3 estantes (R3, R4 y R5). Para comparar solo la ubicación, TO-BE A suma cuidado personal en R3 y TO-BE B en I5B; los conteos de todas las categorías siguen iguales. |
+| Documentar el pan en bolsas de 5 o 10 panes | El autor indicó que suelen ser bolsas de 5 o 10 panes o múltiplos. El modelo no cambia: cuenta la categoría `pan` una vez por compra y no la cantidad de panes ni de bolsas. |
+| Recalcular resultados y capturas | AS-IS 20,13 m / 44,50 s; TO-BE A 18,81 m / 43,18 s (−6,5% / −3,0%); TO-BE B 19,93 m / 44,31 s (−1,0% / −0,4%). La canasta de ejemplo despensa + limpieza + aseo pasa a 27,41 → 23,07 m. |
+
+**Resultado:** la AS-IS real está completa; la mejora de TO-BE A baja a 6,5% de
+distancia porque el local ya tiene R5 cerca de la entrada. Las capturas actuales
+están en `docs/evidencias/etapa23_modo_simple.png`,
+`docs/evidencias/etapa23_tobe_a.png` y
+`docs/evidencias/etapa23_edicion_3d.png`.
 
