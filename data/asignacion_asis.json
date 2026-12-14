@@ -1,5 +1,5 @@
 {
-  "_nota": "AS-IS corregido con el plano nuevo (diciembre 2026). Solo se usan datos confirmados: (1) los estantes que conservan el mismo ID del levantamiento anterior toman su lista de categorias; (2) los estantes nuevos con nombre propio usan la asignacion explicita del autor (CARNES, ELECTRO, SNACKS, GALLETAS, HELADOS, PAN); (3) el antiguo I5 se divide en I5A (abarrotes) e I5B (limpieza), que es la forma natural de partir la misma gondola. L4, L5 y R5 quedan LIBRES porque el autor todavia no indico que tienen; no se inventan categorias. PAN CASERO es abarrotes en la contabilidad, pero el modelo lo separa como 'pan' porque tiene su propia parada en la entrada; si se dejara dentro de abarrotes, todas las compras de abarrotes irian al estante del pan. Dudas en docs/informe/_pendientes.md.",
+  "_nota": "AS-IS corregido con el plano nuevo (diciembre 2026) y ampliado con la confirmacion del autor sobre L1, L2, L4 y L5: L1 guarda abarrotes (cereales en caja o bolsa); L2 guarda enlatados, sopas, cremas y bebidas en sachet o polvo (se cuentan como abarrotes); L4 guarda snacks; L5 guarda bebidas y cigarrillos. Se mantienen las asignaciones confirmadas antes (CARNES, ELECTRO, SNACKS, GALLETAS, HELADOS, PAN) y la division de I5 en I5A (abarrotes) e I5B (limpieza). R5 sigue LIBRE porque el autor no indico que tiene; no se inventan categorias. PAN CASERO es abarrotes en la contabilidad, pero el modelo lo separa como 'pan' porque tiene su propia parada en la entrada; si se dejara dentro de abarrotes, todas las compras de abarrotes irian al estante del pan. Dudas en docs/informe/_pendientes.md.",
   "escenario": "AS-IS: distribucion real corregida",
   "fuente": "Plano actualizado + levantamiento del autor (diciembre de 2026)",
   "estantes": {
@@ -7,7 +7,7 @@
     "T2": ["lacteos", "congelados"],
     "T3": ["abarrotes", "mascotas"],
     "L1": ["abarrotes"],
-    "L2": ["bebidas", "cigarrillos", "snacks"],
+    "L2": ["abarrotes"],
     "L3": ["snacks", "golosinas"],
     "R1": ["abarrotes"],
     "R2": ["abarrotes"],
@@ -20,6 +20,8 @@
     "I4": ["golosinas", "abarrotes"],
     "I5A": ["abarrotes"],
     "I5B": ["limpieza"],
+    "L4": ["snacks"],
+    "L5": ["bebidas", "cigarrillos"],
     "CARNES": ["congelados"],
     "ELECTRO": ["hogar"],
     "SNACKS": ["snacks"],

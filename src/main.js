@@ -90,18 +90,19 @@ const resumenAsis = resumirReplicas(
 const datosTobeA = await (await fetch('/data/asignacion_tobe_a.json')).json();
 const escenarioTobeA = crearEscenario(plano, datosTobeA);
 
-// Canastas de ejemplo para el modo simple. No son ventas reales: son compras
-// tipicas elegidas para mostrar el efecto de la ubicacion con pocos numeros.
+// Canastas de ejemplo para el modo simple. El autor las toma como compras
+// tipicas reales; no son el detalle de un ticket observado. Se usan para
+// mostrar el efecto de la ubicacion con pocos numeros.
 const EJEMPLOS = [
   {
     id: 'basico',
-    nombre: 'Pan + abarrotes + bebidas',
-    categorias: ['pan', 'abarrotes', 'bebidas'],
+    nombre: 'Despensa, aseo y pan',
+    categorias: ['pan', 'abarrotes', 'cuidado_personal'],
   },
   {
     id: 'ahorro',
-    nombre: 'Abarrotes + cuidado personal + pan',
-    categorias: ['abarrotes', 'cuidado_personal', 'pan'],
+    nombre: 'Despensa, limpieza y aseo',
+    categorias: ['abarrotes', 'limpieza', 'cuidado_personal'],
   },
 ];
 

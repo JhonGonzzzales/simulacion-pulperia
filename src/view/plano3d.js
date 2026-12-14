@@ -45,6 +45,12 @@ export function crearPlano3D(escena, plano, escenario) {
     grupo.add(crearObstaculo(obstaculo));
   }
 
+  // Techo de plastico amarillo entre I4 e I5A. Se dibuja semitransparente y no
+  // intercepta clics: es una referencia visual de la restriccion del editor.
+  if (plano.techo_plastico) {
+    grupo.add(crearTechoPlastico(plano.techo_plastico));
+  }
+
   for (const caja of plano.cajas) {
     grupo.add(crearCaja(caja, plano));
   }
@@ -411,6 +417,59 @@ function textoDeEstante(id, categorias) {
 
 // Mueble fijo que no vende productos (por ejemplo, los casilleros del
 // personal). Se dibuja gris oscuro para no confundirlo con un estante libre.
+// Techo de plastico amarillo: una lamina semitransparente sobre el pasillo
+// entre I4 e I5A. La medida es aproximada (SUPUESTO) y solo sirve como
+// referencia visual; la regla del editor esta en src/sim/estantes.js.
+function crearTechoPlastico(techo) {
+  const grupo = new THREE.Group();
+  const centro = aPosicion3D(
+    {
+      x: (techo.x_min + techo.x_max) / 2,
+      y: (techo.y_min + techo.y_max) / 2,
+    },
+    0
+  );
+  grupo.position.copy(centro);
+  grupo.name = 'techo-plastico';
+
+  const ancho = techo.x_max - techo.x_min;
+  const profundo = techo.y_max - techo.y_min;
+  const alto = techo.alto_m ?? 2.0;
+
+  const lamina = new THREE.Mesh(
+    new THREE.BoxGeometry(ancho, 0.03, profundo),
+    new THREE.MeshStandardMaterial({
+      color: 0xf2c94c,
+      transparent: true,
+      opacity: 0.22,
+      roughness: 0.65,
+      metalness: 0,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    })
+  );
+  lamina.position.y = alto;
+  lamina.raycast = () => {};
+  grupo.add(lamina);
+
+  const borde = new THREE.LineSegments(
+    new THREE.EdgesGeometry(lamina.geometry),
+    new THREE.LineBasicMaterial({
+      color: 0xf2c94c,
+      transparent: true,
+      opacity: 0.95,
+    })
+  );
+  borde.position.copy(lamina.position);
+  grupo.add(borde);
+
+  const etiqueta = crearEtiqueta('Techo de plastico', 1.45, 0.29, '#f2c94c');
+  etiqueta.position.set(0, alto + 0.22, 0);
+  grupo.add(etiqueta);
+
+  return grupo;
+}
+
 function crearObstaculo(obstaculo) {
   const grupo = new THREE.Group();
   const alto = 1.8;

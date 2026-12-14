@@ -13,9 +13,9 @@ de caminata y el tiempo de tomar un producto.
 | Estantes, islas, muro y cajas | Croquis actualizado del local | **Aproximado:** 26 estantes, 2 cajas, 1 muro y casilleros |
 | Entrada y salida | Croquis del local | **Aproximado:** nodo `ENT` en el centro del vestíbulo |
 | Lista de categorías | Catálogo de productos del negocio | **Real:** 11 rubros comerciales (los conteos son productos, no ventas) |
-| Distribución actual de categorías | Levantamiento del autor en el local | **Real** en los estantes confirmados; L4, L5 y R5 quedan libres porque el autor no indicó su contenido |
+| Distribución actual de categorías | Levantamiento del autor en el local | **Real** en 25 de los 26 estantes (incluidos L1, L2, L4 y L5); solo R5 queda libre |
 | Rotación de productos en 30 días | Reporte de ventas del negocio (2026-11-13 a 2026-12-12) | **Real:** 378 productos, 6.176 unidades y Bs 43.502,30 |
-| Canastas de compra (categorías por venta) | Sistema de ventas de la pulpería | **Supuesto:** 45 canastas calibradas con la rotación real; no hay detalle por ticket |
+| Canastas de compra (categorías por venta) | Sistema de ventas de la pulpería | **Asumidas reales** por el autor: 45 canastas calibradas con la rotación y con origen declarado; el sistema no entrega detalle por ticket |
 | Velocidad de caminata | Cronómetro sobre una distancia conocida | **Supuesto:** 1,0 m/s |
 | Tiempo de tomar un producto | Cronómetro durante la atención | **Supuesto:** 12 s por categoría |
 | Recorridos reales para validar | Observación directa de 10 a 15 compras | Pendiente |
@@ -119,8 +119,8 @@ lista de categorías**:
 
 - La clave es el `id` de un estante del plano y el valor es la lista de
   categorías que tiene ese estante.
-- Un estante puede tener **varias categorías** (L2, T2, R3, R4…).
-- Una categoría puede estar en **varios estantes** (Abarrotes ocupa 10).
+- Un estante puede tener **varias categorías** (L5, I4, T2, R3, R4…).
+- Una categoría puede estar en **varios estantes** (Abarrotes ocupa 11).
 - El programa rechaza estantes inexistentes, listas vacías y categorías
   repetidas dentro del mismo estante.
 - Los estantes que no aparecen se dibujan como `(libre)`.
@@ -143,9 +143,11 @@ estantes. La distribución queda así:
 | T1 | refrescos, jugos | bebidas |
 | T2 | carnes frías y/o lácteos, congelados | lacteos, congelados |
 | T3 | abarrotes, mascotas | abarrotes, mascotas |
-| L1 | avena, gelatina, enlatados | abarrotes |
-| L2 | bebidas alcohólicas, cigarros, snacks, chizitos | bebidas, cigarrillos, snacks |
+| L1 | abarrotes: cereales en caja o bolsa | abarrotes |
+| L2 | enlatados, sopas, cremas, bebidas en sachet o polvo | abarrotes |
 | L3 | snacks, pipocas, galletas | snacks, golosinas |
+| L4 | snacks | snacks |
+| L5 | bebidas, cigarros | bebidas, cigarrillos |
 | R1 / R2 | fideos, azúcar, harina | abarrotes |
 | R3 | detergente, papel higiénico | limpieza, cuidado_personal |
 | R4 | limpieza, toallas, champú, desodorante, jabón | limpieza, cuidado_personal |
@@ -161,12 +163,13 @@ estantes. La distribución queda así:
 | GALLETAS | galletas | golosinas |
 | HELADOS | helados | congelados |
 | PAN | pan casero | pan |
-| L4, L5, R5 | **sin confirmar** | libres (no se inventan) |
+| R5 | **sin confirmar** | libre (no se inventa) |
 
-Quedan dudas menores: si “carnes frías y/o lácteos” incluye los congelados en T2
-y si los 2 productos de mascotas están exactamente en T3. También falta que el
-autor indique qué hay en L4, L5 y R5. Se registran en
-`docs/informe/_pendientes.md`.
+Las bebidas en sachet o polvo de L2 se cuentan como `abarrotes`, porque la
+categoría `bebidas` del modelo agrupa líquidas embotelladas. Quedan dudas
+menores: si “carnes frías y/o lácteos” incluye los congelados en T2 y si los 2
+productos de mascotas están exactamente en T3. También falta que el autor
+indique qué hay en R5. Se registran en `docs/informe/_pendientes.md`.
 
 ## Formato de las canastas
 
@@ -184,21 +187,24 @@ Al leerlo, el programa agrupa por `venta_id` y obtiene la canasta de cada
 compra: la venta 1 compró abarrotes y bebidas. Este formato permite cargar ventas
 reales sin transformar los datos a mano.
 
-Como **no hay ventas por ticket**, las 45 canastas actuales se generaron con un
-supuesto declarado: se conservó el tamaño de las canastas anteriores (13 de una
+Por indicación del autor, las 45 canastas se **asumen como reales**. Se
+calibraron con la rotación de 30 días porque el sistema no entrega el detalle
+por ticket: se conservó el tamaño de las canastas anteriores (13 de una
 categoría, 23 de dos y 9 de tres) y cada categoría se sorteó con probabilidad
-proporcional a sus unidades vendidas en 30 días. La semilla es 20261212 y el
-script es `analisis/canastas_rotacion.py`. La frecuencia resultante se acerca a
-la rotación, pero **no representa compras reales**.
+proporcional a sus unidades vendidas. La semilla es 20261212 y el script es
+`analisis/canastas_rotacion.py`. El archivo `data/canastas.csv` declara ese
+origen; cuando exista el detalle de tickets se puede reemplazar sin tocar el
+código.
 
 ## Tratamiento de los datos faltantes
 
 Mientras un dato no esté medido, se usa un valor supuesto y se declara:
 
 - En el plano, la nota inicial aclara que la geometría es aproximada.
-- La distribución AS-IS es real en los estantes confirmados; L4, L5 y R5 no
-  tienen categoría. Las dos TO-BE llevan la advertencia `DATOS DE PRUEBA`.
-- El archivo de canastas lleva la advertencia `SUPUESTO`.
+- La distribución AS-IS es real en 25 estantes; R5 no tiene categoría. Las dos
+  TO-BE llevan la advertencia `DATOS DE PRUEBA`.
+- Las canastas se asumen reales por el autor y su origen queda declarado en el
+  archivo.
 - En el código, los supuestos de tiempo están marcados con `SUPUESTO` en
   `src/sim/config.js`.
 - En `docs/decisiones.md` hay una tabla con cada supuesto y el archivo donde se
@@ -208,5 +214,5 @@ Cuando se obtenga el dato real, se reemplaza el valor y se vuelve a correr el
 simulador. **El código de la simulación no cambia**, porque todos los datos
 entran por archivos o por parámetros.
 
-[PENDIENTE: completar el levantamiento de L4, L5 y R5, medir con cinta, cargar
-las ventas por ticket y medir la velocidad y el tiempo por categoría.]
+[PENDIENTE: completar R5, confirmar el tipo de T2 y la medida del techo de
+plástico, medir con cinta y medir la velocidad y el tiempo por categoría.]

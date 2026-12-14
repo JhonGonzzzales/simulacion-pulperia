@@ -3,7 +3,7 @@
 ## Verificación interna
 
 La verificación comprueba que el programa haga lo que se diseñó. Se ejecutan
-**41 pruebas automáticas** con `node --test`. Incluyen:
+**53 pruebas automáticas** con `node --test`. Incluyen:
 
 - los dos casos calculados a mano para el plano nuevo: `ENT → L3 = 9,70 m` y
   `ENT → PAN = 1,43 m`;
@@ -14,7 +14,9 @@ La verificación comprueba que el programa haga lo que se diseñó. Se ejecutan
 - el pago en el nodo más cercano;
 - una canasta vacía y una categoría repetida;
 - un estante con varias categorías y una categoría en varios estantes;
-- los tres archivos de distribución con las 11 categorías comerciales más `pan`.
+- los tres archivos de distribución con las 11 categorías comerciales más `pan`;
+- las reglas físicas del editor (frío, mueble exclusivo de frío y techo de
+  plástico) y los números de las canastas de ejemplo del modo simple.
 
 También se comprueba que `npm run build` compile el proyecto para producción.
 
@@ -43,11 +45,11 @@ La validación externa compara el modelo con el local. El procedimiento es:
 | 1 | 21,25 | 21,89 | −2,91 |
 | 2 | 21,94 | 21,28 | 3,09 |
 | 3 | 34,18 | 35,89 | −4,76 |
-| 4 | 24,22 | 23,98 | 1,01 |
-| 5 | 26,12 | 26,64 | −1,96 |
+| 4 | 16,46 | 16,30 | 1,01 |
+| 5 | 20,80 | 21,22 | −1,96 |
 | 6 | 20,12 | 19,32 | 4,17 |
 | 7 | 20,80 | 21,63 | −3,85 |
-| 8 | 26,12 | 26,38 | −0,99 |
+| 8 | 20,80 | 21,01 | −0,99 |
 | 9 | 20,81 | 20,39 | 2,04 |
 | 10 | 20,80 | 22,05 | −5,66 |
 | 11 | 25,63 | 25,63 | 0,00 |

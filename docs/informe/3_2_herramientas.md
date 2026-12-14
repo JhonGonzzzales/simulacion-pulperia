@@ -82,8 +82,9 @@ simple**. En lugar de mostrar todas las métricas, compara una **misma canasta
 de ejemplo** en dos distribuciones: el local actual (AS-IS) y la propuesta
 TO-BE A. El panel indica los metros, los segundos y el ahorro de esa compra, y
 permite dibujar el recorrido en el 3D con **Ver en AS-IS** o **Ver en TO-BE A**.
-Las canastas de ejemplo son **DATOS DE PRUEBA**: no son ventas observadas, sino
-compras típicas elegidas para explicar el efecto de la ubicación.
+Las canastas de ejemplo (pan + abarrotes + cuidado personal, y abarrotes +
+limpieza + cuidado personal) son compras típicas asumidas por el autor para
+explicar el efecto de la ubicación; no son el detalle de un ticket observado.
 
 El botón **Modo simple / Modo técnico** cambia a la vista completa: réplica
 (día), línea de tiempo de 45 compras, velocidad visual, promedios con desviación
@@ -106,7 +107,9 @@ Las reglas se apoyan en la metadata del plano (`data/plano_asis.json`):
 - `T2` se marca como refrigerado/mixto porque guarda lácteos y congelados, pero
   es un **SUPUESTO**.
 - `I4` e `I5A` están bajo el **techo de plástico amarillo**: admiten productos
-  normales, pero no productos que necesiten frío.
+  normales, pero no productos que necesiten frío. El autor indicó que el techo
+  mide casi la distancia entre esos dos estantes; se dibuja con una medida
+  aproximada de 1,60 × 1,40 m, declarada como **SUPUESTO**.
 - Solo la categoría `congelados` exige frío en el modelo actual; `lacteos` se
   trata como normal para no invalidar la distribución AS-IS.
 

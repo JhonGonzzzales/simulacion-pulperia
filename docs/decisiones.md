@@ -41,15 +41,16 @@ Se agrega una entrada por etapa, con fecha.
 | Medidas del local | 6 × 13,1 m en L | `data/plano_asis.json` | APROXIMADO (croquis actualizado) |
 | Posición de estantes, islas y cajas | ver plano | `data/plano_asis.json` | APROXIMADO (croquis actualizado) |
 | Categorías del modelo | 11 comerciales + `pan` | `data/asignacion_*.json` | REAL (catálogo del negocio) |
-| Distribución AS-IS | 26 estantes; 23 con categoría y L4/L5/R5 libres | `data/asignacion_asis.json` | REAL en lo confirmado; L4/L5/R5 sin dato |
+| Distribución AS-IS | 26 estantes; 25 con categoría y solo R5 libre | `data/asignacion_asis.json` | REAL en 25 estantes; R5 sin dato |
 | Distribuciones TO-BE | A y B | `data/asignacion_tobe_*.json` | DATOS DE PRUEBA |
+| Techo de plástico amarillo | ~1,60 × 1,40 m entre I4 e I5A | `data/plano_asis.json` | APROXIMADO (SUPUESTO) |
 | Número de estantes por categoría | igual al AS-IS en los TO-BE | `data/asignacion_*.json` | SUPUESTO (para comparar solo la ubicación) |
 | Alto de estantería | 1.5 m | `src/sim/config.js` | SUPUESTO (solo visual) |
 | Velocidad de caminata | 1.0 m/s | `src/sim/config.js` | SUPUESTO |
 | Tiempo fijo por categoría | 12 s | `src/sim/config.js` | SUPUESTO |
 | Regla de pago | nodo de pago más cercano | `src/sim/ruta.js` | SUPUESTO |
 | Estante usado por categoría | el más cercano; no distingue productos | `src/sim/ruta.js` | SUPUESTO / limitación |
-| Canastas de compra | 45 canastas calibradas con la rotación de 30 días | `data/canastas.csv` | SUPUESTO (no hay tickets) |
+| Canastas de compra | 45 canastas calibradas con la rotación de 30 días | `data/canastas.csv` | ASUMIDAS REALES por el autor; origen declarado |
 
 ---
 
@@ -358,9 +359,10 @@ en `docs/evidencias/etapa17_responsive.png`.
 | Prueba de sensibilidad sin pan | Como el pan pesa 67,6% de las unidades, se repitió la comparación sin él. A sigue mejorando 13,6% y B 6,6%: la conclusión no depende de una sola categoría. |
 
 **Resultado:** plano de 6 × 13,1 m en L, 26 estantes, 45 nodos y 28 polilíneas;
-AS-IS confirmada en 23 estantes; rotación real de 30 días; 45 canastas
-calibradas; AS-IS 21,42 m / 45,79 s; TO-BE A 18,81 m / 43,18 s (-12,2% / -5,7%);
-TO-BE B 20,19 m / 44,56 s (-5,7% / -2,7%).
+AS-IS confirmada en 23 estantes en ese momento (ampliada a 25 en la etapa 22);
+rotación real de 30 días; 45 canastas calibradas. Los resultados de esta etapa
+quedaron actualizados en la etapa 22: AS-IS 20,30 m / 44,67 s; TO-BE A 18,81 m /
+43,18 s (-7,3% / -3,3%); TO-BE B 20,19 m / 44,56 s (-0,5% / -0,2%).
 
 ## Etapa 19 — reproductor interactivo (pausa, réplicas y línea de tiempo)
 
@@ -404,7 +406,7 @@ controles de vista. El modelo y los resultados no cambian.
 |---|---|
 | Abrir en **modo simple** y dejar el técnico como opción | El panel técnico tenía muchos números y pestañas. El modo simple muestra una sola idea: la misma compra tarda menos si las categorías están mejor ubicadas. |
 | Comparar la **misma canasta** en AS-IS y TO-BE A | Comparar promedios de compras distintas confunde. Con la misma canasta, la diferencia de metros y segundos se debe solo a la ubicación. |
-| Ofrecer dos canastas de ejemplo | La primera (pan + abarrotes + bebidas) es la más intuitiva; la segunda (abarrotes + cuidado personal + pan) muestra el mayor ahorro encontrado. Ambas son **DATOS DE PRUEBA**, no ventas observadas. |
+| Ofrecer dos canastas de ejemplo | La primera (pan + abarrotes + cuidado personal) es intuitiva; la segunda (abarrotes + limpieza + cuidado personal) muestra el mayor ahorro encontrado. Ambas son compras típicas asumidas por el autor; en la etapa 22 se cambiaron porque la canasta anterior con bebidas ya no mostraba ahorro. |
 | Iluminar los estantes de la ruta sin apagar el resto | La primera versión atenuaba casi todo el local y el 3D parecía vacío. Ahora los estantes de la ruta brillan en amarillo y el resto se ve normal. |
 | Editar **dentro del plano 3D** y no solo en una lista | El usuario pidió una interacción tipo juego: tocar el estante, elegir la categoría y tocar el destino. Así se ve el mueble real mientras se decide. |
 | Marcar destinos en **verde** y los incompatibles en **rojo** | Sin marcas, el usuario no sabe dónde puede mover una categoría. Los estantes que ya tienen esa categoría se atenúan, pero no se pintan de rojo: no son un error físico. |
@@ -423,4 +425,24 @@ el modo técnico conserva todas las métricas y el reproductor; y el editor dent
 del 3D permite mover categorías con reglas físicas, deshacer y guardar. Las
 capturas están en `docs/evidencias/etapa21_modo_simple.png` y
 `docs/evidencias/etapa21_edicion_3d.png`. El modelo y los resultados no cambian.
+
+## Etapa 22 — datos confirmados de L1, L2, L4 y L5, techo y canastas asumidas
+
+| Decisión | Por qué |
+|---|---|
+| Cargar L1, L2, L4 y L5 en la AS-IS | El autor confirmó su contenido: L1 abarrotes (cereales en caja o bolsa), L2 enlatados, sopas, cremas y bebidas en sachet o polvo, L4 snacks y L5 bebidas y cigarrillos. Solo R5 queda libre. |
+| Contar lo de L2 como `abarrotes` | La categoría `bebidas` del modelo agrupa bebidas líquidas embotelladas (49 productos). Las bebidas en sachet o polvo de L2 son abarrotes, igual que enlatados, sopas y cremas. |
+| Ajustar los TO-BE a 11 estantes de abarrotes | La AS-IS ahora tiene abarrotes en 11 estantes; para que la comparación siga midiendo solo la ubicación, TO-BE A suma abarrotes en L2 y TO-BE B en R1. Bebidas sigue en 3. |
+| Elegir nuevas canastas de ejemplo | Con L5 (bebidas) y L2/I4 (abarrotes) la canasta pan + abarrotes + bebidas daba el mismo recorrido en AS-IS y TO-BE A (ahorro 0). Se usan despensa + aseo + pan (29,92 → 23,40 m) y despensa + limpieza + aseo (31,68 → 23,07 m). |
+| Aproximar el techo de plástico y dibujarlo | El autor indicó que mide casi la distancia entre I4 e I5A. Se toma 1,60 × 1,40 m centrado entre ambos, a 2,0 m de alto, se dibuja semitransparente y no intercepta clics. Es un SUPUESTO de medida. |
+| Tratar las canastas como reales | El autor indicó que las ventas por ticket son variables y que se asuman como reales. Se actualiza la etiqueta en archivos, README e informe; se sigue declarando que se calibraron con la rotación porque el sistema no entrega el detalle por ticket. |
+| Recalcular todo con los datos nuevos | Los resultados cambian: AS-IS 20,30 m / 44,67 s; TO-BE A 18,81 m / 43,18 s (-7,3% / -3,3%); TO-BE B 20,19 m / 44,56 s (-0,5% / -0,2%). Se regeneran CSV, validación simulada, capturas, README, informe y Word. |
+
+**Resultado:** la AS-IS refleja lo confirmado por el autor; el margen de mejora
+se reduce porque L4 y L5 ya están cerca de la entrada. TO-BE A sigue siendo la
+mejor alternativa; TO-BE B casi no mejora. El modelo, las reglas y el código de
+simulación no cambiaron: solo los datos de entrada y su documentación. Las
+capturas actuales están en `docs/evidencias/etapa22_modo_simple.png`,
+`docs/evidencias/etapa22_tobe_a.png` y
+`docs/evidencias/etapa22_edicion_3d.png`.
 

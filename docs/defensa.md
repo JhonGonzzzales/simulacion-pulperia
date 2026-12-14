@@ -22,7 +22,7 @@ Qué decir de cada archivo, en lenguaje simple.
 | Archivo | Qué decir |
 |---|---|
 | `data/plano_asis.json` | "Es la geometría del local: 45 nodos, 28 polilíneas de pasillo, 26 estantes o islas, el muro central, los casilleros, la entrada y las dos cajas. Está armado desde el croquis actualizado, así que es aproximado." |
-| `data/asignacion_asis.json` | "Es la distribución real confirmada: cada estante con la lista de categorías que tiene. Un estante puede tener varias y Abarrotes ocupa 10 estantes. L4, L5 y R5 quedan libres porque el autor no indicó su contenido." |
+| `data/asignacion_asis.json` | "Es la distribución real confirmada: cada estante con la lista de categorías que tiene. Un estante puede tener varias y Abarrotes ocupa 11 estantes. L1, L2, L4 y L5 ya están confirmados; solo R5 queda libre porque el autor no indicó su contenido." |
 | `data/asignacion_tobe_a.json` | "Alternativa A de prueba: las categorías más frecuentes cerca de la entrada, conservando el número de estantes por categoría." |
 | `data/asignacion_tobe_b.json` | "Alternativa B de prueba: las categorías que se compran juntas, próximas entre sí." |
 | `src/sim/grafo.js` | "Arma el grafo con los nodos y las polilíneas del plano, y calcula el camino más corto con Dijkstra. La distancia de cada arista es la longitud en metros; como todos los tramos son horizontales o verticales, coincide con la distancia Manhattan, pero ahora el camino no cruza muebles." |
@@ -33,20 +33,22 @@ Qué decir de cada archivo, en lenguaje simple.
 | `src/sim/rng.js` | "Generador con semilla (mulberry32). Con la misma semilla da los mismos números, así los resultados se pueden repetir." |
 | `src/sim/canastas.js` | "Lee el CSV de ventas y lo convierte en una lista de canastas, agrupando por `venta_id`. Ignora las líneas que empiezan con #." |
 | `src/sim/metricas.js` | "Promedio y desviación estándar muestral." |
-| `src/view/plano3d.js` | "Dibuja el piso, la red de pasillos, los nodos, los estantes con etiqueta corta, el muro, las cajas, la entrada y el logo de la pared. Un estante con varias categorías resume la lista en el cartel." |
+| `src/sim/estantes.js` | "Aplica las reglas físicas del editor: tipo de mueble, frío, muebles exclusivos de frío y techo de plástico. No interviene en el cálculo de rutas." |
+| `src/view/plano3d.js` | "Dibuja el piso, la red de pasillos, los nodos, los estantes con etiqueta corta, el muro, el techo de plástico, las cajas, la entrada y el logo de la pared. Un estante con varias categorías resume la lista en el cartel." |
+| `src/view/editor3d.js` | "Es la tarjeta del editor dentro del 3D: muestra el estante tocado, sus categorías, el destino elegido, los avisos y las acciones." |
 | `src/view/clientes.js` | "Dibuja el cliente, la ruta como línea amarilla y lo anima nodo a nodo por el camino que calculó `src/sim`. Hace una pausa en cada parada." |
 | `src/view/bienvenida.js` | "Es la guía inicial: explica el problema, el criterio y la solución en una sola pantalla. Se reabre con el botón Guía." |
 | `src/view/vista.js` | "Son los controles de la cámara: acercar, alejar, volver a la vista general y ocultar nodos o etiquetas." |
 | `src/view/panel.js` | "Es el reproductor y la explicación: botones AS-IS / TO-BE A / TO-BE B, texto del escenario, tarjeta de ahorro, métricas de las 30 réplicas, selector de réplica, línea de tiempo, velocidad, leyenda y datos de la compra elegida." |
 | `src/main.js` | "Es el director de orquesta: carga plano, canastas y asignación, arma el escenario, dibuja, abre la guía y maneja el reproductor. La simulación arranca en pausa hasta que el usuario la reproduce." |
 | `scripts/comparar.js` | "Corre los tres escenarios con las mismas canastas y semillas, imprime la tabla y guarda los CSV de resultados, visitas y pagos." |
-| `tests/grafo.test.js`, `tests/geometria.test.js`, `tests/ruta.test.js`, `tests/simulacion.test.js` | "41 pruebas automáticas con `node --test`. Incluyen los casos calculados a mano (ENT→L3 = 9,70 m y ENT→PAN = 1,43 m), la validación de que ningún pasillo cruce muebles, estantes con varias categorías y categorías en varios estantes." |
+| `tests/grafo.test.js`, `tests/geometria.test.js`, `tests/ruta.test.js`, `tests/simulacion.test.js`, `tests/estantes.test.js`, `tests/ejemplos.test.js` | "53 pruebas automáticas con `node --test`. Incluyen los casos calculados a mano (ENT→L3 = 9,70 m y ENT→PAN = 1,43 m), la validación de que ningún pasillo cruce muebles, estantes con varias categorías, categorías en varios estantes, las reglas físicas del editor y los números de las canastas de ejemplo." |
 
 ## Informe en Word
 
 | Archivo | Qué decir |
 |---|---|
-| `Proyecto_Final_Borrador_actualizado.docx` | "Es el informe completo: conserva la portada y los títulos del índice, y agrega resultados, conclusiones, referencias y anexos. La sección 4 está marcada como preliminar porque las ventas y los tiempos aún son de prueba." |
+| `Proyecto_Final_Borrador_actualizado.docx` | "Es el informe completo: conserva la portada y los títulos del índice, y agrega resultados, conclusiones, referencias y anexos. La sección 4 está marcada como preliminar porque los tiempos y las propuestas TO-BE aún son supuestos." |
 | `Proyecto_Final_Borrador_original.docx` | "Es la copia de seguridad del borrador original, antes de editar." |
 | `analisis/figuras.py` | "Genera el diagrama de flujo, el plano AS-IS y el gráfico de comparación desde los datos del proyecto." |
 | `analisis/actualizar_word.py` | "Regenera el Word sin tocar la portada ni los títulos, para que el informe se pueda actualizar cuando lleguen los datos reales." |
@@ -121,16 +123,17 @@ Qué decir de cada archivo, en lenguaje simple.
 *¿Por qué el pago es el nodo más cercano y no una caja fija?*
 > "Porque el local tiene dos cajas y el cliente elige la que le queda a mano. Es
 > un supuesto, no una observación. En el plano corregido la mayoría paga en P1W
-> (72,1%) o P1 (26,7%), y P2 se usa poco (1,2%) porque el pasillo derecho está
+> (70,3%) o P1 (28,5%), y P2 se usa poco (1,2%) porque el pasillo derecho está
 > bloqueado por la caja C2. Está declarado en el informe y en
 > `docs/decisiones.md`."
 
 *¿Qué pasa si dos categorías quedan en el mismo estante?*
-> "Se permite, porque en el local real pasa: L2 tiene bebidas, cigarrillos y
-> snacks. El cliente visita ese estante una sola vez y cubre todas las
-> categorías pendientes que tenga. El tiempo sí suma 12 s por cada categoría,
-> porque buscar tres productos demora más que buscar uno. Lo que el programa
-> rechaza es una lista vacía o una categoría repetida dentro del mismo estante."
+> "Se permite, porque en el local real pasa: L5 tiene bebidas y cigarrillos; I4
+> tiene golosinas y abarrotes. El cliente visita ese estante una sola vez y
+> cubre todas las categorías pendientes que tenga. El tiempo sí suma 12 s por
+> cada categoría, porque buscar dos productos demora más que buscar uno. Lo que
+> el programa rechaza es una lista vacía o una categoría repetida dentro del
+> mismo estante."
 
 *¿Por qué las tres distancias (compra, salida y total)?*
 > "Porque significan cosas distintas. La compra es lo que se puede reducir
@@ -139,22 +142,22 @@ Qué decir de cada archivo, en lenguaje simple.
 > total, no se vería de dónde viene la mejora."
 
 *¿Por qué la mejora en tiempo es menor que la de distancia?*
-> "Porque el tiempo no es solo caminar. En el AS-IS, de 45,79 s por compra,
-> 21,42 s son recorrido y 24,37 s son el tiempo fijo de buscar y tomar los
-> productos (≈2,03 categorías × 12 s). Si la distancia baja 12,2%, el tiempo baja
-> 5,7%. Para bajar el tiempo de verdad hay que reducir también el tiempo de
+> "Porque el tiempo no es solo caminar. En el AS-IS, de 44,67 s por compra,
+> 20,30 s son recorrido y 24,37 s son el tiempo fijo de buscar y tomar los
+> productos (≈2,03 categorías × 12 s). Si la distancia baja 7,3%, el tiempo baja
+> 3,3%. Para bajar el tiempo de verdad hay que reducir también el tiempo de
 > búsqueda."
 
 *¿Cuál es la mejor alternativa?*
-> "Con los datos actuales, la TO-BE A: 18,81 m y 43,18 s contra 21,42 m y
-> 45,79 s del AS-IS, un 12,2% menos de distancia y un 5,7% menos de tiempo. La
-> TO-BE B también mejora, pero menos: 20,19 m y 44,56 s (5,7% y 2,7%)."
+> "Con los datos actuales, la TO-BE A: 18,81 m y 43,18 s contra 20,30 m y
+> 44,67 s del AS-IS, un 7,3% menos de distancia y un 3,3% menos de tiempo. La
+> TO-BE B casi no mejora: 20,19 m y 44,56 s (0,5% y 0,2%)."
 
 *¿Cómo sabes que la mejora es por la distribución y no por el azar?*
 > "Porque los tres escenarios usan el mismo plano, las mismas canastas y las
 > mismas semillas. La única variable que cambia es el archivo de distribución.
-> Además, la diferencia entre AS-IS y TO-BE A (2,61 m) es más de tres veces la
-> desviación estándar entre réplicas (0,76 m en el AS-IS)."
+> Además, la diferencia entre AS-IS y TO-BE A (1,49 m) es más del doble de la
+> desviación estándar entre réplicas (0,71 m en el AS-IS)."
 
 *¿Por qué no hay varios clientes caminando a la vez?*
 > "Porque el modelo simula compras independientes: no representa congestión ni
@@ -173,19 +176,20 @@ Qué decir de cada archivo, en lenguaje simple.
 > tabla. Con semilla, cualquiera repite los mismos números."
 
 *¿Estos números ya son los resultados del proyecto?*
-> "No del todo. La distribución AS-IS ya es la real en 23 de los 26 estantes y la
-> rotación de 30 días también es real. Pero las canastas se calibraron con esa
-> rotación porque no hay ventas por ticket, y la velocidad, el tiempo por
-> categoría y las dos propuestas TO-BE siguen siendo supuestos. Sirven para
-> verificar el método y comparar las alternativas; los resultados definitivos
-> salen cuando se carguen las ventas por ticket y se midan los tiempos."
+> "No del todo. La distribución AS-IS ya es la real en 25 de los 26 estantes,
+> la rotación de 30 días es real y el autor indicó que las canastas se asuman
+> como reales. Pero se calibraron con esa rotación porque el sistema no entrega
+> el detalle por ticket, y la velocidad, el tiempo por categoría y las dos
+> propuestas TO-BE siguen siendo supuestos. Sirven para verificar el método y
+> comparar las alternativas; los resultados definitivos salen cuando se midan
+> los tiempos y se validen los recorridos en el local."
 
 *¿Por qué hay estantes que nunca se visitan?*
 > "Porque el modelo no distingue productos dentro de una categoría. Si Abarrotes
-> está en 10 estantes, el cliente va al más cercano y no recorre los otros
-> nueve. Es una limitación declarada: para usar todos los estantes haría falta
-> saber qué producto específico busca y en qué estante está. La distribución
-> real se conserva igual porque es la del local."
+> está en 11 estantes, el cliente va al más cercano y no recorre los otros diez.
+> Es una limitación declarada: para usar todos los estantes haría falta saber
+> qué producto específico busca y en qué estante está. La distribución real se
+> conserva igual porque es la del local."
 
 ---
 
@@ -195,8 +199,9 @@ Qué decir de cada archivo, en lenguaje simple.
 > "Porque el promedio mezcla compras distintas y es difícil de interpretar. En
 > el modo simple se elige una canasta de ejemplo y se calcula **la misma
 > canasta** en AS-IS y en TO-BE A. Así la diferencia de metros y segundos se
-> debe solo a la ubicación. Las canastas de ejemplo son DATOS DE PRUEBA, no
-> ventas observadas. Los promedios de 30 réplicas siguen en el modo técnico."
+> debe solo a la ubicación. Las canastas de ejemplo son compras típicas
+> asumidas por el autor, no el detalle de un ticket observado. Los promedios de
+> 30 réplicas siguen en el modo técnico."
 
 *¿Por qué se puede editar dentro del 3D y no solo en una lista?*
 > "Porque el usuario pidió una interacción tipo juego y porque la decisión es
@@ -219,11 +224,12 @@ Qué decir de cada archivo, en lenguaje simple.
 > lugar."
 
 *¿Qué es el techo de plástico amarillo y cómo lo modelaste?*
-> "Es el techo que está entre I4 e I5A. No es apto para productos que necesitan
-> frío. El plano marca esos dos estantes con `techo_plastico` y el editor
-> rechaza llevar fríos allí. La extensión exacta del techo es un SUPUESTO:
-> falta confirmarla con el autor. No afecta la simulación, solo la validación
-> del editor."
+> "Es el techo que está entre I4 e I5A. El autor indicó que mide casi la
+> distancia entre esos dos estantes, así que se dibuja como una lámina
+> semitransparente de 1,60 × 1,40 m a 2,0 m de alto, declarada como SUPUESTO de
+> medida. No es apto para productos que necesitan frío. El plano marca esos dos
+> estantes con `techo_plastico` y el editor rechaza llevar fríos allí. No afecta
+> la simulación, solo la validación del editor."
 
 *¿Por qué T2 es un mueble mixto?*
 > "Porque hoy guarda lácteos y congelados, así que se marcó como refrigerado.
@@ -269,19 +275,53 @@ se usan en el informe.
 |---|---|
 | Plano 6 × 13,1 m en L | Aproximado, desde el croquis actualizado |
 | Categorías | 11 comerciales + `pan` como punto de venta (catálogo real) |
-| Distribución AS-IS | Real en 23 estantes; L4, L5 y R5 libres |
+| Distribución AS-IS | Real en 25 estantes (incluidos L1, L2, L4 y L5); solo R5 libre |
 | Tipos de mueble del editor | SUPUESTO: CARNES refrigerado, HELADOS congelador, T2 mixto, I4/I5A bajo techo de plástico |
+| Techo de plástico amarillo | Aproximado: 1,60 × 1,40 m (SUPUESTO) |
 | Rotación de 30 días | Real (378 productos, 6.176 unidades) |
 | Distribuciones TO-BE | Propuestas de prueba (A y B) |
-| Canastas | 45 canastas calibradas con la rotación (SUPUESTO) |
+| Canastas | 45 canastas asumidas reales por el autor; calibradas con la rotación y origen declarado |
 | Velocidad 1,0 m/s | Supuesto |
 | Tiempo 12 s por categoría | Supuesto |
 | Recorridos reales de validación | Pendientes (10 a 15) |
 
 **Pregunta probable:** *¿Qué falta para que el trabajo esté completo?*
-> "Cargar las ventas **por ticket**, completar las categorías de L4, L5 y R5,
-> medir la velocidad y el tiempo por categoría, y medir 10 a 15 recorridos para
-> validar. La rotación y la distribución AS-IS ya están levantadas. El código ya
-> está preparado: se cambian los archivos de `data/` y se vuelve a correr
-> `npm run comparar`. La lista completa está en
-> `docs/informe/_pendientes.md`."
+> "Confirmar el contenido de R5 y el tipo real de T2, confirmar con cinta la
+> medida del techo de plástico, medir la velocidad y el tiempo por categoría, y
+> medir 10 a 15 recorridos para validar. La rotación, las canastas asumidas y la
+> distribución AS-IS ya están cargadas. El código ya está preparado: se cambian
+> los archivos de `data/` y se vuelve a correr `npm run comparar`. La lista
+> completa está en `docs/informe/_pendientes.md`."
+
+---
+
+## Datos confirmados de la etapa 22
+
+*¿Qué cambió con L1, L2, L4 y L5?*
+> "El autor confirmó que L1 guarda abarrotes (cereales en caja o bolsa), L2
+> enlatados, sopas, cremas y bebidas en sachet o polvo, L4 snacks y L5 bebidas y
+> cigarrillos. Solo R5 queda libre. Al cargarlos, el AS-IS baja de 21,42 a
+> 20,30 m y la mejora de TO-BE A baja de 12,2% a 7,3%: el local actual ya tenía
+> parte de lo que la propuesta buscaba."
+
+*¿Por qué L2 no lleva la categoría bebidas?*
+> "Porque las bebidas en sachet o polvo son abarrotes en el catálogo del
+> negocio. La categoría `bebidas` del modelo agrupa las líquidas embotelladas.
+> Si se agregara `bebidas` a L2, el cliente iría allí por gaseosas que en
+> realidad están en T1, I2 o L5."
+
+*¿Por qué las ventas por ticket se toman como reales?*
+> "El autor indicó que las compras por ticket son variables y que se asuman
+> como reales. Las 45 canastas se calibraron con la rotación de 30 días porque
+> el sistema no entrega el detalle por ticket; el archivo y el informe declaran
+> ese origen para que cualquiera sepa de dónde salen."
+
+*¿Por qué TO-BE B casi no mejora?*
+> "Porque al agrupar por afinidad deja abarrotes en L3, más lejos que I4 en el
+> AS-IS, y no compensa ese alejamiento. Es un resultado válido: muestra que la
+> afinidad sola no basta cuando la categoría dominante se aleja."
+
+*¿Cómo se midió el techo de plástico?*
+> "El autor indicó que mide casi la distancia entre I4 e I5A. Se tomó 1,60 ×
+> 1,40 m centrado entre ambos, a 2,0 m de alto. Es un SUPUESTO de medida, no una
+> medición con cinta; se dibuja para que la restricción se vea en el 3D."

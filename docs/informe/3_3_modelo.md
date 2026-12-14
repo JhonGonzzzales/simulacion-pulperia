@@ -58,7 +58,7 @@ La distribución se guarda como **estante → lista de categorías** en
 {
   "escenario": "AS-IS: distribución real",
   "estantes": {
-    "L2": ["bebidas", "cigarrillos", "snacks"],
+    "L5": ["bebidas", "cigarrillos"],
     "T2": ["lacteos", "congelados"],
     "R3": ["limpieza", "cuidado_personal"]
   }
@@ -67,8 +67,8 @@ La distribución se guarda como **estante → lista de categorías** en
 
 Esto refleja dos cosas del local real:
 
-- Un estante puede tener **varias categorías** (L2, T2, R3, R4…).
-- Una categoría puede ocupar **varios estantes** (abarrotes está en 10).
+- Un estante puede tener **varias categorías** (L5, I4, T2, R3, R4…).
+- Una categoría puede ocupar **varios estantes** (abarrotes está en 11).
 
 La función `crearEscenario` cruza el plano con la distribución y devuelve:
 
@@ -88,14 +88,14 @@ En cada réplica se eligen al azar tantas canastas como ventas tenga el archivo,
 con reposición (una venta puede salir más de una vez). Así se generan "días"
 distintos a partir de la misma información.
 
-Como el sistema de ventas no entrega el detalle por ticket, no se pueden
-reconstruir las canastas reales. `data/canastas.csv` contiene **45 canastas**
-marcadas como **SUPUESTO**: se conservó el tamaño de las canastas anteriores
-(13 de una categoría, 23 de dos y 9 de tres) y cada categoría se sorteó con
-probabilidad proporcional a sus unidades vendidas en 30 días. La semilla es
-20261212 y el script que las genera es `analisis/canastas_rotacion.py`. Esto
-hace que el modelo pese las categorías como se venden, pero **no afirma** que
-esas hayan sido las compras reales.
+Por indicación del autor, las canastas se **asumen como reales**. El sistema de
+ventas no entrega el detalle por ticket, así que `data/canastas.csv` contiene
+**45 canastas** calibradas con la rotación de 30 días: se conservó el tamaño de
+las canastas anteriores (13 de una categoría, 23 de dos y 9 de tres) y cada
+categoría se sorteó con probabilidad proporcional a sus unidades vendidas. La
+semilla es 20261212 y el script que las genera es
+`analisis/canastas_rotacion.py`. El archivo declara ese origen; cuando exista el
+detalle de tickets se puede reemplazar sin cambiar el código.
 
 ## Regla de recorrido
 
@@ -117,7 +117,7 @@ con tres categorías pendientes se visita una sola vez, pero cuenta como tres
 búsquedas en el tiempo.
 
 Esta regla no distingue productos dentro de una categoría: si Abarrotes está en
-10 estantes, el cliente va al más cercano y no recorre los otros nueve. Es una
+11 estantes, el cliente va al más cercano y no recorre los otros diez. Es una
 simplificación declarada; para distinguir productos haría falta cargar el
 detalle de cada venta y la ubicación de cada producto.
 
@@ -168,12 +168,12 @@ personas que corran el programa obtienen exactamente la misma tabla.
 | Estantes o islas | 26 | Aproximado (croquis actualizado) |
 | Nodos del grafo | 45 | Aproximado (croquis actualizado) |
 | Categorías modeladas | 11 comerciales + `pan` para el recorrido | Real (catálogo del negocio) |
-| Distribución AS-IS | 23 estantes con categoría; L4, L5 y R5 libres | Real en los estantes confirmados |
+| Distribución AS-IS | 25 estantes con categoría; solo R5 libre | Real en los estantes confirmados |
 | Velocidad de caminata | 1,0 m/s | Supuesto |
 | Tiempo por categoría | 12 s | Supuesto |
 | Número de réplicas | 30 | Decisión de diseño |
 | Compras por réplica | 45 (igual al número de canastas del archivo) | Decisión de diseño |
-| Canastas | 45 canastas calibradas con la rotación real | Supuesto |
+| Canastas | 45 canastas calibradas con la rotación de 30 días | Asumidas reales por el autor; origen declarado |
 
 Los parámetros de tiempo se cambian en `src/sim/config.js`; la geometría en
 `data/plano_asis.json`; la distribución en `data/asignacion_*.json`. La lógica
@@ -215,8 +215,7 @@ Los resultados que produce este modelo se presentan en el capítulo 4.
 
 ![Plano AS-IS con la distribución real](../evidencias/etapa13_plano_asis.png)
 
-*Figura 2. Plano AS-IS corregido (6 × 13,1 m en L) con la distribución real confirmada. L4, L5 y R5 quedan libres porque el autor no indicó su contenido.*
+*Figura 2. Plano AS-IS corregido (6 × 13,1 m en L) con la distribución real confirmada. Solo R5 queda libre porque el autor no indicó su contenido.*
 
 [PENDIENTE: actualizar la tabla de parámetros cuando se midan los valores reales
-del local, se complete el contenido de L4, L5 y R5 y se carguen las ventas por
-ticket.]
+del local y se complete el contenido de R5.]

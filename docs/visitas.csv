@@ -1,7 +1,7 @@
 escenario,estante,categorias,veces,porcentaje
 AS-IS,PAN,pan,1189,88.0741
 AS-IS,I4,golosinas;abarrotes,610,45.1852
-AS-IS,L2,bebidas;cigarrillos;snacks,273,20.2222
+AS-IS,L5,bebidas;cigarrillos,273,20.2222
 AS-IS,I5B,limpieza,252,18.6667
 AS-IS,R3,limpieza;cuidado_personal,105,7.7778
 AS-IS,GALLETAS,golosinas,91,6.7407
@@ -13,6 +13,7 @@ AS-IS,R4,limpieza;cuidado_personal,25,1.8519
 AS-IS,ELECTRO,hogar,16,1.1852
 AS-IS,T1,bebidas,0,0.0000
 AS-IS,L1,abarrotes,0,0.0000
+AS-IS,L2,abarrotes,0,0.0000
 AS-IS,L3,snacks;golosinas,0,0.0000
 AS-IS,R1,abarrotes,0,0.0000
 AS-IS,R2,abarrotes,0,0.0000
@@ -21,6 +22,7 @@ AS-IS,I1B,abarrotes,0,0.0000
 AS-IS,I2,bebidas;abarrotes,0,0.0000
 AS-IS,I3,abarrotes,0,0.0000
 AS-IS,I5A,abarrotes,0,0.0000
+AS-IS,L4,snacks,0,0.0000
 AS-IS,CARNES,congelados,0,0.0000
 TO-BE A,PAN,pan,1189,88.0741
 TO-BE A,L5,abarrotes,610,45.1852
@@ -40,7 +42,7 @@ TO-BE A,I5A,abarrotes,0,0.0000
 TO-BE A,I3,abarrotes,0,0.0000
 TO-BE A,R4,abarrotes;limpieza;cuidado_personal,0,0.0000
 TO-BE A,L1,abarrotes,0,0.0000
-TO-BE A,L2,bebidas;golosinas;snacks,0,0.0000
+TO-BE A,L2,abarrotes;bebidas;golosinas;snacks,0,0.0000
 TO-BE A,CARNES,congelados,0,0.0000
 TO-BE B,PAN,pan,1189,88.0741
 TO-BE B,L3,abarrotes,610,45.1852
@@ -66,3 +68,4 @@ TO-BE B,I2,abarrotes,0,0.0000
 TO-BE B,R3,abarrotes,0,0.0000
 TO-BE B,I1B,abarrotes,0,0.0000
 TO-BE B,R2,abarrotes,0,0.0000
+TO-BE B,R1,abarrotes,0,0.0000

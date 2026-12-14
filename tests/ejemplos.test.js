@@ -31,21 +31,8 @@ function casiIgual(obtenido, esperado) {
   );
 }
 
-test('ejemplo pan + abarrotes + bebidas: 26.12 m en AS-IS y 20.80 m en TO-BE A', () => {
-  const canasta = ['pan', 'abarrotes', 'bebidas'];
-  const a = calcularRuta(canasta, asis, grafo);
-  const b = calcularRuta(canasta, toba, grafo);
-
-  casiIgual(a.distanciaTotal, 26.12);
-  casiIgual(a.tiempo, 62.12);
-  casiIgual(b.distanciaTotal, 20.8);
-  casiIgual(b.tiempo, 56.8);
-  casiIgual(a.distanciaTotal - b.distanciaTotal, 5.32);
-  casiIgual(a.tiempo - b.tiempo, 5.32);
-});
-
-test('ejemplo abarrotes + cuidado personal + pan: 29.92 m en AS-IS y 23.40 m en TO-BE A', () => {
-  const canasta = ['abarrotes', 'cuidado_personal', 'pan'];
+test('ejemplo despensa, aseo y pan: 29.92 m en AS-IS y 23.40 m en TO-BE A', () => {
+  const canasta = ['pan', 'abarrotes', 'cuidado_personal'];
   const a = calcularRuta(canasta, asis, grafo);
   const b = calcularRuta(canasta, toba, grafo);
 
@@ -55,4 +42,17 @@ test('ejemplo abarrotes + cuidado personal + pan: 29.92 m en AS-IS y 23.40 m en 
   casiIgual(b.tiempo, 59.4);
   casiIgual(a.distanciaTotal - b.distanciaTotal, 6.52);
   casiIgual(a.tiempo - b.tiempo, 6.52);
+});
+
+test('ejemplo despensa, limpieza y aseo: 31.68 m en AS-IS y 23.07 m en TO-BE A', () => {
+  const canasta = ['abarrotes', 'limpieza', 'cuidado_personal'];
+  const a = calcularRuta(canasta, asis, grafo);
+  const b = calcularRuta(canasta, toba, grafo);
+
+  casiIgual(a.distanciaTotal, 31.68);
+  casiIgual(a.tiempo, 67.68);
+  casiIgual(b.distanciaTotal, 23.07);
+  casiIgual(b.tiempo, 59.07);
+  casiIgual(a.distanciaTotal - b.distanciaTotal, 8.61);
+  casiIgual(a.tiempo - b.tiempo, 8.61);
 });

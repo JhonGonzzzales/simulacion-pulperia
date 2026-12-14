@@ -3,31 +3,33 @@
 ## 5.1. Conclusiones
 
 1. El modelo representa la distribución real confirmada de las 11 categorías
-   comerciales (más el pan como punto de venta) en 23 de los 26 estantes y
+   comerciales (más el pan como punto de venta) en 25 de los 26 estantes y
    calcula el recorrido por los pasillos con Dijkstra, no con una distancia en
    línea recta.
-2. Con la AS-IS real, las canastas calibradas con la rotación de 30 días y los
-   tiempos supuestos, la compra promedio recorre **21,42 m** y dura **45,79 s**.
-3. La TO-BE A reduce la distancia a **18,81 m (12,2%)** y el tiempo a
-   **43,18 s (5,7%)**. La TO-BE B también mejora, pero menos: **20,19 m** y
-   **44,56 s (5,7% y 2,7%)**.
+2. Con la AS-IS real, las canastas asumidas como reales por el autor y los
+   tiempos supuestos, la compra promedio recorre **20,30 m** y dura **44,67 s**.
+3. La TO-BE A reduce la distancia a **18,81 m (7,3%)** y el tiempo a
+   **43,18 s (3,3%)**. La TO-BE B casi no mejora: **20,19 m** y **44,56 s
+   (0,5% y 0,2%)**.
 4. La mejora en tiempo es menor que la de distancia porque el tiempo fijo de
    búsqueda y toma de productos pesa más que el recorrido. Reubicar categorías
    no elimina ese tiempo.
 5. El modelo es una herramienta de comparación, no una medición definitiva: la
-   AS-IS es real en los estantes confirmados, pero las canastas, la velocidad,
-   el tiempo por categoría y las propuestas TO-BE todavía son supuestos.
+   AS-IS es real en los estantes confirmados y las canastas se asumen reales por
+   indicación del autor, pero la velocidad, el tiempo por categoría y las
+   propuestas TO-BE todavía son supuestos.
 6. La regla de “estante más cercano” deja varios estantes sin visitar porque no
    distingue productos dentro de una categoría. Es una limitación declarada que
    debe considerarse al leer las visitas.
-7. La conclusión se mantiene al quitar el pan de las canastas: A mejora 13,6% y
-   B 6,6% en distancia. El resultado no depende de una sola categoría.
+7. La conclusión se mantiene al quitar el pan de las canastas: A mejora 8,5% y
+   B 1,0% en distancia. El resultado no depende de una sola categoría.
 
 ## 5.2. Recomendaciones
 
-1. Cargar las ventas por ticket para reemplazar las canastas calibradas y
-   recalcular la afinidad real.
-2. Completar el levantamiento de L4, L5 y R5 y medir el local con cinta métrica.
+1. Reemplazar las canastas por el detalle de ventas por ticket cuando el sistema
+   lo entregue y recalcular la afinidad real.
+2. Completar el levantamiento de R5 y del tipo real de T2, confirmar la medida
+   del techo de plástico amarillo y medir el local con cinta métrica.
 3. Medir la velocidad de caminata y el tiempo de tomar un producto con
    cronómetro, en varias horas del día.
 4. Validar el modelo con 10 a 15 recorridos observados y reportar el error
@@ -43,5 +45,5 @@
 
 En resumen, el simulador ya permite comparar distribuciones con un método
 reproducible y muestra que acercar las categorías frecuentes reduce el
-recorrido. La decisión final debe esperar las ventas reales, los tiempos medidos
-y la validación en el local.
+recorrido. La decisión final debe esperar los tiempos medidos y la validación en
+el local.

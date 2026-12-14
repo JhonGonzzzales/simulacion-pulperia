@@ -10,8 +10,8 @@ es un recordatorio de lo que falta medir o confirmar.
 | 1 | Largo y ancho del local (metros) | 2.1, 1.3, 3.3 | Falta: hoy hay un croquis actualizado de 6 × 13,1 m en L, sin cinta |
 | 2 | Ubicación exacta de la puerta y de las cajas | 2.1, 3.3 | Falta: el plano es aproximado |
 | 3 | Lista definitiva de categorías | 1.3, 3.1 | **Hecho:** 11 categorías comerciales + pan como punto de venta |
-| 4 | Posición actual de cada categoría (croquis) | 3.1, 3.3 | **Parcial:** 23 estantes confirmados; faltan L4, L5 y R5. Confirmar T2 y mascotas |
-| 5 | Ventas reales (categorías por venta) | 3.1, 4 | **Parcial:** rotación real de 30 días; falta el detalle por ticket |
+| 4 | Posición actual de cada categoría (croquis) | 3.1, 3.3 | **Parcial:** 25 estantes confirmados (incluidos L1, L2, L4 y L5); falta R5. Confirmar T2 y mascotas |
+| 5 | Ventas reales (categorías por venta) | 3.1, 4 | **Asumidas reales** por el autor: 45 canastas calibradas con la rotación de 30 días; si el sistema entrega tickets, reemplazar |
 | 6 | Ventas por día y clientes por hora | 1.1, 2.1 | Falta |
 | 7 | Velocidad de caminata medida con cronómetro | 3.3 | Falta: hoy es supuesto (1.0 m/s) |
 | 8 | Tiempo de tomar un producto (cronómetro) | 3.3 | Falta: hoy es supuesto (12 s) |
@@ -21,14 +21,14 @@ es un recordatorio de lo que falta medir o confirmar.
 | 12 | Diagrama de flujo definitivo | 2.2 | **Hecho:** Figura 1 del Word; reemplazar si la carrera exige otro formato |
 | 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | **Hecho:** Figura A1 del Word y capturas de las etapas 17 y 21 |
 | 14 | Tipo real de cada mueble (refrigerado, congelador, góndola) | 3.1, 3.2 | Falta: hoy son SUPUESTOS; confirmar sobre todo T2 |
-| 15 | Extensión exacta del techo de plástico amarillo entre I4 e I5A | 3.1, 3.2 | Falta: hoy se marca como restricción para fríos, sin medidas |
+| 15 | Extensión exacta del techo de plástico amarillo entre I4 e I5A | 3.1, 3.2 | **Aproximado:** 1,60 × 1,40 m (SUPUESTO), según la indicación del autor; confirmar con cinta |
 
 ## Secciones escritas con datos pendientes
 
 | Sección | Qué falta |
 |---|---|
 | 3.4 Verificación y validación | La sección está escrita con la verificación interna; falta la tabla de 10 a 15 recorridos observados |
-| 4. Resultados y propuesta | Está escrita con AS-IS real y rotación de 30 días; faltan tickets, tiempos medidos e intervalo de confianza |
+| 4. Resultados y propuesta | Está escrita con AS-IS real y canastas asumidas reales; faltan tiempos medidos e intervalo de confianza |
 | 5. Conclusiones y recomendaciones | Está escrita como conclusión preliminar; debe revisarse cuando cambien los resultados |
 | Anexos | Faltan fotografías del local y una captura actualizada del simulador |
 
@@ -45,8 +45,8 @@ es un recordatorio de lo que falta medir o confirmar.
 | 3.1 | `3_1_datos.md` | Actualizada a 11 categorías + pan, plano en L y rotación real de 30 días |
 | 3.2 | `3_2_herramientas.md` | **Reemplaza la versión SimPy del Word** |
 | 3.3 | `3_3_modelo.md` | Reescrita con 45 nodos, 28 pasillos, distribución multestante y pan separado |
-| 3.4 | `3_4_validacion.md` y Word | 41 pruebas y validación geométrica; validación externa pendiente |
-| 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real, rotación real y canastas calibradas** |
+| 3.4 | `3_4_validacion.md` y Word | 53 pruebas y validación geométrica; validación externa pendiente |
+| 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real (25 estantes) y canastas asumidas reales** |
 | 5.1–5.2 | `5_conclusiones.md` y Word | Conclusiones y recomendaciones preliminares |
 | Referencias | `referencias.md` y Word | Fuentes verificables; falta ajustar al formato de la carrera |
 | Anexos | `anexos.md` y Word | Datos, figuras y pendiente de fotografías del local |
@@ -187,7 +187,8 @@ resultados**. Las capturas de la interfaz se guardan en `docs/evidencias/`.
 La aplicación abre en **modo simple**: compara una **misma canasta de ejemplo**
 en AS-IS y TO-BE A, muestra el ahorro y deja las métricas técnicas en un segundo
 plano. El botón **Modo simple / Modo técnico** cambia entre las dos vistas. Las
-canastas de ejemplo son **DATOS DE PRUEBA** (no ventas observadas).
+canastas de ejemplo son compras típicas asumidas por el autor (no el detalle de
+un ticket observado).
 
 La edición ahora ocurre **dentro del plano 3D**: se toca un estante, se elige
 una categoría y se toca el destino. Los destinos válidos se pintan en verde y
@@ -207,5 +208,30 @@ Estas reglas no cambian la simulación ni los resultados. Las capturas están en
 Pendiente de confirmar con el autor:
 
 - Tipo real de cada mueble (sobre todo T2: ¿refrigerado, mixto o góndola?).
-- Extensión exacta del techo de plástico amarillo entre I4 e I5A.
+- Extensión exacta del techo de plástico amarillo entre I4 e I5A (hoy se usa
+  una medida aproximada de 1,60 × 1,40 m).
 - Si `lacteos` necesita frío en todos los casos o solo en algunos productos.
+
+## Actualización de la etapa 22 (datos confirmados del local)
+
+El autor confirmó el contenido de L1, L2, L4 y L5:
+
+- **L1:** abarrotes (cereales en caja o bolsa).
+- **L2:** enlatados, sopas, cremas y bebidas en sachet o polvo, contados como
+  `abarrotes`.
+- **L4:** snacks.
+- **L5:** bebidas y cigarrillos.
+
+Solo **R5** queda libre. También indicó que el techo de plástico amarillo mide
+casi la distancia entre I4 e I5A; se dibuja como una lámina aproximada de
+1,60 × 1,40 m (`SUPUESTO`) y se mantiene la regla que rechaza fríos allí.
+
+Las canastas se **asumen como reales** por indicación del autor. Se recalcularon
+los resultados (AS-IS 20,30 m / 44,67 s; TO-BE A 18,81 m / 43,18 s, −7,3% /
+−3,3%; TO-BE B 20,19 m / 44,56 s, −0,5% / −0,2%) y se actualizaron README,
+informe y Word. Las capturas nuevas están en
+`docs/evidencias/etapa22_modo_simple.png`,
+`docs/evidencias/etapa22_tobe_a.png` y
+`docs/evidencias/etapa22_edicion_3d.png`. Sigue pendiente confirmar T2, R5, la
+medida del techo con cinta, la velocidad y el tiempo por categoría, y los
+recorridos observados.

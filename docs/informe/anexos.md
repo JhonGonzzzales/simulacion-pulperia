@@ -19,9 +19,9 @@ productos, no ventas; por eso no se usaron como frecuencia de compra.
 | Cigarrillos | 3 |
 | Mascotas | 2 |
 
-La distribución AS-IS completa está en la sección 3.1. Las canastas de prueba y
-los resultados por réplica están en `data/canastas.csv`, `docs/resultados.csv`,
-`docs/visitas.csv` y `docs/pagos.csv`.
+La distribución AS-IS completa está en la sección 3.1. Las canastas asumidas
+como reales y los resultados por réplica están en `data/canastas.csv`,
+`docs/resultados.csv`, `docs/visitas.csv` y `docs/pagos.csv`.
 
 ## Anexo B. Capturas del modelo en el software
 

@@ -1,7 +1,7 @@
-# SUPUESTO - CANASTAS CALIBRADAS CON ROTACION REAL, NO SON VENTAS POR TICKET
-# 45 canastas de prueba; la frecuencia de cada categoria sigue sus
-# unidades vendidas en 30 dias (docs/rotacion_categoria.csv).
-# No hay detalle por ticket: no se conoce que se compro junto.
+# CANASTAS DE TRABAJO - EL AUTOR LAS ASUME COMO REALES (diciembre 2026)
+# 45 canastas; la frecuencia de cada categoria sigue sus unidades vendidas
+# en 30 dias (docs/rotacion_categoria.csv). El sistema no entrega el detalle
+# por ticket, asi que se declara ese origen.
 # Una fila por categoria de cada canasta. Las lineas con # se ignoran.
 venta_id,categoria
 1,limpieza

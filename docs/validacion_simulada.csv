@@ -5,11 +5,11 @@ recorrido,canasta,paradas,distancia_simulada_m,distancia_observada_simulada_m,ti
 1,"limpieza + pan + snacks",3,21.25,21.89,57.25,59.54,-2.91
 2,"congelados + hogar + pan",3,21.94,21.28,57.94,56.78,3.09
 3,"cigarrillos + mascotas + pan",3,34.18,35.89,70.18,68.07,-4.76
-4,"bebidas + pan",2,24.22,23.98,48.22,49.67,1.01
-5,"abarrotes + bebidas + pan",3,26.12,26.64,62.12,62.74,-1.96
+4,"bebidas + pan",2,16.46,16.30,40.46,41.67,1.01
+5,"abarrotes + bebidas + pan",3,20.80,21.22,56.80,57.37,-1.96
 6,"abarrotes",1,20.12,19.32,32.12,33.73,4.17
 7,"abarrotes + pan",2,20.80,21.63,44.80,44.35,-3.85
-8,"abarrotes + bebidas + pan",3,26.12,26.38,62.12,63.36,-0.99
+8,"abarrotes + bebidas + pan",3,20.80,21.01,56.80,57.94,-0.99
 9,"limpieza + pan",2,20.81,20.39,44.81,44.81,2.04
 10,"abarrotes + pan",2,20.80,22.05,44.80,43.01,-5.66
 11,"cuidado_personal + pan",2,25.63,25.63,49.63,51.12,0.00

@@ -1,7 +1,7 @@
 {
-  "_nota": "DATOS DE PRUEBA: propuesta TO-BE A sobre el plano corregido, todavia no validada con ventas por ticket. Criterio: acercar a la entrada los estantes de las categorias con mas rotacion en unidades (pan, abarrotes, bebidas, congelados, golosinas y snacks) y dejar las de menor rotacion al fondo. Se conserva el numero de estantes por categoria del AS-IS (abarrotes 10, bebidas 3, congelados 3, golosinas 3, snacks 3, limpieza 3, cuidado personal 2 y las demas 1), para que la comparacion mida solo la ubicacion. No se usan los muebles especiales para otra cosa: CARNES y HELADOS siguen siendo congelados, ELECTRO sigue siendo hogar, GALLETAS golosinas, SNACKS snacks y PAN pan.",
+  "_nota": "DATOS DE PRUEBA: propuesta TO-BE A sobre el plano corregido, todavia no validada con ventas por ticket. Criterio: acercar a la entrada los estantes de las categorias con mas rotacion en unidades (pan, abarrotes, bebidas, congelados, golosinas y snacks) y dejar las de menor rotacion al fondo. Se conserva el numero de estantes por categoria del AS-IS (abarrotes 11, bebidas 3, congelados 3, golosinas 3, snacks 3, limpieza 3, cuidado personal 2 y las demas 1), para que la comparacion mida solo la ubicacion. No se usan los muebles especiales para otra cosa: CARNES y HELADOS siguen siendo congelados, ELECTRO sigue siendo hogar, GALLETAS golosinas, SNACKS snacks y PAN pan.",
   "escenario": "TO-BE A: rotacion (frecuentes cerca)",
-  "criterio": "El pan queda en PAN (1.43 m), su punto fijo de la entrada. Abarrotes ocupa las gondolas genericas mas cercanas (L5, L4, I4, L3, I5B, R5, I5A, I3, R4, L1). Bebidas, golosinas y snacks se comparten en las gondolas cercanas y en sus muebles del vestibulo. Limpieza y cuidado personal quedan en la columna derecha. Las categorias de menor rotacion (cigarrillos, mascotas, lacteos) quedan al fondo.",
+  "criterio": "El pan queda en PAN (1.43 m), su punto fijo de la entrada. Abarrotes ocupa las gondolas genericas mas cercanas (L2, L5, L4, I4, L3, I5B, R5, I5A, I3, R4, L1). Bebidas, golosinas y snacks se comparten en las gondolas cercanas y en sus muebles del vestibulo. Limpieza y cuidado personal quedan en la columna derecha. Las categorias de menor rotacion (cigarrillos, mascotas, lacteos) quedan al fondo.",
   "estantes": {
     "PAN": ["pan"],
     "GALLETAS": ["golosinas"],
@@ -17,7 +17,7 @@
     "I3": ["abarrotes"],
     "R4": ["abarrotes", "limpieza", "cuidado_personal"],
     "L1": ["abarrotes"],
-    "L2": ["bebidas", "golosinas", "snacks"],
+    "L2": ["abarrotes", "bebidas", "golosinas", "snacks"],
     "T1": ["cigarrillos"],
     "T2": ["lacteos", "congelados"],
     "CARNES": ["congelados"],

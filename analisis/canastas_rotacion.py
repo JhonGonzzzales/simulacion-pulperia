@@ -1,10 +1,10 @@
 """Genera canastas de compra calibradas con la rotacion real de 30 dias.
 
-No hay ventas por ticket, asi que NO se pueden reconstruir las canastas reales.
-Este script construye 45 canastas de prueba cuya frecuencia por categoria sigue
-la participacion real en unidades de `docs/rotacion_categoria.csv`. Es un
-SUPUESTO declarado: sirve para que el simulador pese las categorias como se
-venden, no para afirmar que esas fueron las compras reales.
+El autor indico que las ventas por ticket son variables y que se asuman como
+reales. El sistema no entrega el detalle por ticket, asi que este script
+construye 45 canastas cuya frecuencia por categoria sigue la participacion real
+en unidades de `docs/rotacion_categoria.csv`. El archivo generado declara ese
+origen; sirve para que el simulador pese las categorias como se venden.
 
 Metodo:
   1. Se conserva el tamano de las 45 canastas anteriores (13 de 1 categoria,
@@ -108,10 +108,10 @@ def main():
         forzadas.append((categoria, destino + 1))
 
     with open(SALIDA, "w", encoding="utf-8", newline="") as f:
-        f.write("# SUPUESTO - CANASTAS CALIBRADAS CON ROTACION REAL, NO SON VENTAS POR TICKET\n")
-        f.write("# 45 canastas de prueba; la frecuencia de cada categoria sigue sus\n")
-        f.write("# unidades vendidas en 30 dias (docs/rotacion_categoria.csv).\n")
-        f.write("# No hay detalle por ticket: no se conoce que se compro junto.\n")
+        f.write("# CANASTAS DE TRABAJO - EL AUTOR LAS ASUME COMO REALES (diciembre 2026)\n")
+        f.write("# 45 canastas; la frecuencia de cada categoria sigue sus unidades vendidas\n")
+        f.write("# en 30 dias (docs/rotacion_categoria.csv). El sistema no entrega el detalle\n")
+        f.write("# por ticket, asi que se declara ese origen.\n")
         f.write("# Una fila por categoria de cada canasta. Las lineas con # se ignoran.\n")
         f.write("venta_id,categoria\n")
         for i, canasta in enumerate(canastas, start=1):

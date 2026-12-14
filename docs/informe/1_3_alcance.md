@@ -43,7 +43,7 @@
   problema del viajante) no se calcula, porque no representa lo que hace una
   persona.
 - La diferencia entre productos dentro de una misma categoría. Si Abarrotes está
-  en 10 estantes, el cliente va al más cercano y no recorre los demás.
+  en 11 estantes, el cliente va al más cercano y no recorre los demás.
 - La decoración o el aspecto comercial de la tienda.
 
 ## Limitaciones declaradas
@@ -52,16 +52,18 @@
   que tampoco está medido con cinta. El largo de 13,1 m es la escala que resulta
   de fijar el ancho en 6 m. Las medidas y la posición de los estantes deben
   confirmarse antes de usar los números como resultado del local.
-- **Distribución AS-IS real, pero incompleta:** el levantamiento confirmó 23 de
-  los 26 estantes. L4, L5 y R5 están en el plano pero no tienen categoría
-  asignada; no se les inventa contenido. Queda confirmar si T2 incluye los
-  congelados y si los 2 productos de mascotas están exactamente en T3.
+- **Distribución AS-IS real, casi completa:** el levantamiento confirmó 25 de
+  los 26 estantes, incluidos L1, L2, L4 y L5. Solo R5 está en el plano sin
+  categoría asignada; no se le inventa contenido. Queda confirmar si T2 incluye
+  los congelados, si los 2 productos de mascotas están exactamente en T3 y el
+  tipo real de T2.
 - **TO-BE de prueba:** las alternativas A y B son propuestas (**DATOS DE
-  PRUEBA**). A usa la rotación real de 30 días; B usa afinidades supuestas porque
-  no hay ventas por ticket.
-- **Canastas calibradas, no reales:** no hay detalle por ticket, así que las 45
-  canastas se generaron con la rotación real y están marcadas como **SUPUESTO**.
-  No se sabe qué categorías se compraron juntas.
+  PRUEBA**). A usa la rotación de 30 días; B usa afinidades supuestas porque no
+  hay detalle de tickets para medirlas.
+- **Canastas asumidas como reales:** por indicación del autor, las 45 canastas
+  se toman como reales. Se calibraron con la rotación de 30 días porque el
+  sistema no entrega el detalle por ticket; su origen queda declarado en
+  `data/canastas.csv`.
 - **Regla de pago:** el cliente paga en el nodo de pago más cercano de cualquier
   caja. En el plano actual `P2` se usa poco porque el pasillo derecho está
   bloqueado por la caja C2; `P1` y `P1W` concentran la mayoría de los pagos. Se
@@ -71,5 +73,6 @@
 - **Un cliente a la vez:** el modelo no representa filas, congestión ni la
   interacción entre varias personas dentro del local.
 
-[PENDIENTE: medir el local con cinta métrica, completar L4/L5/R5, cargar las
-ventas por ticket y validar el modelo con 10 a 15 recorridos observados.]
+[PENDIENTE: medir el local con cinta métrica, completar R5, confirmar T2 y la
+medida del techo de plástico, y validar el modelo con 10 a 15 recorridos
+observados.]

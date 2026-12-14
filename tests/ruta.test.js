@@ -252,12 +252,16 @@ test('la distribucion AS-IS conserva los estantes reales del levantamiento', () 
   );
   const real = crearEscenario(planoReal, datos);
 
-  // Un estante con varias categorias.
-  assert.deepEqual(real.paradas.get('L2').categorias, [
+  // Estantes confirmados por el autor en la ultima revision: L2 guarda
+  // enlatados, sopas, cremas y bebidas en sachet o polvo (abarrotes); L4
+  // snacks; L5 bebidas y cigarrillos.
+  assert.deepEqual(real.paradas.get('L2').categorias, ['abarrotes']);
+  assert.deepEqual(real.paradas.get('L4').categorias, ['snacks']);
+  assert.deepEqual(real.paradas.get('L5').categorias, [
     'bebidas',
     'cigarrillos',
-    'snacks',
   ]);
+  assert.deepEqual(real.paradas.get('L1').categorias, ['abarrotes']);
   // Congelados va con carnes y helados; mascotas con abarrotes.
   assert.ok(real.paradas.get('T2').categorias.includes('congelados'));
   assert.ok(real.paradas.get('CARNES').categorias.includes('congelados'));
@@ -272,14 +276,12 @@ test('la distribucion AS-IS conserva los estantes reales del levantamiento', () 
   // en I5A (abarrotes) e I5B (limpieza).
   assert.deepEqual(real.paradas.get('I5A').categorias, ['abarrotes']);
   assert.deepEqual(real.paradas.get('I5B').categorias, ['limpieza']);
-  // Una categoria en varios estantes: abarrotes ocupa 10 y bebidas 3.
-  assert.equal(real.estantesPorCategoria.get('abarrotes').length, 10);
+  // Una categoria en varios estantes: abarrotes ocupa 11 y bebidas 3.
+  assert.equal(real.estantesPorCategoria.get('abarrotes').length, 11);
   assert.equal(real.estantesPorCategoria.get('bebidas').length, 3);
   // El pan tiene un solo punto de venta.
   assert.deepEqual(real.estantesPorCategoria.get('pan'), ['PAN']);
-  // L4, L5 y R5 existen en el plano pero el autor no indico su contenido:
-  // se dejan libres y no se les inventa una categoria.
-  for (const libre of ['L4', 'L5', 'R5']) {
-    assert.equal(real.paradas.has(libre), false, `${libre} deberia quedar libre`);
-  }
+  // R5 existe en el plano pero el autor no indico su contenido: se deja libre
+  // y no se le inventa una categoria.
+  assert.equal(real.paradas.has('R5'), false, 'R5 deberia quedar libre');
 });
