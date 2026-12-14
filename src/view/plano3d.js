@@ -463,10 +463,8 @@ function crearTechoPlastico(techo) {
   borde.position.copy(lamina.position);
   grupo.add(borde);
 
-  const etiqueta = crearEtiqueta('Techo de plastico', 1.45, 0.29, '#f2c94c');
-  etiqueta.position.set(0, alto + 0.22, 0);
-  grupo.add(etiqueta);
-
+  // Sin texto flotante: en la vista general se superponia con las etiquetas de
+  // I4 e I5A. La tarjeta del editor explica el tipo de mueble al tocarlo.
   return grupo;
 }
 
