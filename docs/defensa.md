@@ -345,5 +345,5 @@ se usan en el informe.
 *¿Las fotos se perdieron?*
 > "No. Las dos fotos que se habían dejado en la raíz se pasaron a
 > docs/evidencias/local_interior_pan.jpg y docs/evidencias/local_frente_caja.jpg,
-> y están incluidas en el Anexo C del informe y del Word como Figuras C1 y C2.
-> Falta solo agregar la fecha."
+> y están incluidas en el Anexo C del informe y del Word como Figuras C1 y C2,
+> fechadas el 14 de diciembre de 2026."

@@ -67,7 +67,7 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   o 10 panes) documentados. Los 26 estantes quedan con categoría; se recalcularon
   resultados (AS-IS 20,13 m / 44,50 s; TO-BE A 18,81 m / 43,18 s, −6,5% / −3,0%;
   TO-BE B 19,93 m / 44,31 s, −1,0% / −0,4%).
-- **Etapa 24:** fotografías del local incorporadas al **Anexo C** (`docs/evidencias/local_interior_pan.jpg` y `docs/evidencias/local_frente_caja.jpg`).
+- **Etapa 24:** fotografías del local incorporadas al **Anexo C** (`docs/evidencias/local_interior_pan.jpg` y `docs/evidencias/local_frente_caja.jpg`, con fecha 14/12/2026).
 - **Etapa 25:** **T2** confirmado como refri pequeño solo de frío (lácteos y
   congelados); **mascotas en R1** (no en T3); velocidad de 1,0 m/s, tiempo de
   12 s por categoría (el autor acepta 12–15 s) y demás supuestos tomados como
@@ -226,6 +226,15 @@ npm run preview
 La compilación copia `data/` dentro de `dist/`, así que la versión estática
 también encuentra el plano y las canastas. `npm run dev` sigue siendo la forma
 recomendada para trabajar.
+
+Para publicar gratis en **Cloudflare Pages**:
+
+1. Subir el repositorio a GitHub (`git push`).
+2. En Cloudflare Pages, crear un proyecto conectado a ese repositorio.
+3. Usar como comando de compilación `npm run build` y como directorio de salida
+   `dist`. El archivo `.nvmrc` fija Node 22.
+4. No hacen falta variables de entorno ni servidor: es un sitio estático y
+   `data/` se copia a `dist/` durante la compilación.
 
 Para regenerar las figuras del informe (requiere Python con Pillow):
 
@@ -556,7 +565,6 @@ pantalla, `x = 6` a la derecha y la entrada queda adelante, abajo.
    cronómetro para reemplazar la tabla simulada de la sección 3.4.
 2. **Publicación:** subir los commits a GitHub y desplegar en Cloudflare Pages
    (build `npm run build`, salida `dist`, Node 22).
-3. **Extra opcional:** fecha de las fotografías del Anexo C,
-   `analisis/analisis.py` con pandas y matplotlib para intervalos de confianza
-   desde `docs/resultados.csv`, y detalle de ventas por ticket si el sistema lo
-   entrega.
+3. **Extra opcional:** `analisis/analisis.py` con pandas y matplotlib para
+   intervalos de confianza desde `docs/resultados.csv`, y detalle de ventas por
+   ticket si el sistema lo entrega.

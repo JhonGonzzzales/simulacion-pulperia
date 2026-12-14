@@ -17,7 +17,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 8 | Tiempo de tomar un producto | 3.3 | **Real aproximado:** 12 s por categoría (el autor acepta 12 a 15 s) |
 | 9 | 10 a 15 recorridos reales medidos | 3.4 | Falta: es la validación externa pendiente |
 | 10 | Observación de filas y de la caja usada | 2.3, 4 | **Aceptado:** se paga en el nodo más cercano (P1/P1W/P2) |
-| 11 | Fotografías del local | Anexos | **Hecho:** dos fotos del autor en `docs/evidencias/local_*.jpg` y Anexo C; falta la fecha |
+| 11 | Fotografías del local | Anexos | **Hecho:** dos fotos del autor en `docs/evidencias/local_*.jpg` y Anexo C, con fecha 14/12/2026 |
 | 12 | Diagrama de flujo definitivo | 2.2 | **Hecho:** Figura 1 del Word; reemplazar si la carrera exige otro formato |
 | 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | **Hecho:** Figura A1 del Word y capturas de las etapas 17 y 21 |
 | 14 | Tipo real de cada mueble (refrigerado, congelador, góndola) | 3.1, 3.2 | **Hecho:** CARNES refrigerado, HELADOS congelador, T2 refri pequeño solo de frío, resto góndolas normales |
@@ -31,7 +31,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 3.4 Verificación y validación | La sección está escrita con la verificación interna; falta la tabla de 10 a 15 recorridos observados |
 | 4. Resultados y propuesta | Está escrita con AS-IS real y valores reales aproximados; faltan recorridos observados e intervalo de confianza |
 | 5. Conclusiones y recomendaciones | Está escrita como conclusión preliminar; debe revisarse cuando se valide con recorridos observados |
-| Anexos | Fotos del local incluidas en el Anexo C; falta solo la fecha de las fotos |
+| Anexos | Fotos del local incluidas en el Anexo C con fecha 14/12/2026 |
 
 ## Secciones ya escritas
 
@@ -50,7 +50,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 4.1–4.4 | `4_resultados.md` y Word | **Borrador con AS-IS real (26 estantes) y valores reales aproximados** |
 | 5.1–5.2 | `5_conclusiones.md` y Word | Conclusiones y recomendaciones preliminares |
 | Referencias | `referencias.md` y Word | Fuentes verificables; falta ajustar al formato de la carrera |
-| Anexos | `anexos.md` y Word | Datos, figuras y pendiente de fotografías del local |
+| Anexos | `anexos.md` y Word | Datos, figuras y fotografías del local fechadas el 14/12/2026 |
 
 ## Regla que se está siguiendo
 
@@ -262,4 +262,4 @@ En el editor, `lacteos` ahora exige frío junto con `congelados`; T2 rechaza
 productos normales por ser mueble solo de frío. La AS-IS sigue siendo válida
 porque los lácteos están solo en T2. Los resultados numéricos no cambiaron; las
 visitas de mascotas pasan de T3 a R1. Queda como único pendiente de fondo la
-validación externa con 10 a 15 recorridos observados y la fecha de las fotos.
+validación externa con 10 a 15 recorridos observados.

@@ -1376,11 +1376,14 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
     ))
     imagen(doc, EVIDENCIAS / "local_interior_pan.jpg", 6.0,
            "Figura C1. Interior del local: estantes y bolsas de pan casero "
-           "(fotografía proporcionada por el autor).")
+           "(fotografía proporcionada por el autor, 14 de diciembre de 2026).")
     imagen(doc, EVIDENCIAS / "local_frente_caja.jpg", 6.0,
            "Figura C2. Frente del local: caja, exhibidores y congeladores "
-           "(fotografía proporcionada por el autor).")
-    pendiente(doc, "[PENDIENTE: agregar la fecha de las fotografías del local.]")
+           "(fotografía proporcionada por el autor, 14 de diciembre de 2026).")
+    p(doc, (
+        "Las dos fotografías fueron proporcionadas por el autor el 14 de diciembre de "
+        "2026 como evidencia del entorno laboral."
+    ))
 
     # Párrafo final para que el documento no termine en tabla.
     doc.add_paragraph(style="Normal")

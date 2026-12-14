@@ -42,10 +42,8 @@ autor como valores reales aproximados.
 
 ![Interior del local: estantes y bolsas de pan](../evidencias/local_interior_pan.jpg)
 
-*Figura C1. Interior del local: estantes y bolsas de pan casero (fotografía proporcionada por el autor).*
+*Figura C1. Interior del local: estantes y bolsas de pan casero (fotografía proporcionada por el autor, 14 de diciembre de 2026).*
 
 ![Frente del local: caja y exhibidores](../evidencias/local_frente_caja.jpg)
 
-*Figura C2. Frente del local: caja, exhibidores y congeladores (fotografía proporcionada por el autor).*
-
-[PENDIENTE: agregar la fecha de las fotografías del local.]
+*Figura C2. Frente del local: caja, exhibidores y congeladores (fotografía proporcionada por el autor, 14 de diciembre de 2026).*

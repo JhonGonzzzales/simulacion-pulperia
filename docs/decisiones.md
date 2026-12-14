@@ -471,11 +471,11 @@ están en `docs/evidencias/etapa23_modo_simple.png`,
 | Decisión | Por qué |
 |---|---|
 | Incorporar las dos fotos del local | El autor dejó `pulperiafoto1.jpg` y `pulperiafoto2.webp` en la raíz. Se pasaron a `docs/evidencias/local_interior_pan.jpg` y `docs/evidencias/local_frente_caja.jpg` y se citan en el Anexo C del informe y del Word. |
-| No fechar las fotos todavía | Falta que el autor indique la fecha de las fotografías; se deja como pendiente en `docs/informe/_pendientes.md`. |
+| Fechar las fotos | El autor indicó poner como fecha el 14 de diciembre de 2026 en el Anexo C del informe y del Word. |
 
-**Resultado:** el Anexo C ya muestra evidencia fotográfica del local (estantes y
-bolsas de pan; frente con caja y exhibidores). El pendiente de fotografías del
-local queda cubierto salvo la fecha.
+**Resultado:** el Anexo C muestra evidencia fotográfica del local (estantes y
+bolsas de pan; frente con caja y exhibidores), fechada el 14 de diciembre de
+2026.
 
 ## Etapa 25 — T2 refri pequeño, mascotas en R1 y valores reales aproximados
 
@@ -491,5 +491,5 @@ local queda cubierto salvo la fecha.
 **Resultado:** AS-IS completa y coherente con la realidad del local (T2 refri,
 mascotas en R1), editor con reglas de frío actualizadas y documentación que trata
 los valores aproximados como reales aproximados. Queda pendiente la validación
-externa con recorridos observados y la fecha de las fotos.
+externa con recorridos observados.
 
