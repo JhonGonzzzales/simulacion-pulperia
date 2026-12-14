@@ -398,3 +398,29 @@ canasta, la ruta completa, los promedios del día y los datos de la compra.
 explicación por escenario, impacto del ahorro, leyenda, logo, nodos visibles y
 controles de vista. El modelo y los resultados no cambian.
 
+## Etapa 21 — modo simple, misma canasta y edición dentro del 3D
+
+| Decisión | Por qué |
+|---|---|
+| Abrir en **modo simple** y dejar el técnico como opción | El panel técnico tenía muchos números y pestañas. El modo simple muestra una sola idea: la misma compra tarda menos si las categorías están mejor ubicadas. |
+| Comparar la **misma canasta** en AS-IS y TO-BE A | Comparar promedios de compras distintas confunde. Con la misma canasta, la diferencia de metros y segundos se debe solo a la ubicación. |
+| Ofrecer dos canastas de ejemplo | La primera (pan + abarrotes + bebidas) es la más intuitiva; la segunda (abarrotes + cuidado personal + pan) muestra el mayor ahorro encontrado. Ambas son **DATOS DE PRUEBA**, no ventas observadas. |
+| Iluminar los estantes de la ruta sin apagar el resto | La primera versión atenuaba casi todo el local y el 3D parecía vacío. Ahora los estantes de la ruta brillan en amarillo y el resto se ve normal. |
+| Editar **dentro del plano 3D** y no solo en una lista | El usuario pidió una interacción tipo juego: tocar el estante, elegir la categoría y tocar el destino. Así se ve el mueble real mientras se decide. |
+| Marcar destinos en **verde** y los incompatibles en **rojo** | Sin marcas, el usuario no sabe dónde puede mover una categoría. Los estantes que ya tienen esa categoría se atenúan, pero no se pintan de rojo: no son un error físico. |
+| Usar **raycasting** con umbral de 6 px | Distingue un clic de un arrastre de cámara. Sin el umbral, girar la vista terminaría moviendo categorías sin querer. |
+| Pasar los movimientos por `validarMovimiento` | La tarjeta no decide sola: `src/sim/estantes.js` aplica las reglas físicas y devuelve el motivo del rechazo. El editor en lista usa la misma función. |
+| Bloquear fríos en góndolas normales y normales en muebles solo de frío | `CARNES` y `HELADOS` no se pueden intercambiar con una góndola: son muebles de frío. Si se permitiera, la propuesta sería imposible de ejecutar. |
+| Rechazar fríos bajo el **techo de plástico amarillo** | El techo entre I4 e I5A no es apto para productos que necesitan frío. Es una restricción declarada como **SUPUESTO** hasta confirmar su extensión. |
+| Marcar `T2` como **mixto** | Hoy guarda lácteos y congelados, pero no está confirmado si es un mueble de frío. Se permite mover productos normales para no bloquear el AS-IS. |
+| Tratar `lacteos` como producto normal | Si se marcara como frío, la distribución AS-IS quedaría inválida en varios estantes. Queda como **SUPUESTO** hasta confirmar qué se guarda en cada mueble. |
+| Guardar el historial con **escenario y nombre** | Al deshacer, el panel vuelve a decir TO-BE A o AS-IS en lugar de "Personalizado". |
+| Mantener el editor en lista como opción secundaria | Sirve para ver los 26 estantes de un vistazo y para arrastrar en escritorio. No se elimina, pero deja de ser la vía principal. |
+| Copiar `data/` a `dist/` al compilar | La app carga el plano con `fetch('/data/...')`. Sin la copia, `npm run preview` mostraba un error 404 aunque `npm run dev` funcionara. |
+
+**Resultado:** la aplicación abre en modo simple con una comparación concreta;
+el modo técnico conserva todas las métricas y el reproductor; y el editor dentro
+del 3D permite mover categorías con reglas físicas, deshacer y guardar. Las
+capturas están en `docs/evidencias/etapa21_modo_simple.png` y
+`docs/evidencias/etapa21_edicion_3d.png`. El modelo y los resultados no cambian.
+

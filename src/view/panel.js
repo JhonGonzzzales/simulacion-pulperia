@@ -37,6 +37,10 @@ export function crearPanel(
     alElegirReplica = () => {},
     alCambiarVelocidad = () => {},
     alAbrirGuia = () => {},
+    alElegirEjemplo = () => {},
+    alVerEjemplo = () => {},
+    alCambiarModo = () => {},
+    alEditarLista = () => {},
   } = controles;
 
   const panel = document.createElement('div');
@@ -46,11 +50,12 @@ export function crearPanel(
       <div class="panel-marca">
         <img src="${logoUrl}" alt="Pulpería FDTEULP" class="panel-logo" />
         <div>
-          <h1>Simulación de recorridos</h1>
-          <span class="panel-subtitulo">Pulpería FDTEULP</span>
+          <h1>Pulpería FDTEULP</h1>
+          <span class="panel-subtitulo">Simulación de recorridos</span>
         </div>
       </div>
       <div class="panel-acciones">
+        <button type="button" class="panel-modo" title="Cambiar entre modo simple y técnico">Modo simple</button>
         <button type="button" class="panel-guia" title="Abrir la guía: problema, criterio y solución">Guía</button>
         <button type="button" class="panel-minimizar" title="Minimizar">−</button>
         <button type="button" class="panel-cerrar" title="Cerrar">×</button>
@@ -58,6 +63,26 @@ export function crearPanel(
     </div>
     <div class="panel-cuerpo">
       <div class="botones"></div>
+      <div class="comparador">
+        <div class="comparador-cabecera">
+          <span>La misma compra en dos distribuciones</span>
+        </div>
+        <label class="comparador-elegir">
+          <span>Canasta de ejemplo</span>
+          <select class="selector-ejemplo" aria-label="Elegir canasta de ejemplo"></select>
+        </label>
+        <div class="comparador-canasta"></div>
+        <div class="comparador-filas"></div>
+        <div class="comparador-ahorro"></div>
+        <div class="comparador-acciones">
+          <button type="button" data-accion="ver-asis">Ver en AS-IS</button>
+          <button type="button" data-accion="ver-toba" class="principal">Ver en TO-BE A</button>
+        </div>
+        <p class="comparador-nota">
+          Misma canasta y mismas reglas de recorrido. Solo cambia dónde está
+          cada categoría.
+        </p>
+      </div>
       <div class="explicacion"></div>
       <div class="reproductor">
         <div class="reproductor-cabecera">
@@ -100,7 +125,10 @@ export function crearPanel(
         </ul>
         <div class="leyenda-categorias"></div>
       </details>
-      <button type="button" class="boton-editar">Editar distribución</button>
+      <div class="edicion-acciones">
+        <button type="button" class="boton-editar">Editar en el plano 3D</button>
+        <button type="button" class="boton-lista" title="Abrir el editor en lista">Lista</button>
+      </div>
     </div>
   `;
 
@@ -108,9 +136,17 @@ export function crearPanel(
   const cajaMetricas = panel.querySelector('.metricas');
   const cajaCompra = panel.querySelector('.compra');
   const botonEditar = panel.querySelector('.boton-editar');
+  const botonLista = panel.querySelector('.boton-lista');
   const botonMinimizar = panel.querySelector('.panel-minimizar');
   const botonCerrar = panel.querySelector('.panel-cerrar');
   const cabecera = panel.querySelector('.panel-cabecera');
+  const botonModo = panel.querySelector('.panel-modo');
+  const selectorEjemplo = panel.querySelector('.selector-ejemplo');
+  const cajaComparadorCanasta = panel.querySelector('.comparador-canasta');
+  const cajaComparadorFilas = panel.querySelector('.comparador-filas');
+  const cajaComparadorAhorro = panel.querySelector('.comparador-ahorro');
+  const botonVerAsis = panel.querySelector('[data-accion="ver-asis"]');
+  const botonVerToba = panel.querySelector('[data-accion="ver-toba"]');
 
   const estadoReproductor = panel.querySelector('.estado-reproductor');
   const indiceCompra = panel.querySelector('.indice-compra');
@@ -142,7 +178,46 @@ export function crearPanel(
   }
 
   botonEditar.addEventListener('click', () => alEditar());
+  botonLista.addEventListener('click', () => alEditarLista());
   botonGuia.addEventListener('click', () => alAbrirGuia());
+
+  // Modo simple por defecto: menos numeros y una comparacion concreta. El modo
+  // tecnico conserva todas las metricas y la linea de tiempo completa.
+  let modo = 'simple';
+  try {
+    if (localStorage.getItem('pulperia.modo') === 'tecnico') modo = 'tecnico';
+  } catch {
+    // Sin localStorage se usa el modo simple.
+  }
+
+  function aplicarModo(nuevo, { avisar = false } = {}) {
+    modo = nuevo === 'tecnico' ? 'tecnico' : 'simple';
+    panel.classList.toggle('modo-simple', modo === 'simple');
+    panel.classList.toggle('modo-tecnico', modo === 'tecnico');
+    botonModo.textContent = modo === 'simple' ? 'Modo simple' : 'Modo técnico';
+    botonModo.title =
+      modo === 'simple'
+        ? 'Estás en modo simple. Pulsa para ver todas las métricas.'
+        : 'Estás en modo técnico. Pulsa para volver al modo simple.';
+    try {
+      localStorage.setItem('pulperia.modo', modo);
+    } catch {
+      // Sin localStorage el modo se mantiene solo en esta sesion.
+    }
+    if (avisar) alCambiarModo(modo);
+  }
+
+  aplicarModo(modo);
+  botonModo.addEventListener('click', () => {
+    aplicarModo(modo === 'simple' ? 'tecnico' : 'simple', { avisar: true });
+  });
+
+  selectorEjemplo.addEventListener('change', () => {
+    alElegirEjemplo(Number(selectorEjemplo.value));
+  });
+
+  botonVerAsis.addEventListener('click', () => alVerEjemplo('asis'));
+  botonVerToba.addEventListener('click', () => alVerEjemplo('toba'));
 
   botonAnterior.addEventListener('click', () => alAnterior());
   botonSiguiente.addEventListener('click', () => alSiguiente());
@@ -200,7 +275,98 @@ export function crearPanel(
 
     marcarEditorActivo(activo) {
       botonEditar.classList.toggle('activo', activo);
-      botonEditar.textContent = activo ? 'Cerrar editor' : 'Editar distribución';
+      botonEditar.textContent = activo ? 'Salir del modo edición' : 'Editar en el plano 3D';
+    },
+
+    marcarListaActiva(activo) {
+      botonLista.classList.toggle('activo', activo);
+    },
+
+    obtenerModo() {
+      return modo;
+    },
+
+    marcarModo(nuevo) {
+      aplicarModo(nuevo, { avisar: false });
+    },
+
+    // Comparacion de la MISMA canasta en AS-IS y TO-BE A. No depende del
+    // escenario que se este mostrando: es una referencia fija para entender el
+    // efecto de la ubicacion sin cambiar de compra.
+    mostrarComparacion({ ejemplos = [], seleccionado = 0 } = {}) {
+      if (ejemplos.length === 0) {
+        cajaComparadorCanasta.textContent = '';
+        cajaComparadorFilas.innerHTML = '';
+        cajaComparadorAhorro.innerHTML = '';
+        return;
+      }
+
+      const indice = Math.min(Math.max(0, seleccionado), ejemplos.length - 1);
+      if (selectorEjemplo.options.length !== ejemplos.length) {
+        selectorEjemplo.innerHTML = ejemplos
+          .map(
+            (ejemplo, i) =>
+              `<option value="${i}">${ejemplo.nombre}</option>`
+          )
+          .join('');
+      }
+      selectorEjemplo.value = String(indice);
+
+      const ejemplo = ejemplos[indice];
+      const asis = ejemplo.asis;
+      const toba = ejemplo.toba;
+      const ahorroDistancia = asis.distanciaTotal - toba.distanciaTotal;
+      const ahorroTiempo = asis.tiempo - toba.tiempo;
+
+      cajaComparadorCanasta.innerHTML = ejemplo.categorias
+        .map((categoria) => nombreCategoria(categoria))
+        .join(' + ');
+
+      cajaComparadorFilas.innerHTML = `
+        <div class="comparador-fila">
+          <span class="comparador-etiqueta">AS-IS</span>
+          <span>${formatearNumero(asis.distanciaTotal)} m</span>
+          <span>${formatearNumero(asis.tiempo)} s</span>
+        </div>
+        <div class="comparador-fila tobe">
+          <span class="comparador-etiqueta">TO-BE A</span>
+          <span>${formatearNumero(toba.distanciaTotal)} m</span>
+          <span>${formatearNumero(toba.tiempo)} s</span>
+        </div>
+      `;
+
+      cajaComparadorAhorro.innerHTML =
+        ahorroDistancia >= 0
+          ? `<strong>Ahorra ${formatearNumero(ahorroDistancia)} m y ${formatearNumero(ahorroTiempo)} s</strong> en esta compra.`
+          : `<strong>Aumenta ${formatearNumero(Math.abs(ahorroDistancia))} m y ${formatearNumero(Math.abs(ahorroTiempo))} s</strong> en esta compra.`;
+    },
+
+    // Aviso corto para errores de la interfaz (por ejemplo, un ejemplo que no
+    // se pudo calcular). No es una metrica ni cambia el modelo.
+    mostrarAviso(texto) {
+      let aviso = panel.querySelector('.panel-aviso');
+      if (!aviso) {
+        aviso = document.createElement('div');
+        aviso.className = 'panel-aviso';
+        panel.querySelector('.panel-cuerpo').prepend(aviso);
+      }
+      aviso.textContent = texto ?? '';
+      aviso.classList.toggle('visible', Boolean(texto));
+    },
+
+    // En un recorrido de ejemplo no hay 45 compras ni replica: se ocultan la
+    // linea de tiempo y el selector de dia para no confundir.
+    marcarDemo(activo) {
+      panel.classList.toggle('demo', Boolean(activo));
+      lineaTiempo.disabled = Boolean(activo);
+      selectorReplica.disabled = Boolean(activo);
+      if (activo) {
+        estadoReproductor.textContent =
+          estadoReproductor.dataset.reproduciendo === 'si'
+            ? 'Reproduciendo ejemplo'
+            : 'Recorrido de ejemplo';
+        indiceCompra.textContent = 'Una sola compra';
+      }
     },
 
     // Carga el selector de replicas. La semilla de cada una es la misma que usa
@@ -352,6 +518,7 @@ export function crearPanel(
       replica,
       totalReplicas,
       semilla,
+      ejemplo = false,
     }) {
       const tramos = (recorrido ?? [])
         .map(
@@ -370,7 +537,7 @@ export function crearPanel(
           : '';
 
       cajaCompra.innerHTML = `
-        <div class="titulo-compra">Compra ${numero} de ${total}${dia}</div>
+        <div class="titulo-compra">${ejemplo ? 'Recorrido de ejemplo' : `Compra ${numero} de ${total}${dia}`}</div>
         <div class="canasta">${nombres.join(', ')}</div>
         <div class="ruta">
           <span class="nodo-ruta">ENT<small>entrada</small></span>

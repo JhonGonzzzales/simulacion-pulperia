@@ -29,11 +29,16 @@ export function crearPlano3D(escena, plano, escenario) {
   grupo.add(pasillos);
   grupo.add(crearMuro(plano.muro_central));
 
+  const estantes = new Map();
   for (let i = 0; i < plano.estantes.length; i++) {
     const estante = plano.estantes[i];
-    grupo.add(
-      crearEstante(estante, categoriasPorEstante.get(estante.id) ?? [], i)
+    const grupoEstante = crearEstante(
+      estante,
+      categoriasPorEstante.get(estante.id) ?? [],
+      i
     );
+    estantes.set(estante.id, grupoEstante);
+    grupo.add(grupoEstante);
   }
 
   for (const obstaculo of plano.obstaculos ?? []) {
@@ -53,9 +58,120 @@ export function crearPlano3D(escena, plano, escenario) {
   });
   grupo.userData.etiquetas = etiquetas;
   grupo.userData.nodos = pasillos.userData.nodos;
+  grupo.userData.estantes = estantes;
 
   escena.add(grupo);
   return grupo;
+}
+
+// Resalta los estantes que participan de la compra que se esta mostrando.
+// No cambia el modelo: solo agrega un brillo suave a los muebles de la ruta.
+// Si `ids` es null o vacio, todos vuelven a su color normal.
+export function resaltarEstantes(grupoPlano, ids = null) {
+  if (!grupoPlano) return;
+  const seleccion = ids && ids.length > 0 ? new Set(ids) : null;
+
+  for (const [id, estante] of grupoPlano.userData.estantes ?? []) {
+    aplicarOpacidad(estante, 1);
+    aplicarEmisivo(
+      estante,
+      seleccion?.has(id)
+        ? { color: 0xffc107, intensidad: 0.35 }
+        : null
+    );
+  }
+}
+
+// Marcas del editor en 3D: el estante elegido en celeste, los destinos validos
+// en verde, los invalidos en rojo y el resto atenuado. No cambia el modelo ni
+// la posicion de nada: solo el color del dibujo.
+export function marcarEstantes(
+  grupoPlano,
+  { seleccionado = null, validos = [], invalidos = [] } = {}
+) {
+  if (!grupoPlano) return;
+  const setValidos = new Set(validos);
+  const setInvalidos = new Set(invalidos);
+
+  for (const [id, estante] of grupoPlano.userData.estantes ?? []) {
+    let opacidad = 0.65;
+    let marca = null;
+
+    if (id === seleccionado) {
+      opacidad = 1;
+      marca = { color: 0x5bc0de, intensidad: 0.65 };
+    } else if (setValidos.has(id)) {
+      opacidad = 1;
+      marca = { color: 0x2ecc71, intensidad: 0.5 };
+    } else if (setInvalidos.has(id)) {
+      opacidad = 0.9;
+      marca = { color: 0xe74c3c, intensidad: 0.35 };
+    }
+
+    aplicarOpacidad(estante, opacidad);
+    aplicarEmisivo(estante, marca);
+  }
+}
+
+// Vuelve todos los estantes a su color y opacidad normal.
+export function limpiarMarcas(grupoPlano) {
+  if (!grupoPlano) return;
+  for (const estante of grupoPlano.userData.estantes?.values() ?? []) {
+    aplicarOpacidad(estante, 1);
+    aplicarEmisivo(estante, null);
+  }
+}
+
+function aplicarOpacidad(objeto, factor) {
+  objeto.traverse((hijo) => {
+    if (!hijo.material) return;
+    const materiales = Array.isArray(hijo.material)
+      ? hijo.material
+      : [hijo.material];
+
+    for (const material of materiales) {
+      if (!material.userData) material.userData = {};
+      if (material.userData.opacidadOriginal === undefined) {
+        material.userData.opacidadOriginal = material.opacity;
+        material.userData.transparenteOriginal = material.transparent;
+      }
+      material.transparent =
+        factor < 1 || material.userData.transparenteOriginal;
+      material.opacity = material.userData.opacidadOriginal * factor;
+      material.depthWrite = factor >= 0.5;
+    }
+  });
+}
+
+// Guarda el color emisivo original de cada material para poder restaurarlo.
+// Solo afecta a los materiales que tienen emisivo (los estandares); los sprites
+// y las lineas se quedan como estan.
+function aplicarEmisivo(objeto, marca) {
+  objeto.traverse((hijo) => {
+    if (!hijo.material) return;
+    const materiales = Array.isArray(hijo.material)
+      ? hijo.material
+      : [hijo.material];
+
+    for (const material of materiales) {
+      if (!material.emissive) continue;
+      if (!material.userData) material.userData = {};
+      if (material.userData.emisivoOriginal === undefined) {
+        material.userData.emisivoOriginal = material.emissive.getHex();
+        material.userData.emisivoIntensidadOriginal =
+          material.emissiveIntensity ?? 1;
+      }
+
+      if (marca) {
+        material.emissive.setHex(marca.color);
+        material.emissiveIntensity = marca.intensidad;
+      } else {
+        material.emissive.setHex(material.userData.emisivoOriginal);
+        material.emissiveIntensity =
+          material.userData.emisivoIntensidadOriginal;
+      }
+    }
+  });
 }
 
 // Red de pasillos y nodos, dibujada apenas arriba del piso. Los nodos tienen
@@ -154,6 +270,8 @@ function crearEstante(estante, categorias, indice) {
 
   const grupo = new THREE.Group();
   grupo.position.copy(centro);
+  grupo.name = estante.id;
+  grupo.userData.estante = estante.id;
 
   // Zocalo y estructura.
   grupo.add(caja(anchoX + 0.02, 0.1, anchoZ + 0.02, COLOR_BASE, 0.05));
@@ -252,6 +370,7 @@ function crearEstante(estante, categorias, indice) {
     ALTO_ESTANTE + 0.24 + (indice % 3) * 0.46,
     0
   );
+  etiqueta.userData.estante = estante.id;
   grupo.add(etiqueta);
 
   return grupo;

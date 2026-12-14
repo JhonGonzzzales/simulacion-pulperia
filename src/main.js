@@ -1,6 +1,12 @@
+import * as THREE from 'three';
 import { crearEscena } from './view/escena.js';
 import { crearLocal } from './view/local.js';
-import { crearPlano3D } from './view/plano3d.js';
+import {
+  crearPlano3D,
+  resaltarEstantes,
+  marcarEstantes,
+  limpiarMarcas,
+} from './view/plano3d.js';
 import {
   crearCliente,
   construirCamino,
@@ -9,13 +15,20 @@ import {
 } from './view/clientes.js';
 import { crearPanel } from './view/panel.js';
 import { crearEditor } from './view/editor.js';
+import { crearEditor3d } from './view/editor3d.js';
 import { crearBienvenida } from './view/bienvenida.js';
 import { crearControlesVista } from './view/vista.js';
 import { nombreCategoria } from './view/nombres.js';
 import { parsearCanastas } from './sim/canastas.js';
 import { crearGrafo } from './sim/grafo.js';
 import { crearEscenario } from './sim/escenario.js';
+import { calcularRuta } from './sim/ruta.js';
 import { correrReplicas, resumirReplicas } from './sim/simulacion.js';
+import {
+  validarMovimiento,
+  destinosCompatibles,
+  buscarEstante,
+} from './sim/estantes.js';
 import {
   VELOCIDAD_CAMINATA,
   NUM_REPLICAS,
@@ -72,9 +85,35 @@ const resumenAsis = resumirReplicas(
   escenarioAsis
 );
 
+// TO-BE A tambien se carga al inicio para comparar la MISMA canasta de ejemplo
+// en las dos distribuciones, sin esperar a que el usuario cambie de escenario.
+const datosTobeA = await (await fetch('/data/asignacion_tobe_a.json')).json();
+const escenarioTobeA = crearEscenario(plano, datosTobeA);
+
+// Canastas de ejemplo para el modo simple. No son ventas reales: son compras
+// tipicas elegidas para mostrar el efecto de la ubicacion con pocos numeros.
+const EJEMPLOS = [
+  {
+    id: 'basico',
+    nombre: 'Pan + abarrotes + bebidas',
+    categorias: ['pan', 'abarrotes', 'bebidas'],
+  },
+  {
+    id: 'ahorro',
+    nombre: 'Abarrotes + cuidado personal + pan',
+    categorias: ['abarrotes', 'cuidado_personal', 'pan'],
+  },
+];
+
+const ejemplos = EJEMPLOS.map((ejemplo) => ({
+  ...ejemplo,
+  asis: calcularRuta(ejemplo.categorias, escenarioAsis, grafo),
+  toba: calcularRuta(ejemplo.categorias, escenarioTobeA, grafo),
+}));
+
 // Escena 3D: local y cliente (el cliente se reutiliza en todas las compras).
 const contenedor = document.querySelector('#app');
-const { escena, camara, controles, iniciar, vistaGeneral } = crearEscena(
+const { escena, camara, controles, renderer, iniciar, vistaGeneral } = crearEscena(
   contenedor,
   plano
 );
@@ -106,25 +145,36 @@ const estado = {
   totalPorReplica: 0,
   nodosVisibles: true,
   etiquetasVisibles: true,
+  modoEdicion: false, // editor dentro del plano 3D
+  estante3d: null, // ultimo estante tocado en el 3D
+  seleccionEdicion: null, // { desde, categoria } pendiente de destino
+  demo: null, // recorrido de ejemplo (no es una compra de las replicas)
+  ejemplo: 0, // canasta de ejemplo elegida en el modo simple
+  ejemplos, // canastas de ejemplo ya calculadas para AS-IS y TO-BE A
 };
 
 const panel = crearPanel(
   ESCENARIOS,
   (id) => cambiarEscenario(id),
-  () => alternarEditor(),
+  () => alternarEditor3d(),
   {
     alReproducir: reproducir,
     alPausar: pausar,
-    alAnterior: compraAnterior,
-    alSiguiente: compraSiguiente,
+    alAnterior: anteriorCompra,
+    alSiguiente: siguienteCompra,
     alElegirCompra: irACompra,
     alElegirReplica: irAReplica,
     alCambiarVelocidad: cambiarVelocidad,
     alAbrirGuia: () => bienvenida.abrir(),
+    alElegirEjemplo: elegirEjemplo,
+    alVerEjemplo: verEjemplo,
+    alCambiarModo: cambiarModoPanel,
+    alEditarLista: alternarEditorLista,
   }
 );
 panel.configurarReplicas(NUM_REPLICAS, SEMILLA_BASE);
 panel.configurarCompras(canastas.length);
+panel.mostrarComparacion({ ejemplos, seleccionado: estado.ejemplo });
 
 // Guia de bienvenida: problema, criterio y solucion en una sola pantalla.
 // Se puede volver a abrir con el boton "?" del panel.
@@ -148,13 +198,62 @@ const editor = crearEditor({
   alDeshacer: deshacer,
   alRestablecer: restablecerAsis,
   alGuardar: guardarPropuesta,
-  alCerrar: () => panel.marcarEditorActivo(false),
+  alCerrar: () => panel.marcarListaActiva(false),
+});
+
+// Editor dentro del 3D: se toca un estante, se elige una categoria y despues
+// el estante de destino. Los movimientos pasan por la misma validacion fisica
+// que el editor en lista.
+const editor3d = crearEditor3d({
+  alSeleccionar: seleccionarCategoria3d,
+  alDeshacer: deshacer,
+  alRestablecer: restablecerAsis,
+  alGuardar: () => {
+    guardarPropuesta();
+    editor3d.mostrarGuardado();
+  },
+  alSalir: salirEdicion3d,
+});
+
+// Raycasting para saber que estante se toco. Se guarda el punto de inicio para
+// no confundir un clic con un arrastre de la camara.
+const raycaster = new THREE.Raycaster();
+const puntero = new THREE.Vector2();
+let punteroInicio = null;
+
+renderer.domElement.addEventListener('pointerdown', (evento) => {
+  punteroInicio = { x: evento.clientX, y: evento.clientY };
+});
+
+renderer.domElement.addEventListener('pointerup', (evento) => {
+  if (!estado.modoEdicion || !punteroInicio) return;
+  const movido = Math.hypot(
+    evento.clientX - punteroInicio.x,
+    evento.clientY - punteroInicio.y
+  );
+  punteroInicio = null;
+  if (movido > 6) return; // fue un arrastre de camara, no un clic
+
+  const rect = renderer.domElement.getBoundingClientRect();
+  puntero.x = ((evento.clientX - rect.left) / rect.width) * 2 - 1;
+  puntero.y = -((evento.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(puntero, camara);
+
+  const grupo = estado.grupoPlano;
+  if (!grupo) return;
+  const intersecciones = raycaster.intersectObject(grupo, true);
+  const id = estanteDeObjeto(intersecciones[0]?.object);
+  if (id) clicEstante3d(id);
+  else if (estado.seleccionEdicion) editor3d.cancelarSeleccion();
 });
 
 // Carga un escenario desde su archivo JSON.
 async function cambiarEscenario(id) {
   const elegido = ESCENARIOS.find((e) => e.id === id);
   if (!elegido) return;
+
+  estado.demo = null;
+  panel.marcarDemo(false);
 
   const generacion = ++estado.generacion;
   const datos = await (await fetch(elegido.archivo)).json();
@@ -231,9 +330,33 @@ function aplicarDistribucion(
     id === 'asis' ? null : estado.baseAsis
   );
   editor.actualizar(estado.distribucion);
+  editor3d.actualizar(estado.distribucion, { conservarEstante: true });
   actualizarVisibilidad();
 
-  iniciarCompra(generacion, 0);
+  if (estado.modoEdicion) {
+    // Al cambiar de distribucion se limpia la seleccion pendiente para no
+    // mover una categoria que ya no esta en el estante de origen.
+    estado.seleccionEdicion = null;
+    editor3d.limpiarDestino();
+    limpiarMarcas(estado.grupoPlano);
+    editor3d.mostrarAviso('');
+    if (estado.estante3d) {
+      const estante = buscarEstante(plano, estado.estante3d);
+      editor3d.mostrarEstante(
+        estado.estante3d,
+        estado.distribucion.estantes[estado.estante3d] ?? [],
+        estante
+      );
+      marcarEstantes(estado.grupoPlano, { seleccionado: estado.estante3d });
+    }
+  }
+
+  if (panel.obtenerModo() === 'simple' && !estado.modoEdicion) {
+    iniciarDemo(estado.ejemplos[estado.ejemplo]);
+  } else {
+    iniciarCompra(generacion, 0);
+  }
+  aplicarFocoEjemplo();
 }
 
 // Muestra u oculta nodos y etiquetas sin volver a construir la escena.
@@ -286,11 +409,6 @@ function iniciarCompra(
   if (generacion !== estado.generacion) return;
   if (estado.replicas.length === 0) return;
 
-  if (estado.temporizador !== null) {
-    clearTimeout(estado.temporizador);
-    estado.temporizador = null;
-  }
-
   const totalReplicas = estado.replicas.length;
   estado.replica =
     ((replica % totalReplicas) + totalReplicas) % totalReplicas;
@@ -298,13 +416,36 @@ function iniciarCompra(
   const total = dia.compras.length;
   if (total === 0) return;
 
+  estado.demo = null;
+  panel.marcarDemo(false);
   estado.totalPorReplica = total;
   estado.indiceCompra = ((indice % total) + total) % total;
 
   const compra = dia.compras[estado.indiceCompra];
   const canasta = compra.canasta ?? canastas[estado.indiceCompra];
-  const puntos = construirCamino(compra.camino, plano);
 
+  panel.mostrarResumenReplica(resumenDia(dia));
+  animarCompra(compra, canasta, {
+    indice: estado.indiceCompra,
+    numero: estado.indiceCompra + 1,
+    total,
+    replica: estado.replica,
+    totalReplicas,
+    semilla: dia.semilla,
+    ejemplo: false,
+    generacion,
+  });
+}
+
+// Dibuja una compra ya calculada y prepara su animacion. Lo usan tanto las
+// compras de las replicas como el recorrido de ejemplo del modo simple.
+function animarCompra(compra, canasta, meta) {
+  if (estado.temporizador !== null) {
+    clearTimeout(estado.temporizador);
+    estado.temporizador = null;
+  }
+
+  const puntos = construirCamino(compra.camino, plano);
   estado.ruta = compra;
   estado.compraTerminada = false;
 
@@ -312,8 +453,8 @@ function iniciarCompra(
   estado.lineaRuta = dibujarRuta(escena, puntos);
 
   panel.mostrarCompra({
-    numero: estado.indiceCompra + 1,
-    total,
+    numero: meta.numero,
+    total: meta.total,
     nombres: canasta.map(nombreCategoria),
     distancia: compra.distanciaTotal,
     compra: compra.distanciaCompra,
@@ -326,21 +467,22 @@ function iniciarCompra(
       estante: parada.estante,
       categorias: parada.cubiertas.map(nombreCategoria),
     })),
-    replica: estado.replica,
-    totalReplicas,
-    semilla: dia.semilla,
+    replica: meta.replica,
+    totalReplicas: meta.totalReplicas,
+    semilla: meta.semilla,
+    ejemplo: meta.ejemplo,
   });
 
-  panel.mostrarResumenReplica(resumenDia(dia));
   panel.actualizarReproductor({
-    indice: estado.indiceCompra,
-    total,
+    indice: meta.indice ?? 0,
+    total: meta.total,
     reproduciendo: estado.reproduciendo,
     terminada: false,
-    replica: estado.replica,
-    totalReplicas,
-    semilla: dia.semilla,
+    replica: meta.replica,
+    totalReplicas: meta.totalReplicas,
+    semilla: meta.semilla,
   });
+  if (meta.ejemplo) panel.marcarDemo(true);
 
   estado.animar = crearAnimador(cliente, puntos, {
     velocidad: VELOCIDAD_CAMINATA * estado.velocidad,
@@ -348,20 +490,24 @@ function iniciarCompra(
     alTerminar: () => {
       estado.compraTerminada = true;
       panel.actualizarReproductor({
-        indice: estado.indiceCompra,
-        total,
+        indice: meta.indice ?? 0,
+        total: meta.total,
         reproduciendo: estado.reproduciendo,
         terminada: true,
-        replica: estado.replica,
-        totalReplicas,
-        semilla: dia.semilla,
+        replica: meta.replica,
+        totalReplicas: meta.totalReplicas,
+        semilla: meta.semilla,
       });
+      if (meta.ejemplo) {
+        panel.marcarDemo(true);
+        return; // el ejemplo no encadena con otra compra
+      }
 
       if (!estado.reproduciendo) return;
 
       estado.temporizador = setTimeout(() => {
         estado.temporizador = null;
-        if (generacion === estado.generacion && estado.reproduciendo) {
+        if (meta.generacion === estado.generacion && estado.reproduciendo) {
           siguienteCompra();
         }
       }, 900);
@@ -369,10 +515,57 @@ function iniciarCompra(
   });
 }
 
+// Recorrido de ejemplo: no sale de las replicas. Se calcula con la canasta
+// elegida sobre la distribucion que se esta mostrando, para comparar la MISMA
+// compra entre AS-IS y TO-BE A.
+function iniciarDemo(ejemplo, { reproducir = false } = {}) {
+  if (!estado.escenario || !ejemplo) return;
+
+  let ruta;
+  try {
+    ruta = calcularRuta(ejemplo.categorias, estado.escenario, grafo);
+  } catch {
+    panel.mostrarAviso?.('No se pudo calcular el recorrido de ejemplo.');
+    return;
+  }
+
+  estado.demo = { ejemplo, ruta };
+  estado.reproduciendo = Boolean(reproducir);
+  animarCompra(ruta, ejemplo.categorias, {
+    indice: 0,
+    numero: 1,
+    total: 1,
+    replica: undefined,
+    totalReplicas: 0,
+    semilla: undefined,
+    ejemplo: true,
+    generacion: estado.generacion,
+  });
+  resaltarEstantes(estado.grupoPlano, idsRuta(ruta));
+}
+
 // Reproduce desde el punto donde esta o, si la compra ya termino, pasa a la
 // siguiente. La pausa solo detiene el dibujo: las metricas del modelo no cambian.
 function reproducir() {
   if (!estado.escenario) return;
+
+  if (estado.demo) {
+    if (estado.compraTerminada) {
+      iniciarDemo(estado.ejemplos[estado.ejemplo], { reproducir: true });
+      return;
+    }
+    estado.reproduciendo = true;
+    panel.actualizarReproductor({
+      indice: 0,
+      total: 1,
+      reproduciendo: true,
+      terminada: false,
+      replica: undefined,
+      totalReplicas: 0,
+    });
+    panel.marcarDemo(true);
+    return;
+  }
 
   if (estado.compraTerminada) {
     estado.reproduciendo = true;
@@ -400,6 +593,18 @@ function pausar({ actualizarPanel = true } = {}) {
     estado.temporizador = null;
   }
   if (actualizarPanel && estado.escenario) {
+    if (estado.demo) {
+      panel.actualizarReproductor({
+        indice: 0,
+        total: 1,
+        reproduciendo: false,
+        terminada: estado.compraTerminada,
+        replica: undefined,
+        totalReplicas: 0,
+      });
+      panel.marcarDemo(true);
+      return;
+    }
     const dia = estado.replicas[estado.replica];
     panel.actualizarReproductor({
       indice: estado.indiceCompra,
@@ -416,6 +621,7 @@ function pausar({ actualizarPanel = true } = {}) {
 // Pasa a la compra siguiente. Al terminar un dia, sigue con el primero del
 // dia siguiente; asi la reproduccion continua como en un videojuego.
 function siguienteCompra() {
+  if (estado.demo) return;
   if (!estado.escenario || estado.replicas.length === 0) return;
   if (estado.indiceCompra + 1 < estado.totalPorReplica) {
     iniciarCompra(
@@ -429,6 +635,7 @@ function siguienteCompra() {
 }
 
 function anteriorCompra() {
+  if (estado.demo) return;
   if (!estado.escenario || estado.replicas.length === 0) return;
   if (estado.indiceCompra > 0) {
     iniciarCompra(
@@ -445,24 +652,20 @@ function anteriorCompra() {
   );
 }
 
-function compraSiguiente() {
-  siguienteCompra();
-}
-
-function compraAnterior() {
-  anteriorCompra();
-}
-
 // Salta a una compra de la linea de tiempo. Conserva el estado de reproduccion:
 // si estaba pausado, queda pausado; si estaba corriendo, arranca de nuevo.
 function irACompra(indice) {
   if (!estado.escenario) return;
+  estado.demo = null;
+  panel.marcarDemo(false);
   iniciarCompra(estado.generacion, indice, estado.replica);
 }
 
 // Cambia de dia. Queda en pausa para poder mirar los datos con calma.
 function irAReplica(indice) {
   if (!estado.escenario) return;
+  estado.demo = null;
+  panel.marcarDemo(false);
   pausar({ actualizarPanel: false });
   iniciarCompra(estado.generacion, 0, indice);
 }
@@ -471,6 +674,12 @@ function cambiarVelocidad(valor) {
   estado.velocidad = valor;
   if (!estado.escenario) return;
   // La velocidad es solo visual; se reinicia la compra actual para aplicarla.
+  if (estado.demo) {
+    iniciarDemo(estado.ejemplos[estado.ejemplo], {
+      reproducir: estado.reproduciendo,
+    });
+    return;
+  }
   iniciarCompra(estado.generacion, estado.indiceCompra, estado.replica);
 }
 
@@ -504,28 +713,266 @@ window.addEventListener('keydown', (evento) => {
   }
 });
 
-// Mueve UNA categoria de un estante a otro. No mueve muebles: conserva el
-// numero total de apariciones de la categoria y solo cambia su ubicacion.
+// ----- Canastas de ejemplo y modo simple --------------------------------
+
+// Cambia la canasta de ejemplo. Si se esta mirando un recorrido de ejemplo, se
+// vuelve a calcular con la nueva canasta.
+function elegirEjemplo(indice) {
+  const ejemplo = estado.ejemplos[indice];
+  if (!ejemplo) return;
+  estado.ejemplo = indice;
+  panel.mostrarComparacion({ ejemplos: estado.ejemplos, seleccionado: indice });
+
+  if (estado.demo) {
+    iniciarDemo(ejemplo, { reproducir: estado.reproduciendo });
+  } else {
+    aplicarFocoEjemplo();
+  }
+}
+
+// Muestra en el 3D el recorrido de ejemplo de la MISMA canasta en el escenario
+// elegido. Primero cambia la distribucion si hace falta y despues dibuja.
+async function verEjemplo(id) {
+  const ejemplo = estado.ejemplos[estado.ejemplo];
+  if (!ejemplo) return;
+
+  // Ver un ejemplo y editar a la vez confunde: las marcas del editor y la ruta
+  // del ejemplo se pisan. Se sale del editor antes de dibujar el recorrido.
+  if (estado.modoEdicion) salirEdicion3d();
+
+  if (estado.id !== id) {
+    await cambiarEscenario(id);
+  }
+  if (!estado.escenario) return;
+  iniciarDemo(ejemplo);
+  panel.marcarDemo(true);
+}
+
+// Atenua los estantes que no participan de la canasta de ejemplo. Es solo una
+// ayuda visual del modo simple; no cambia el modelo.
+function aplicarFocoEjemplo() {
+  if (!estado.grupoPlano || estado.modoEdicion) return;
+  if (panel.obtenerModo() !== 'simple') {
+    resaltarEstantes(estado.grupoPlano, null);
+    return;
+  }
+  const ejemplo = estado.ejemplos[estado.ejemplo];
+  if (!ejemplo) return;
+
+  let ruta = estado.demo?.ruta;
+  if (!ruta) {
+    try {
+      ruta = calcularRuta(ejemplo.categorias, estado.escenario, grafo);
+    } catch {
+      ruta = null;
+    }
+  }
+  resaltarEstantes(estado.grupoPlano, ruta ? idsRuta(ruta) : null);
+}
+
+function idsRuta(ruta) {
+  return [...new Set(ruta.paradas.map((parada) => parada.estante))];
+}
+
+function cambiarModoPanel(modo) {
+  panel.marcarModo(modo);
+  if (estado.modoEdicion) return;
+
+  if (modo === 'simple') {
+    // En simple se muestra la canasta de ejemplo, para que la ruta dibujada y
+    // los estantes resaltados coincidan con la comparacion del panel.
+    iniciarDemo(estado.ejemplos[estado.ejemplo]);
+  } else {
+    estado.demo = null;
+    panel.marcarDemo(false);
+    if (estado.replicas.length > 0) {
+      iniciarCompra(estado.generacion, estado.indiceCompra, estado.replica);
+    }
+  }
+  aplicarFocoEjemplo();
+}
+
+// ----- Editor dentro del plano 3D ---------------------------------------
+
+function alternarEditor3d() {
+  if (estado.modoEdicion) {
+    salirEdicion3d();
+    return;
+  }
+  entrarEdicion3d();
+}
+
+function entrarEdicion3d() {
+  if (editor.estaAbierto()) {
+    editor.cerrar();
+    panel.marcarListaActiva(false);
+  }
+
+  estado.modoEdicion = true;
+  estado.seleccionEdicion = null;
+  estado.demo = null;
+  panel.marcarDemo(false);
+  pausar({ actualizarPanel: false });
+
+  // Vuelve a una compra normal para que la linea de la ruta no sea la del
+  // ejemplo mientras se edita.
+  if (estado.replicas.length > 0) {
+    iniciarCompra(estado.generacion, estado.indiceCompra, estado.replica);
+  }
+
+  editor3d.abrir();
+  panel.marcarEditorActivo(true);
+  panel.marcarListaActiva(false);
+  document.body.classList.add('editando-3d');
+  limpiarMarcas(estado.grupoPlano);
+
+  if (estado.estante3d) {
+    mostrarEstante3d(estado.estante3d);
+  }
+}
+
+function salirEdicion3d() {
+  if (!estado.modoEdicion) return;
+  estado.modoEdicion = false;
+  estado.seleccionEdicion = null;
+  editor3d.cerrar();
+  panel.marcarEditorActivo(false);
+  document.body.classList.remove('editando-3d');
+  limpiarMarcas(estado.grupoPlano);
+
+  // Al salir, el modo simple vuelve a mostrar la canasta de ejemplo para que la
+  // ruta dibujada coincida con la comparacion del panel.
+  if (panel.obtenerModo() === 'simple') {
+    iniciarDemo(estado.ejemplos[estado.ejemplo]);
+  } else if (estado.replicas.length > 0) {
+    iniciarCompra(estado.generacion, estado.indiceCompra, estado.replica);
+  }
+  aplicarFocoEjemplo();
+}
+
+function alternarEditorLista() {
+  if (estado.modoEdicion) salirEdicion3d();
+
+  if (editor.estaAbierto()) {
+    editor.cerrar();
+    panel.marcarListaActiva(false);
+    return;
+  }
+  pausar({ actualizarPanel: false });
+  editor.abrir(estado.distribucion);
+  panel.marcarListaActiva(true);
+}
+
+// Muestra en la tarjeta el estante tocado y lo marca en celeste.
+function mostrarEstante3d(id) {
+  if (!id || !estado.distribucion) return;
+  estado.estante3d = id;
+  const estante = buscarEstante(plano, id);
+  const categorias = estado.distribucion.estantes[id] ?? [];
+  editor3d.mostrarEstante(id, categorias, estante);
+  marcarEstantes(estado.grupoPlano, { seleccionado: id });
+}
+
+// El usuario toco una categoria de la tarjeta: se pintan los destinos validos
+// en verde y los invalidos en rojo. Si recibe null, se cancela la seleccion.
+function seleccionarCategoria3d(seleccion) {
+  if (!seleccion) {
+    estado.seleccionEdicion = null;
+    if (estado.estante3d) mostrarEstante3d(estado.estante3d);
+    else limpiarMarcas(estado.grupoPlano);
+    return;
+  }
+
+  const { desde, categoria } = seleccion;
+  const { validos, invalidos } = destinosCompatibles(
+    plano,
+    estado.distribucion,
+    { desde, categoria }
+  );
+
+  estado.seleccionEdicion = { desde, categoria };
+  // Rojo solo para los destinos fisicamente incompatibles (frio, techo, mueble
+  // exclusivo de frio). Los que simplemente ya tienen esa categoria quedan
+  // atenuados: no son un error del local, solo no hace falta mover nada alli.
+  const incompatibles = invalidos
+    .filter((item) => item.codigo !== 'duplicado')
+    .map((item) => item.id);
+  marcarEstantes(estado.grupoPlano, {
+    seleccionado: desde,
+    validos,
+    invalidos: incompatibles,
+  });
+  editor3d.pedirDestino({
+    desde,
+    categoria,
+    validos: validos.length,
+  });
+
+  if (validos.length === 0) {
+    editor3d.mostrarAviso(
+      'No hay un destino válido para esta categoría: los muebles compatibles ya la tienen o no cumplen la regla de frío.',
+      'error'
+    );
+  } else {
+    editor3d.mostrarAviso('');
+  }
+}
+
+// Clic sobre un estante del 3D. Si hay una categoria seleccionada, intenta
+// moverla; si no, solo muestra el estante y sus categorias.
+function clicEstante3d(id) {
+  if (!estado.modoEdicion || !estado.distribucion) return;
+
+  if (estado.seleccionEdicion) {
+    const { desde, categoria } = estado.seleccionEdicion;
+    if (id === desde) {
+      seleccionarCategoria3d(null);
+      return;
+    }
+
+    const resultado = moverCategoria({ desde, hasta: id, categoria });
+    if (resultado.ok) {
+      estado.seleccionEdicion = null;
+      estado.estante3d = id;
+      editor3d.limpiarDestino();
+      editor3d.mostrarAviso(
+        `Movido ${nombreCategoria(categoria)} a ${id}.`,
+        'ok'
+      );
+      mostrarEstante3d(id);
+    } else {
+      editor3d.mostrarAviso(resultado.mensaje, 'error');
+    }
+    return;
+  }
+
+  mostrarEstante3d(id);
+}
+
+// Sube por los padres del objeto tocado hasta encontrar el grupo del estante.
+function estanteDeObjeto(objeto) {
+  let actual = objeto;
+  while (actual) {
+    if (actual.userData?.estante) return actual.userData.estante;
+    actual = actual.parent;
+  }
+  return null;
+}
+
 function moverCategoria({ desde, hasta, categoria }) {
   if (!estado.distribucion) {
     return { ok: false, mensaje: 'Todavía no hay una distribución cargada.' };
   }
-  if (desde === hasta) {
-    return { ok: false, mensaje: 'Ese ya es el estante de origen.' };
-  }
+
+  const validacion = validarMovimiento(plano, estado.distribucion, {
+    desde,
+    hasta,
+    categoria,
+  });
+  if (!validacion.ok) return validacion;
 
   const origen = estado.distribucion.estantes[desde] ?? [];
   const destino = estado.distribucion.estantes[hasta] ?? [];
-
-  if (!origen.includes(categoria)) {
-    return { ok: false, mensaje: `El estante ${desde} no tiene esa categoría.` };
-  }
-  if (destino.includes(categoria)) {
-    return {
-      ok: false,
-      mensaje: `El estante ${hasta} ya tiene ${nombreCategoria(categoria)}.`,
-    };
-  }
 
   const nueva = clonar(estado.distribucion);
   nueva.estantes[desde] = origen.filter((c) => c !== categoria);
@@ -534,7 +981,11 @@ function moverCategoria({ desde, hasta, categoria }) {
   nueva.escenario = 'Personalizado';
   nueva.criterio = 'Distribución editada en la aplicación';
 
-  estado.historial.push(clonar(estado.distribucion));
+  estado.historial.push({
+    distribucion: clonar(estado.distribucion),
+    id: estado.id,
+    nombre: estado.nombre,
+  });
   if (estado.historial.length > 50) estado.historial.shift();
 
   aplicarDistribucion(nueva, { id: 'custom', nombre: 'Personalizado' });
@@ -546,7 +997,10 @@ function deshacer() {
     return { ok: false, mensaje: 'No hay cambios para deshacer.' };
   }
   const anterior = estado.historial.pop();
-  aplicarDistribucion(anterior, { id: 'custom', nombre: 'Personalizado' });
+  aplicarDistribucion(anterior.distribucion, {
+    id: anterior.id,
+    nombre: anterior.nombre,
+  });
   return { ok: true };
 }
 
@@ -574,16 +1028,6 @@ function guardarPropuesta() {
   enlace.click();
   enlace.remove();
   URL.revokeObjectURL(url);
-}
-
-function alternarEditor() {
-  if (editor.estaAbierto()) {
-    editor.cerrar();
-    panel.marcarEditorActivo(false);
-    return;
-  }
-  editor.abrir(estado.distribucion);
-  panel.marcarEditorActivo(true);
 }
 
 function clonar(objeto) {

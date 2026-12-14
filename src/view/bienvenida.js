@@ -23,8 +23,9 @@ export function crearBienvenida({ alElegirEscenario = () => {} } = {}) {
           <div class="bienvenida-eyebrow">Pulpería FDTEULP · Modelado y Simulación</div>
           <h2 id="bienvenida-titulo">¿Qué hace este simulador?</h2>
           <p class="bienvenida-intro">
-            Compara la distribución actual del local con dos propuestas para
-            reducir la distancia y el tiempo que camina un cliente por compra.
+            Abre en <strong>modo simple</strong>: muestra una compra de ejemplo
+            y la compara en el local actual y en la propuesta TO-BE A. Si
+            quieres ver todas las métricas, cambia a modo técnico.
           </p>
         </div>
       </div>
@@ -62,13 +63,15 @@ export function crearBienvenida({ alElegirEscenario = () => {} } = {}) {
       <div class="bienvenida-como">
         <h3>Cómo leer la simulación</h3>
         <ol>
-          <li>Elige un escenario: <strong>AS-IS</strong> es el local actual; <strong>TO-BE A</strong> y <strong>B</strong> son propuestas.</li>
-          <li>Elige una <strong>réplica</strong> (un día simulado) y una <strong>compra</strong> en la línea de tiempo.</li>
-          <li>Pulsa <strong>Reproducir</strong>. La línea amarilla es el recorrido y el panel muestra por qué estantes pasó.</li>
+          <li>En <strong>modo simple</strong>, elige una canasta de ejemplo y compara la misma compra en AS-IS y TO-BE A.</li>
+          <li>Pulsa <strong>Reproducir</strong> para ver el recorrido. Los estantes que no participan se atenúan.</li>
+          <li>Pasa a <strong>modo técnico</strong> para elegir réplica (día), compra, velocidad y ver todas las métricas.</li>
+          <li>Pulsa <strong>Editar en el plano 3D</strong> para tocar un estante, elegir una categoría y moverla a otro estante.</li>
         </ol>
         <p class="bienvenida-nota">
           Los números del panel son promedios de 30 réplicas × 45 compras.
-          La velocidad de la animación no cambia el modelo.
+          La velocidad de la animación no cambia el modelo. El editor respeta
+          los muebles de frío y el techo de plástico amarillo.
         </p>
       </div>
 

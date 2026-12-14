@@ -19,7 +19,9 @@ es un recordatorio de lo que falta medir o confirmar.
 | 10 | Observación de filas y de la caja usada | 2.3, 4 | Falta: hoy se paga en el nodo más cercano (P1/P1W/P2) |
 | 11 | Fotografías del local | Anexos | Falta |
 | 12 | Diagrama de flujo definitivo | 2.2 | **Hecho:** Figura 1 del Word; reemplazar si la carrera exige otro formato |
-| 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | **Hecho:** Figura A1 del Word y `docs/evidencias/etapa17_panel_ventana.png` |
+| 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | **Hecho:** Figura A1 del Word y capturas de las etapas 17 y 21 |
+| 14 | Tipo real de cada mueble (refrigerado, congelador, góndola) | 3.1, 3.2 | Falta: hoy son SUPUESTOS; confirmar sobre todo T2 |
+| 15 | Extensión exacta del techo de plástico amarillo entre I4 e I5A | 3.1, 3.2 | Falta: hoy se marca como restricción para fríos, sin medidas |
 
 ## Secciones escritas con datos pendientes
 
@@ -179,3 +181,31 @@ grandes.
 
 Estos cambios son solo de presentación: **no modifican el modelo ni los
 resultados**. Las capturas de la interfaz se guardan en `docs/evidencias/`.
+
+## Actualización de la etapa 21 (modo simple y edición en el 3D)
+
+La aplicación abre en **modo simple**: compara una **misma canasta de ejemplo**
+en AS-IS y TO-BE A, muestra el ahorro y deja las métricas técnicas en un segundo
+plano. El botón **Modo simple / Modo técnico** cambia entre las dos vistas. Las
+canastas de ejemplo son **DATOS DE PRUEBA** (no ventas observadas).
+
+La edición ahora ocurre **dentro del plano 3D**: se toca un estante, se elige
+una categoría y se toca el destino. Los destinos válidos se pintan en verde y
+los incompatibles en rojo. El editor respeta los muebles de frío y el techo de
+plástico amarillo:
+
+- `CARNES` refrigerado y `HELADOS` congelador: no se intercambian con góndolas
+  normales.
+- `T2` refrigerado/mixto: **SUPUESTO**.
+- `I4` e `I5A` bajo techo de plástico: no admiten productos fríos.
+- Solo `congelados` exige frío; `lacteos` se trata como normal.
+
+Estas reglas no cambian la simulación ni los resultados. Las capturas están en
+`docs/evidencias/etapa21_modo_simple.png` y
+`docs/evidencias/etapa21_edicion_3d.png`.
+
+Pendiente de confirmar con el autor:
+
+- Tipo real de cada mueble (sobre todo T2: ¿refrigerado, mixto o góndola?).
+- Extensión exacta del techo de plástico amarillo entre I4 e I5A.
+- Si `lacteos` necesita frío en todos los casos o solo en algunos productos.

@@ -5,7 +5,8 @@
     "largo_local_m": 13.1,
     "distancia_de_parada_al_estante_m": "0.23 a 0.40",
     "ancho_pasillo_aprox_m": "0.8 a 1.7",
-    "nota": "Las medidas salen del plano actualizado. El largo de 13.1 m es la escala que resulta de fijar el ancho en 6 m; falta confirmarlo con cinta metrica."
+    "nota": "Las medidas salen del plano actualizado. El largo de 13.1 m es la escala que resulta de fijar el ancho en 6 m; falta confirmarlo con cinta metrica.",
+    "tipos_estante": "CARNES es refrigerado y HELADOS es congelador. T2 se marca como refrigerado porque guarda lacteos y congelados, pero es un SUPUESTO. I4 e I5A estan bajo el techo de plastico amarillo y no admiten productos que necesiten frio. El resto son gondolas normales. Estas reglas se usan solo en el editor para no proponer movimientos fisicamente imposibles; no cambian la simulacion."
   },
   "dimensiones_m": { "ancho": 6.0, "largo": 13.1 },
   "contorno_m": [[0, 0], [0, 13.1], [6.0, 13.1], [6.0, 3.2], [2.58, 3.2], [2.58, 0]],
@@ -18,18 +19,18 @@
   "muro_central": { "x_min": 2.3, "x_max": 3.97, "y_min": 9.97, "y_max": 10.01, "nota": "separa I2 (delante) de I3 (detras)" },
   "estantes": [
     { "id": "T1", "cx": 1.48, "cy": 12.87, "largo": 1.66, "prof": 0.5, "orient": "H", "nodo_parada": "N_TC1", "zona": "fila del fondo" },
-    { "id": "T2", "cx": 3.14, "cy": 12.87, "largo": 1.66, "prof": 0.5, "orient": "H", "nodo_parada": "N_TC2", "zona": "fila del fondo" },
+    { "id": "T2", "cx": 3.14, "cy": 12.87, "largo": 1.66, "prof": 0.5, "orient": "H", "nodo_parada": "N_TC2", "zona": "fila del fondo", "tipo": "refrigerado", "mixto": true, "nota": "SUPUESTO: se marca refrigerado porque hoy guarda lacteos y congelados. Confirmar con el autor si es una gondola normal o un mueble de frio." },
     { "id": "T3", "cx": 4.76, "cy": 12.87, "largo": 1.57, "prof": 0.5, "orient": "H", "nodo_parada": "N_TC3", "zona": "fila del fondo" },
     { "id": "I1A", "cx": 2.855, "cy": 11.43, "largo": 0.83, "prof": 0.55, "orient": "V", "nodo_parada": "N_I1A", "zona": "isla superior, mitad izquierda" },
     { "id": "I1B", "cx": 3.38, "cy": 11.43, "largo": 0.83, "prof": 0.5, "orient": "V", "nodo_parada": "N_I1B", "zona": "isla superior, mitad derecha" },
     { "id": "I2", "cx": 3.135, "cy": 10.22, "largo": 1.67, "prof": 0.42, "orient": "H", "nodo_parada": "N_I2", "zona": "sobre el muro central" },
     { "id": "I3", "cx": 3.135, "cy": 9.76, "largo": 1.67, "prof": 0.42, "orient": "H", "nodo_parada": "N_MB1", "zona": "bajo el muro central" },
-    { "id": "I4", "cx": 2.45, "cy": 8.06, "largo": 1.42, "prof": 0.4, "orient": "V", "nodo_parada": "N_I4", "zona": "estante vertical suelto" },
-    { "id": "CARNES", "cx": 2.51, "cy": 6.23, "largo": 1.38, "prof": 0.52, "orient": "H", "nodo_parada": "N_CA", "zona": "carnes congeladas" },
+    { "id": "I4", "cx": 2.45, "cy": 8.06, "largo": 1.42, "prof": 0.4, "orient": "V", "nodo_parada": "N_I4", "zona": "estante vertical suelto", "techo_plastico": true, "nota": "Esta bajo el techo de plastico amarillo entre I4 e I5A. Puede guardar productos normales, pero no conviene poner alli productos que necesiten frio." },
+    { "id": "CARNES", "cx": 2.51, "cy": 6.23, "largo": 1.38, "prof": 0.52, "orient": "H", "nodo_parada": "N_CA", "zona": "carnes congeladas", "tipo": "refrigerado", "solo_frio": true, "nota": "Mueble de carnes refrigeradas. Por su tipo no se puede cambiar por una gondola normal: solo admite productos que necesitan frio." },
     { "id": "ELECTRO", "cx": 4.57, "cy": 3.55, "largo": 2.69, "prof": 0.46, "orient": "H", "nodo_parada": "N_ELEC", "zona": "electrodomesticos" },
     { "id": "SNACKS", "cx": 0.225, "cy": 2.95, "largo": 0.61, "prof": 0.41, "orient": "V", "nodo_parada": "N_SNA", "zona": "vestibulo" },
     { "id": "GALLETAS", "cx": 0.235, "cy": 2.06, "largo": 0.8, "prof": 0.45, "orient": "V", "nodo_parada": "N_GAL", "zona": "vestibulo" },
-    { "id": "HELADOS", "cx": 2.305, "cy": 2.03, "largo": 0.86, "prof": 0.43, "orient": "V", "nodo_parada": "N_HEL", "zona": "vestibulo" },
+    { "id": "HELADOS", "cx": 2.305, "cy": 2.03, "largo": 0.86, "prof": 0.43, "orient": "V", "nodo_parada": "N_HEL", "zona": "vestibulo", "tipo": "congelador", "solo_frio": true, "nota": "Congelador de helados. Por su tipo no se puede cambiar por una gondola normal: solo admite productos que necesitan frio." },
     { "id": "PAN", "cx": 0.155, "cy": 0.54, "largo": 1.08, "prof": 0.31, "orient": "V", "nodo_parada": "N_PAN", "zona": "entrada, pan casero" },
     { "id": "L1", "cx": 0.3, "cy": 12.02, "largo": 1.2, "prof": 0.6, "orient": "V", "nodo_parada": "E11", "zona": "columna izquierda" },
     { "id": "L2", "cx": 0.3, "cy": 10.695, "largo": 1.45, "prof": 0.6, "orient": "V", "nodo_parada": "E10", "zona": "columna izquierda" },
@@ -41,7 +42,7 @@
     { "id": "R3", "cx": 5.75, "cy": 9.295, "largo": 1.35, "prof": 0.5, "orient": "V", "nodo_parada": "N_RR3", "zona": "columna derecha" },
     { "id": "R4", "cx": 5.75, "cy": 7.955, "largo": 1.33, "prof": 0.5, "orient": "V", "nodo_parada": "N_RR2", "zona": "columna derecha" },
     { "id": "R5", "cx": 5.75, "cy": 6.58, "largo": 1.42, "prof": 0.5, "orient": "V", "nodo_parada": "N_RR1", "zona": "columna derecha" },
-    { "id": "I5A", "cx": 4.045, "cy": 8.21, "largo": 1.16, "prof": 0.59, "orient": "V", "nodo_parada": "N_I5A", "zona": "estante vertical largo, mitad superior" },
+    { "id": "I5A", "cx": 4.045, "cy": 8.21, "largo": 1.16, "prof": 0.59, "orient": "V", "nodo_parada": "N_I5A", "zona": "estante vertical largo, mitad superior", "techo_plastico": true, "nota": "Esta bajo el techo de plastico amarillo entre I4 e I5A. Puede guardar productos normales, pero no conviene poner alli productos que necesiten frio." },
     { "id": "I5B", "cx": 4.045, "cy": 7.015, "largo": 1.23, "prof": 0.59, "orient": "V", "nodo_parada": "N_I5B", "zona": "estante vertical largo, mitad inferior" }
   ],
   "obstaculos": [

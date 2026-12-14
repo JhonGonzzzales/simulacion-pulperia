@@ -106,10 +106,12 @@ Qué decir de cada archivo, en lenguaje simple.
 
 *¿Cómo se entiende la aplicación sin leer el informe?*
 > "Al abrir aparece una guía con tres pasos: el problema, el criterio y la
-> solución. El panel explica en texto qué significa el escenario elegido y
-> muestra primero cuántos metros y segundos se ahorran. Debajo están los
-> promedios. La leyenda aclara qué es la línea amarilla, los nodos, los pagos y
-> cada color de categoría. La guía se puede volver a abrir con el botón Guía."
+> solución. Después queda el **modo simple**: una misma canasta de ejemplo,
+> comparada en el local actual y en la propuesta TO-BE A, con los metros,
+> los segundos y el ahorro. Si se quiere el detalle, el botón **Modo técnico**
+> muestra la réplica, la línea de tiempo, la velocidad y las medias con
+> desviación. La leyenda aclara la línea amarilla, los nodos, los pagos y cada
+> color de categoría. La guía se puede volver a abrir con el botón Guía."
 
 *¿Por qué el cliente va a la parada más cercana y no a la más lejana primero?*
 > "Porque representa el comportamiento real: uno va tomando lo que le queda más
@@ -187,6 +189,56 @@ Qué decir de cada archivo, en lenguaje simple.
 
 ---
 
+## Modo simple y edición en el 3D (etapa 21)
+
+*¿Por qué comparas una sola canasta y no el promedio?*
+> "Porque el promedio mezcla compras distintas y es difícil de interpretar. En
+> el modo simple se elige una canasta de ejemplo y se calcula **la misma
+> canasta** en AS-IS y en TO-BE A. Así la diferencia de metros y segundos se
+> debe solo a la ubicación. Las canastas de ejemplo son DATOS DE PRUEBA, no
+> ventas observadas. Los promedios de 30 réplicas siguen en el modo técnico."
+
+*¿Por qué se puede editar dentro del 3D y no solo en una lista?*
+> "Porque el usuario pidió una interacción tipo juego y porque la decisión es
+> espacial: conviene ver el mueble y el pasillo mientras se decide. Se toca un
+> estante del dibujo, se elige una categoría y se toca el destino. El editor en
+> lista queda como opción secundaria en el modo técnico."
+
+*¿Por qué algunos destinos se ponen rojos?*
+> "Porque el movimiento sería físicamente imposible. Los congelados no pueden ir
+> a una góndola normal ni a un estante bajo el techo de plástico amarillo. Los
+> muebles exclusivos de frío, como CARNES y HELADOS, tampoco aceptan productos
+> normales. El color rojo y el aviso salen de las mismas reglas que usa el
+> editor en lista; no son una decisión visual aparte."
+
+*¿Qué pasa si muevo el congelador de helados a un pasillo normal?*
+> "No se permite. HELADOS es un congelador y CARNES es un mueble refrigerado:
+> por su tipo no se pueden intercambiar con una góndola normal. Lo que sí se
+> puede mover es la **categoría** `congelados` entre muebles de frío compatibles.
+> El modelo evalúa qué categoría está en cada estante, no cambia el mueble de
+> lugar."
+
+*¿Qué es el techo de plástico amarillo y cómo lo modelaste?*
+> "Es el techo que está entre I4 e I5A. No es apto para productos que necesitan
+> frío. El plano marca esos dos estantes con `techo_plastico` y el editor
+> rechaza llevar fríos allí. La extensión exacta del techo es un SUPUESTO:
+> falta confirmarla con el autor. No afecta la simulación, solo la validación
+> del editor."
+
+*¿Por qué T2 es un mueble mixto?*
+> "Porque hoy guarda lácteos y congelados, así que se marcó como refrigerado.
+> Pero no está confirmado si es un mueble de frío o una góndola normal; por eso
+> se permite mover productos normales también. Es un SUPUESTO declarado en
+> `data/plano_asis.json` y en `docs/decisiones.md`."
+
+*¿El editor cambia los resultados del informe?*
+> "No. Mover una categoría en la app muestra el efecto en pantalla, pero no
+> reescribe los archivos `data/asignacion_*.json` ni los resultados. Para dejar
+> una propuesta hay que pulsar **Guardar propuesta** y usar ese JSON como
+> entrada; los números del informe siguen saliendo de los archivos versionados."
+
+---
+
 ## Etapas 1 a 7: historial
 
 Las primeras etapas construyeron la base del proyecto. El modelo de 8 zonas y
@@ -218,6 +270,7 @@ se usan en el informe.
 | Plano 6 × 13,1 m en L | Aproximado, desde el croquis actualizado |
 | Categorías | 11 comerciales + `pan` como punto de venta (catálogo real) |
 | Distribución AS-IS | Real en 23 estantes; L4, L5 y R5 libres |
+| Tipos de mueble del editor | SUPUESTO: CARNES refrigerado, HELADOS congelador, T2 mixto, I4/I5A bajo techo de plástico |
 | Rotación de 30 días | Real (378 productos, 6.176 unidades) |
 | Distribuciones TO-BE | Propuestas de prueba (A y B) |
 | Canastas | 45 canastas calibradas con la rotación (SUPUESTO) |

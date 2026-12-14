@@ -9,7 +9,7 @@ recorrido de compra de los clientes de la Pulpería FDTEULP para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: etapas 1 a 20 completadas
+## Estado actual: etapas 1 a 21 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local.
 - **Etapa 2:** las zonas se leen de un JSON y se dibujan con etiqueta.
@@ -55,6 +55,11 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   ahorro en el panel, leyenda de colores, controles de cámara, logo de la
   pulpería en el panel y en la pared del local, nodos más grandes y etiquetas
   más cortas para que el plano se entienda sin leer el informe.
+- **Etapa 21:** **modo simple** por defecto, comparación de una **misma canasta**
+  entre AS-IS y TO-BE A, y **edición dentro del plano 3D**: se toca un estante,
+  se elige una categoría y se toca el destino. El editor pinta en verde los
+  destinos válidos y en rojo los incompatibles, y respeta los muebles de frío y
+  el techo de plástico amarillo.
 
 La **distribución AS-IS ya es la del local**, salvo L4, L5 y R5, que el autor
 todavía no asignó y se dejan libres. Las **canastas** se calibraron con las
@@ -147,6 +152,12 @@ vista y acercar con la rueda; los botones de la esquina inferior derecha
 permiten acercar, alejar, volver a la vista general y mostrar u ocultar nodos y
 etiquetas.
 
+La aplicación abre en **modo simple**: compara la **misma canasta de ejemplo**
+en el local actual (AS-IS) y en la propuesta TO-BE A, y deja en segundo plano
+las métricas técnicas. El botón **Modo simple / Modo técnico** cambia entre las
+dos vistas: la técnica conserva réplica, línea de tiempo, velocidad y tabla de
+promedios. La preferencia se guarda en el navegador.
+
 Para ejecutar las pruebas de la lógica (no necesitan navegador):
 
 ```bash
@@ -192,7 +203,12 @@ Para comprobar que compila para producción (opcional):
 
 ```bash
 npm run build
+npm run preview
 ```
+
+La compilación copia `data/` dentro de `dist/`, así que la versión estática
+también encuentra el plano y las canastas. `npm run dev` sigue siendo la forma
+recomendada para trabajar.
 
 Para regenerar las figuras del informe (requiere Python con Pillow):
 
@@ -242,6 +258,7 @@ index.html    página que carga el programa
 | `src/sim/rng.js` | Generador de números aleatorios con semilla (mulberry32). |
 | `src/sim/canastas.js` | Convierte el texto de `canastas.csv` en una lista de canastas. |
 | `src/sim/metricas.js` | Promedio y desviación estándar muestral. |
+| `src/sim/estantes.js` | Tipo de mueble y reglas físicas del editor: frío, mueble exclusivo de frío y techo de plástico. No interviene en el cálculo de rutas. |
 | `data/plano_asis.json` | Plano 6 × 13,1 m en L: 45 nodos, 28 polilíneas, 26 estantes con su `nodo_parada`, muro, casilleros y cajas con sus nodos de pago. |
 | `data/asignacion_asis.json` | **AS-IS real confirmado:** estante → categorías del levantamiento. L4, L5 y R5 quedan libres porque el autor no indicó su contenido. |
 | `data/asignacion_tobe_a.json` | **DATOS DE PRUEBA:** TO-BE A, categorías de mayor rotación cerca de la entrada. |
@@ -255,20 +272,24 @@ index.html    página que carga el programa
 | `plano_asis.png` | Imagen del plano corregido (6 × 13,1 m) usada como referencia visual. |
 | `src/view/escena.js` | Escena, cámara, luces, renderer y bucle de dibujo. |
 | `src/view/local.js` | Dibuja el piso, la cuadrícula de 1 m y la pared del fondo con el logo de la pulpería. |
-| `src/view/plano3d.js` | Dibuja pasillos, muro, estantes (con una o varias categorías), cajas, nodos de pago, entrada y etiquetas cortas. |
+| `src/view/plano3d.js` | Dibuja pasillos, muro, estantes (con una o varias categorías), cajas, nodos de pago, entrada y etiquetas cortas. También ilumina la ruta y marca los destinos del editor. |
 | `src/view/clientes.js` | Cliente 3D, camino por nodos, ruta dibujada y animación con velocidad visual. |
 | `src/view/nombres.js` | Nombres completos y nombres cortos para mostrar las categorías (11 rubros + pan). |
 | `src/view/colores.js` | Colores de las categorías para el 3D y el editor. |
 | `src/view/bienvenida.js` | Pantalla de bienvenida y guía: problema, criterio, solución y cómo leer la simulación. |
 | `src/view/vista.js` | Controles flotantes para acercar, alejar, volver a la vista general y ocultar nodos o etiquetas. |
-| `src/view/editor.js` | Editor de distribución: arrastrar categorías, deshacer, volver al AS-IS y guardar JSON. |
-| `src/view/panel.js` | Reproductor HTML: escenarios, explicación, impacto del ahorro, métricas, réplica, línea de tiempo, velocidad, leyenda y datos de la compra elegida. |
-| `src/main.js` | Une las piezas, maneja la guía, el reproductor (pausa, réplica, compra, velocidad y atajos), la visibilidad de nodos y el dibujo. |
+| `src/view/editor.js` | Editor de distribución en lista: arrastrar categorías, deshacer, volver al AS-IS y guardar JSON. |
+| `src/view/editor3d.js` | Tarjeta del editor dentro del 3D: estante tocado, categorías, destino, avisos y acciones. |
+| `src/view/panel.js` | Panel HTML: modo simple/técnico, comparación de la misma canasta, escenarios, explicación, impacto del ahorro, métricas, réplica, línea de tiempo, velocidad, leyenda y datos de la compra elegida. |
+| `src/main.js` | Une las piezas, maneja la guía, el reproductor, la comparación de ejemplos, la edición por raycasting en el 3D, la visibilidad de nodos y el dibujo. |
+| `vite.config.js` | Copia `data/` a `dist/` al compilar, para que la versión estática también cargue el plano y las canastas. |
 | `tests/grafo.test.js` | Pruebas del grafo y Dijkstra, incluidos los 9,70 m y 1,43 m calculados a mano. |
 | `tests/geometria.test.js` | Comprueba que los pasillos no crucen muebles, que las paradas tengan holgura y que cajas y estantes no se superpongan. |
 | `tests/ruta.test.js` | Pruebas de la ruta: estantes con varias categorías, categorías en varios estantes y los tres archivos reales. |
 | `tests/simulacion.test.js` | Pruebas de réplicas y resumen: repetibilidad, pagos, visitas por estante y por categoría. |
 | `tests/metricas.test.js` | Pruebas de promedio y desviación estándar. |
+| `tests/estantes.test.js` | Pruebas de las reglas físicas del editor: frío, techo, mueble mixto y destinos válidos. |
+| `tests/ejemplos.test.js` | Comprueba los números de las canastas de ejemplo del modo simple (misma canasta en AS-IS y TO-BE A). |
 | `scripts/recorrido_ejemplo.js` | Recorrido de una canasta por terminal, con nodos y distancias. |
 | `scripts/replicas.js` | Réplicas del AS-IS y `docs/resultados_asis.csv`. |
 | `scripts/comparar.js` | Comparación de los tres escenarios y CSV de resultados, visitas y pagos. |
@@ -283,6 +304,8 @@ index.html    página que carga el programa
 | `docs/evidencias/etapa16_editor_3d.png` | Captura de la vista 3D desde la entrada con el editor de distribución abierto. |
 | `docs/evidencias/etapa17_panel_ventana.png` | Captura del panel arrastrable y el editor con la vista desde la entrada. |
 | `docs/evidencias/etapa17_responsive.png` | Captura de la interfaz en una pantalla móvil. |
+| `docs/evidencias/etapa21_modo_simple.png` | Captura del modo simple con la comparación de la misma canasta en AS-IS y TO-BE A. |
+| `docs/evidencias/etapa21_edicion_3d.png` | Captura del editor dentro del 3D con un estante elegido y los destinos válidos en verde. |
 
 ## Cómo cambiar la distribución
 
@@ -313,6 +336,25 @@ cambia es la distribución de categorías, en `data/asignacion_*.json`:
 - Para agregar un escenario, crear otro archivo con la misma estructura y
   sumarlo a `ESCENARIOS` en `src/main.js`.
 
+### Reglas físicas del editor (etapa 21)
+
+El plano trae el **tipo de mueble** de cada estante. Son un **SUPUESTO** hasta
+que el autor los confirme:
+
+- `CARNES` es un mueble **refrigerado** y `HELADOS` un **congelador**. Por su
+  tipo no se pueden intercambiar con una góndola normal: solo admiten productos
+  que necesitan frío.
+- `T2` se marca como **refrigerado/mixto** porque hoy guarda lácteos y
+  congelados, pero es un **SUPUESTO**.
+- `I4` e `I5A` están bajo el **techo de plástico amarillo**. Admiten productos
+  normales, pero no conviene poner allí productos que necesiten frío.
+- El resto son góndolas normales.
+- Solo `congelados` exige frío en el modelo actual. `lacteos` se trata como
+  producto normal para no invalidar la distribución AS-IS.
+
+Estas reglas se aplican **solo en el editor**. No cambian la simulación ni los
+resultados del informe: evitan que el usuario proponga un movimiento imposible.
+
 ## Supuestos (deben verificarse en el local)
 
 Están listados en `docs/decisiones.md`:
@@ -323,6 +365,12 @@ Están listados en `docs/decisiones.md`:
 - La distribución **AS-IS es real** en los estantes que el autor confirmó. L4,
   L5 y R5 están en el plano pero **sin categoría asignada**: se dejan libres y
   no se les inventa contenido. Quedan dudas menores sobre T2 y mascotas.
+- Los **tipos de mueble** del editor son un **SUPUESTO**: `CARNES` refrigerado,
+  `HELADOS` congelador, `T2` refrigerado/mixto (guarda lácteos y congelados) y
+  el resto góndolas normales. Falta confirmar T2 con el autor.
+- El **techo de plástico amarillo** está entre I4 e I5A. El modelo no lo mide:
+  se toma como una restricción para no poner productos fríos en esos estantes.
+  Falta confirmar su extensión exacta.
 - El **pan casero** es abarrotes en la contabilidad, pero el modelo lo separa
   como categoría `pan` porque tiene su propio punto de venta en la entrada. Si
   se dejara dentro de abarrotes, todas las compras de abarrotes irían al
@@ -393,7 +441,17 @@ amarilla es la ruta exacta del grafo (`ruta.camino`).
 
 ### Panel de información
 
-Arriba a la izquierda:
+Arriba a la izquierda. En **modo simple** muestra solo lo necesario para
+entender el problema:
+
+- **La misma compra en dos distribuciones:** una canasta de ejemplo (por
+  defecto pan casero + abarrotes + bebidas) con sus metros y segundos en AS-IS
+  y en TO-BE A, más el ahorro. El selector cambia a otra canasta de ejemplo.
+- **Ver en AS-IS / Ver en TO-BE A:** dibuja en el 3D el recorrido de esa misma
+  canasta en la distribución elegida. Los estantes de la ruta se iluminan.
+- **Reproductor reducido:** solo reproducir/pausar y el recorrido de ejemplo.
+
+En **modo técnico** aparecen todos los controles:
 
 - **Botones AS-IS / TO-BE A / TO-BE B:** cambian la distribución; el plano y la
   lógica son los mismos.
@@ -413,19 +471,30 @@ reajusta si cambia el tamaño de la ventana.
 
 ### Editor de distribución
 
-El botón **Editar distribución** abre una ventana a la derecha con los 26
-estantes y sus categorías.
+Hay dos formas de editar; las dos cambian **qué categorías tiene cada estante**,
+no mueven muebles y recalculan todo al instante.
 
-- En escritorio, se **arrastra** una categoría de un estante a otro.
-- En móvil, se **toca** la categoría y después el estante de destino.
-- Al soltar, se recalcula el escenario completo: plano 3D, ruta, distancia,
-  tiempo y % de mejora contra el AS-IS.
+**Editar en el plano 3D (recomendado).** El botón **Editar en el plano 3D** abre
+una tarjeta de "modo juego":
+
+1. Se toca un **estante** en el dibujo. La tarjeta muestra su tipo (góndola
+   normal, refrigerado, congelador o techo de plástico) y sus categorías.
+2. Se toca una **categoría**. En el 3D, los destinos válidos se iluminan en
+   verde y los incompatibles en rojo.
+3. Se toca el **estante de destino**. Si el movimiento es válido, se aplica; si
+   no, aparece el motivo (frío, techo de plástico, categoría duplicada o mueble
+   exclusivo de frío).
+4. **Deshacer**, **Volver al AS-IS** y **Guardar propuesta** funcionan igual
+   que en el editor en lista.
+
+El botón **Lista** (solo visible en modo técnico) abre el editor anterior:
+
+- En escritorio se **arrastra** una categoría de un estante a otro; en móvil se
+  **toca** la categoría y después el estante de destino.
 - **Deshacer** vuelve al movimiento anterior; **Volver al AS-IS** carga la
   distribución real; **Guardar propuesta** descarga un JSON con el formato de
   `data/asignacion_*.json`.
-- El editor no mueve muebles: cambia qué categorías tiene cada estante, que es
-  la decisión que se quiere evaluar. Tampoco permite duplicar una categoría en
-  el mismo estante.
+- Tampoco permite duplicar una categoría en el mismo estante.
 
 ### Interfaz responsive
 

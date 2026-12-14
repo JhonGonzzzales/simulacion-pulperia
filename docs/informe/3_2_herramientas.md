@@ -75,6 +75,45 @@ El 3D incorpora el logo de la pulpería en la pared del fondo y en el panel, y
 controles para acercar, alejar, volver a la vista general y ocultar nodos o
 etiquetas.
 
+## Modo simple y modo técnico
+
+Para que la herramienta se entienda a la primera, la aplicación abre en **modo
+simple**. En lugar de mostrar todas las métricas, compara una **misma canasta
+de ejemplo** en dos distribuciones: el local actual (AS-IS) y la propuesta
+TO-BE A. El panel indica los metros, los segundos y el ahorro de esa compra, y
+permite dibujar el recorrido en el 3D con **Ver en AS-IS** o **Ver en TO-BE A**.
+Las canastas de ejemplo son **DATOS DE PRUEBA**: no son ventas observadas, sino
+compras típicas elegidas para explicar el efecto de la ubicación.
+
+El botón **Modo simple / Modo técnico** cambia a la vista completa: réplica
+(día), línea de tiempo de 45 compras, velocidad visual, promedios con desviación
+estándar, visitas y datos de la compra. La preferencia se guarda en el
+navegador. En ambos modos la simulación arranca **en pausa** y los resultados
+del modelo no cambian.
+
+## Edición dentro del plano 3D
+
+La edición no se limita a una lista aparte. Con **Editar en el plano 3D** el
+usuario toca un estante del dibujo, ve su tipo de mueble y sus categorías, elige
+una categoría y toca el estante de destino. Los destinos válidos se iluminan en
+verde y los incompatibles en rojo. El movimiento se aplica solo si pasa las
+reglas físicas; si no, la tarjeta explica el motivo.
+
+Las reglas se apoyan en la metadata del plano (`data/plano_asis.json`):
+
+- `CARNES` es un mueble **refrigerado** y `HELADOS` un **congelador**; por su
+  tipo no se intercambian con una góndola normal.
+- `T2` se marca como refrigerado/mixto porque guarda lácteos y congelados, pero
+  es un **SUPUESTO**.
+- `I4` e `I5A` están bajo el **techo de plástico amarillo**: admiten productos
+  normales, pero no productos que necesiten frío.
+- Solo la categoría `congelados` exige frío en el modelo actual; `lacteos` se
+  trata como normal para no invalidar la distribución AS-IS.
+
+Estas reglas son solo para el editor: evitan proponer movimientos imposibles,
+pero no alteran el cálculo de rutas ni los resultados del informe. El editor
+mantiene **Deshacer**, **Volver al AS-IS** y **Guardar propuesta**.
+
 ## Uso de asistencia con inteligencia artificial
 
 Para escribir y depurar el código se usó un agente de código como apoyo. El

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/img/logo.png" />
     <title>Simulacion 3D - Pulperia</title>
     <style>
       /* El lienzo 3D ocupa toda la ventana del navegador. */
@@ -47,6 +48,7 @@
 
       .panel-cabecera {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
         gap: 8px;
@@ -61,6 +63,7 @@
         font-size: 14px;
         font-weight: 600;
         letter-spacing: 0.3px;
+        white-space: nowrap;
       }
 
       .panel-marca {
@@ -92,6 +95,7 @@
         display: flex;
         gap: 3px;
         flex: 0 0 auto;
+        margin-left: auto;
       }
 
       .panel-acciones button {
@@ -983,6 +987,464 @@
         color: #9aa4b0;
       }
 
+      /* Modo simple: comparacion de una misma canasta y menos numeros. */
+      .panel-acciones .panel-modo {
+        width: auto;
+        padding: 0 8px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .comparador {
+        display: none;
+        margin: 0 0 12px;
+        padding: 10px;
+        border: 1px solid #2f6fb5;
+        border-radius: 8px;
+        background: #182634;
+      }
+
+      .panel.modo-simple .comparador {
+        display: block;
+      }
+
+      .comparador-cabecera {
+        margin-bottom: 8px;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .comparador-elegir {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        margin-bottom: 8px;
+        color: #9aa4b0;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+
+      .selector-ejemplo {
+        width: 100%;
+        padding: 4px 6px;
+        border: 1px solid #3a414b;
+        border-radius: 5px;
+        background: #232931;
+        color: #cfd6df;
+        font-size: 11px;
+        cursor: pointer;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+
+      .comparador-canasta {
+        margin-bottom: 7px;
+        color: #ffc107;
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+
+      .comparador-filas {
+        display: grid;
+        gap: 4px;
+      }
+
+      .comparador-fila {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 10px;
+        align-items: center;
+        padding: 5px 7px;
+        border: 1px solid #333a44;
+        border-radius: 6px;
+        background: #1b2027;
+        color: #d6dbe2;
+        font-size: 11.5px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .comparador-fila.tobe {
+        border-color: #2e7d32;
+        background: #1a2a1e;
+      }
+
+      .comparador-etiqueta {
+        color: #9aa4b0;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+      }
+
+      .comparador-ahorro {
+        margin: 7px 0;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: #203024;
+        color: #b9e6a8;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      .comparador-ahorro strong {
+        color: #7ed957;
+      }
+
+      .comparador-acciones {
+        display: flex;
+        gap: 5px;
+      }
+
+      .comparador-acciones button {
+        flex: 1;
+        padding: 6px 5px;
+        border: 1px solid #3a414b;
+        border-radius: 6px;
+        background: #232931;
+        color: #cfd6df;
+        font-size: 10.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .comparador-acciones button.principal {
+        border-color: #2f6fb5;
+        background: #2f6fb5;
+        color: #ffffff;
+      }
+
+      .comparador-nota {
+        margin: 7px 0 0;
+        color: #7d8794;
+        font-size: 10px;
+        line-height: 1.35;
+      }
+
+      .panel.modo-tecnico .comparador {
+        display: none;
+      }
+
+      /* En modo simple se esconden los numeros tecnicos y se deja lo esencial. */
+      .panel.modo-simple .metricas,
+      .panel.modo-simple .leyenda,
+      .panel.modo-simple .ayuda-teclado,
+      .panel.modo-simple .fila.velocidad,
+      .panel.modo-simple .replica-resumen,
+      .panel.modo-simple .boton-lista {
+        display: none;
+      }
+
+      .panel.modo-simple .compra .fila {
+        display: none;
+      }
+
+      /* Mientras se edita, aunque sea en modo simple, conviene ver el efecto en
+         las metricas: es la unica forma de comparar antes y despues del cambio. */
+      body.editando-3d .panel.modo-simple .metricas {
+        display: block;
+      }
+
+      .panel.modo-simple .compra {
+        margin-top: 10px;
+      }
+
+      .panel.modo-simple .reproductor {
+        margin-bottom: 8px;
+      }
+
+      .panel.demo .reproductor {
+        border-color: #2e7d32;
+        background: #17241b;
+      }
+
+      .panel.demo .reproductor .fila.replica,
+      .panel.demo .reproductor .linea-tiempo {
+        display: none;
+      }
+
+      .panel.demo .reproductor .controles [data-accion="anterior"],
+      .panel.demo .reproductor .controles [data-accion="siguiente"] {
+        display: none;
+      }
+
+      .panel-aviso {
+        display: none;
+        margin: 0 0 8px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: #3a2a1a;
+        color: #ffd08a;
+        font-size: 11px;
+      }
+
+      .panel-aviso.visible {
+        display: block;
+      }
+
+      .edicion-acciones {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 10px;
+      }
+
+      .edicion-acciones .boton-editar {
+        flex: 1;
+        width: auto;
+        margin: 0;
+      }
+
+      .edicion-acciones .boton-lista {
+        flex: 0 0 auto;
+        width: auto;
+        margin: 0;
+        padding: 6px 9px;
+        border: 1px solid #3a414b;
+        border-radius: 6px;
+        background: #232931;
+        color: #cfd6df;
+        font-size: 11px;
+        cursor: pointer;
+      }
+
+      .edicion-acciones .boton-lista.activo {
+        border-color: #2f6fb5;
+        background: #2f6fb5;
+        color: #ffffff;
+      }
+
+      /* Editor dentro del 3D: tarjeta flotante a la derecha. */
+      .editor3d {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        width: 310px;
+        max-height: calc(100vh - 92px);
+        overflow-y: auto;
+        display: none;
+        flex-direction: column;
+        border: 1px solid #2f6fb5;
+        border-radius: 12px;
+        background: rgba(22, 26, 31, 0.97);
+        color: #e8e8e8;
+        font-size: 12px;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+        z-index: 22;
+      }
+
+      .editor3d.abierto {
+        display: flex;
+      }
+
+      .editor3d-cabecera {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 13px 14px 6px;
+      }
+
+      .editor3d-eyebrow {
+        color: #7fb3c8;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+
+      .editor3d h2 {
+        margin: 2px 0 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .editor3d-cerrar {
+        border: none;
+        background: transparent;
+        color: #9aa4b0;
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 2px;
+      }
+
+      .editor3d-cerrar:hover {
+        color: #ffffff;
+      }
+
+      .editor3d-ayuda {
+        margin: 0 14px 8px;
+        color: #9aa4b0;
+        font-size: 10.5px;
+        line-height: 1.45;
+      }
+
+      .editor3d-ayuda .verde {
+        color: #7ed957;
+      }
+
+      .editor3d-ayuda .rojo {
+        color: #ff8a80;
+      }
+
+      .editor3d-estante {
+        margin: 0 12px 8px;
+        padding: 8px;
+        border: 1px solid #333a44;
+        border-radius: 8px;
+        background: #1b2027;
+      }
+
+      .editor3d-titulo {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+
+      .editor3d-id {
+        color: #ffffff;
+      }
+
+      .editor3d-tipo {
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: #2a313a;
+        color: #9aa4b0;
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+
+      .editor3d-tipo.frio {
+        background: #17384a;
+        color: #9adcf5;
+      }
+
+      .editor3d-tipo.techo {
+        background: #3d3517;
+        color: #ffe082;
+      }
+
+      .editor3d-categorias {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .chip3d {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 3px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        background: var(--chip-color);
+        color: var(--chip-texto);
+      }
+
+      .chip3d:hover {
+        filter: brightness(1.15);
+      }
+
+      .editor3d-vacio {
+        color: #6b7280;
+        font-size: 11px;
+        font-style: italic;
+      }
+
+      .editor3d-destino {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin: 0 12px 8px;
+        padding: 7px 8px;
+        border: 1px dashed #5b9bd5;
+        border-radius: 8px;
+        background: #17222d;
+        color: #d6dbe2;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+
+      .editor3d-destino[hidden] {
+        display: none;
+      }
+
+      .editor3d-conteo {
+        color: #9aa4b0;
+        font-size: 10px;
+      }
+
+      .editor3d-destino .cancelar {
+        align-self: flex-start;
+        padding: 3px 8px;
+        border: 1px solid #3a414b;
+        border-radius: 5px;
+        background: #232931;
+        color: #cfd6df;
+        font-size: 10px;
+        cursor: pointer;
+      }
+
+      .editor3d-aviso {
+        display: none;
+        margin: 0 12px 8px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: #3a2a1a;
+        color: #ffd08a;
+        font-size: 10.5px;
+        line-height: 1.4;
+      }
+
+      .editor3d-aviso.visible {
+        display: block;
+      }
+
+      .editor3d-aviso.error {
+        background: #3a1f1f;
+        color: #ffb3ad;
+      }
+
+      .editor3d-aviso.ok {
+        background: #203024;
+        color: #b9e6a8;
+      }
+
+      .editor3d-pie {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 9px 12px 12px;
+        border-top: 1px solid #333a44;
+      }
+
+      .editor3d-pie button {
+        flex: 1 1 auto;
+        padding: 6px 7px;
+        border: 1px solid #3a414b;
+        border-radius: 6px;
+        background: #232931;
+        color: #cfd6df;
+        font-size: 10.5px;
+        cursor: pointer;
+      }
+
+      .editor3d-pie button.primario {
+        border-color: #2f6fb5;
+        background: #2f6fb5;
+        color: #ffffff;
+      }
+
+      .editor3d-pie button:hover {
+        filter: brightness(1.12);
+      }
+
+      body.editando-3d #app canvas {
+        cursor: crosshair;
+      }
+
       @media (max-width: 720px) {
         .panel {
           top: 8px;
@@ -1005,6 +1467,15 @@
           bottom: 8px;
           width: auto;
           max-height: 52vh;
+        }
+
+        .editor3d {
+          top: auto;
+          left: 8px;
+          right: 8px;
+          bottom: 54px;
+          width: auto;
+          max-height: 50vh;
         }
 
         .vista-controles {
