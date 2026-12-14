@@ -9,7 +9,7 @@ recorrido de compra de los clientes de la Pulpería FDTEULP para comparar la
 distribución actual de las categorías (AS-IS) con alternativas de reubicación
 (TO-BE), usando como métricas la distancia y el tiempo promedio por compra.
 
-## Estado actual: etapas 1 a 22 completadas
+## Estado actual: etapas 1 a 24 completadas
 
 - **Etapa 1:** proyecto base con Vite y escena 3D del local.
 - **Etapa 2:** las zonas se leen de un JSON y se dibujan con etiqueta.
@@ -67,6 +67,7 @@ distribución actual de las categorías (AS-IS) con alternativas de reubicación
   o 10 panes) documentados. Los 26 estantes quedan con categoría; se recalcularon
   resultados (AS-IS 20,13 m / 44,50 s; TO-BE A 18,81 m / 43,18 s, −6,5% / −3,0%;
   TO-BE B 19,93 m / 44,31 s, −1,0% / −0,4%).
+- **Etapa 24:** fotografías del local incorporadas al **Anexo C** (`docs/evidencias/local_interior_pan.jpg` y `docs/evidencias/local_frente_caja.jpg`). Falta solo indicar su fecha.
 
 La **distribución AS-IS ya es la del local** en los **26 estantes** del plano.
 El autor confirmó L1 (abarrotes: cereales en caja o bolsa), L2 (enlatados,
@@ -325,6 +326,8 @@ index.html    página que carga el programa
 | `docs/evidencias/etapa23_tobe_a.png` | Captura actual del recorrido de la misma canasta en TO-BE A. |
 | `docs/evidencias/etapa23_edicion_3d.png` | Captura actual del editor dentro del 3D con el techo de plástico. |
 | `docs/evidencias/etapa23_responsive.png` | Captura del modo simple en una pantalla móvil de 390 × 844 px. |
+| `docs/evidencias/local_interior_pan.jpg` | Fotografía del interior del local: estantes y bolsas de pan (Anexo C). |
+| `docs/evidencias/local_frente_caja.jpg` | Fotografía del frente del local: caja, exhibidores y congeladores (Anexo C). |
 
 ## Cómo cambiar la distribución
 

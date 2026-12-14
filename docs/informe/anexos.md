@@ -40,5 +40,13 @@ El croquis base del plano está en `docs/evidencias/plano_asis.png`. Las medidas
 la posición de los estantes se tomaron de ese croquis y del levantamiento del
 autor; todavía falta la medición con cinta métrica.
 
-[PENDIENTE: incluir fotografías del frente y del interior del local, con fecha, y
-la medición definitiva de ancho y largo.]
+![Interior del local: estantes y bolsas de pan](../evidencias/local_interior_pan.jpg)
+
+*Figura C1. Interior del local: estantes y bolsas de pan casero (fotografía proporcionada por el autor).*
+
+![Frente del local: caja y exhibidores](../evidencias/local_frente_caja.jpg)
+
+*Figura C2. Frente del local: caja, exhibidores y congeladores (fotografía proporcionada por el autor).*
+
+[PENDIENTE: agregar la fecha de las fotografías y la medición definitiva de
+ancho y largo con cinta métrica.]

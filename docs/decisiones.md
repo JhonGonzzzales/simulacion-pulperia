@@ -459,6 +459,18 @@ capturas de esta etapa están en `docs/evidencias/etapa22_modo_simple.png`,
 **Resultado:** la AS-IS real está completa; la mejora de TO-BE A baja a 6,5% de
 distancia porque el local ya tiene R5 cerca de la entrada. Las capturas actuales
 están en `docs/evidencias/etapa23_modo_simple.png`,
-`docs/evidencias/etapa23_tobe_a.png` y
-`docs/evidencias/etapa23_edicion_3d.png`.
+`docs/evidencias/etapa23_tobe_a.png`,
+`docs/evidencias/etapa23_edicion_3d.png` y
+`docs/evidencias/etapa23_responsive.png`.
+
+## Etapa 24 — fotografías del local en el Anexo C
+
+| Decisión | Por qué |
+|---|---|
+| Incorporar las dos fotos del local | El autor dejó `pulperiafoto1.jpg` y `pulperiafoto2.webp` en la raíz. Se pasaron a `docs/evidencias/local_interior_pan.jpg` y `docs/evidencias/local_frente_caja.jpg` y se citan en el Anexo C del informe y del Word. |
+| No fechar las fotos todavía | Falta que el autor indique la fecha de las fotografías; se deja como pendiente en `docs/informe/_pendientes.md`. |
+
+**Resultado:** el Anexo C ya muestra evidencia fotográfica del local (estantes y
+bolsas de pan; frente con caja y exhibidores). El pendiente de fotografías del
+local queda cubierto salvo la fecha.
 

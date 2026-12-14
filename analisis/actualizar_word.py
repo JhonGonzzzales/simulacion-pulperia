@@ -477,8 +477,11 @@ def main():
         "descarta la espera en caja como problema principal y orienta el estudio hacia "
         "el recorrido dentro del local."
     ))
-    pendiente(doc, "[PENDIENTE: incluir una fotografía del frente del local y del "
-                   "interior como evidencia del entorno laboral (anexo).]")
+    p(doc, (
+        "El Anexo C incluye dos fotografías del local proporcionadas por el autor: el "
+        "interior con los estantes y las bolsas de pan, y el frente con la caja y los "
+        "exhibidores."
+    ))
 
     h2(doc, "2.2. Descripción del proceso actual y diagrama de flujo")
     p(doc, "El proceso que sigue un cliente desde que entra hasta que sale tiene cinco pasos:",
@@ -1375,8 +1378,14 @@ tiempo = distancia total / velocidad + (n° categorías cubiertas × tiempo por 
         "la posición de los estantes se tomaron de ese croquis y del levantamiento del "
         "autor; todavía falta la medición con cinta métrica."
     ))
-    pendiente(doc, "[PENDIENTE: incluir fotografías del frente y del interior del local, "
-                   "con fecha, y la medición definitiva de ancho y largo.]")
+    imagen(doc, EVIDENCIAS / "local_interior_pan.jpg", 6.0,
+           "Figura C1. Interior del local: estantes y bolsas de pan casero "
+           "(fotografía proporcionada por el autor).")
+    imagen(doc, EVIDENCIAS / "local_frente_caja.jpg", 6.0,
+           "Figura C2. Frente del local: caja, exhibidores y congeladores "
+           "(fotografía proporcionada por el autor).")
+    pendiente(doc, "[PENDIENTE: agregar la fecha de las fotografías y la medición "
+                   "definitiva de ancho y largo con cinta métrica.]")
 
     # Párrafo final para que el documento no termine en tabla.
     doc.add_paragraph(style="Normal")

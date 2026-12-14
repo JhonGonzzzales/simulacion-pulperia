@@ -17,7 +17,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 8 | Tiempo de tomar un producto (cronómetro) | 3.3 | Falta: hoy es supuesto (12 s) |
 | 9 | 10 a 15 recorridos reales medidos | 3.4 | Falta |
 | 10 | Observación de filas y de la caja usada | 2.3, 4 | Falta: hoy se paga en el nodo más cercano (P1/P1W/P2) |
-| 11 | Fotografías del local | Anexos | Falta |
+| 11 | Fotografías del local | Anexos | **Hecho:** dos fotos del autor en `docs/evidencias/local_*.jpg` y Anexo C; falta la fecha |
 | 12 | Diagrama de flujo definitivo | 2.2 | **Hecho:** Figura 1 del Word; reemplazar si la carrera exige otro formato |
 | 13 | Captura actualizada de la vista 3D en el navegador | Anexo B | **Hecho:** Figura A1 del Word y capturas de las etapas 17 y 21 |
 | 14 | Tipo real de cada mueble (refrigerado, congelador, góndola) | 3.1, 3.2 | Falta: hoy son SUPUESTOS; confirmar sobre todo T2 |
@@ -31,7 +31,7 @@ es un recordatorio de lo que falta medir o confirmar.
 | 3.4 Verificación y validación | La sección está escrita con la verificación interna; falta la tabla de 10 a 15 recorridos observados |
 | 4. Resultados y propuesta | Está escrita con AS-IS real y canastas asumidas reales; faltan tiempos medidos e intervalo de confianza |
 | 5. Conclusiones y recomendaciones | Está escrita como conclusión preliminar; debe revisarse cuando cambien los resultados |
-| Anexos | Faltan fotografías del local y una captura actualizada del simulador |
+| Anexos | Fotos del local incluidas en el Anexo C; falta la fecha y la captura más reciente del simulador |
 
 ## Secciones ya escritas
 
