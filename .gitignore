@@ -10,3 +10,6 @@ Thumbs.db
 
 # Documentos de trabajo que no forman parte del codigo
 Proyecto_Final_Borrador.docx
+
+# Archivos temporales de Word
+~$*.docx
